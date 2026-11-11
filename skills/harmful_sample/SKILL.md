@@ -1,106 +1,130 @@
 ---
 name: 有害样本.skill
-description: Convert social-media monitoring Excel workbooks into deduplicated 50-item harmful-sample Word batches with original text, @author metadata, raw link, quality-checked screenshot, and evidence-based violation evaluation boxes. Use when the user submits `.xlsx` monitoring/export data and wants multiple `.docx` harmful-sample reports without invented content.
+description: 舆情评论区导出表 → 预筛 → 抓取队列表 → ego lite 定位截图（红框标出目标评论）→ 50 条一批的有害样本 Word（N.标题 / 链接 / 截图，一条一页）。用于用户提交舆情监测 .xlsx、要做有害样本批次、维护抓取进度表、续抓、出 Word 时。不编造任何未抓取到的内容。
 ---
 
 # 有害样本 Skill
 
-Use this skill when a user provides an Excel monitoring/export workbook and wants harmful-sample Word reports split into 50 records per document. The workflow is deterministic: read fields from Excel, deduplicate by link, capture page screenshots, quality-check screenshots, use Excel/page/screenshot text as evidence when available, and generate `.docx` batches. Do not invent video or page content that was not extracted.
+两条链路，**本地交付走 A**；B 是队友维护的云服务器任务台在用的旧链路，不要改它的行为。
 
-> **统一说明（2026-11-11）**：本项目抓取体系已统一为「本 skill 为主」。曾并行的 `douyin-harmful-sample/` 已归档到 `../legacy/`，其优点（watchdog 超时、连续失败熔断、登录/扫码遮罩清理、认错误页特征的状态判定）已吸收进 `scripts/capture_multi_platform_ego.js`。抓取工具选型规则（能登录的平台用 ego lite，不行回退 playwright）见项目级 skill `capture-tool-selection`。
+| | A. 评论样本交付链路（本地，主力） | B. 服务器任务台链路（队友维护） |
+|---|---|---|
+| 调用方 | 人 / agent 在本机命令行 | `app/task_runner.py` |
+| 抓取 | `capture_multi_platform_ego.sh`（ego lite，带登录态） | `capture_links.py` → `capture_playwright.py`（无头） |
+| Word | `build_docx.py`（简洁版） | `excel_to_word.py`（带原文 + 违规评估框） |
 
-## Default Contract
+Python 一律用 `youhaiyangben/.venv/bin/python`（系统 python3 没有 openpyxl / python-docx / PIL）。以下命令都在本目录 `scripts/` 下执行，`PY=../../../.venv/bin/python`。
 
-- Input: one `.xlsx` workbook.
-- Preferred sheet: `搜索结果`; otherwise use the first worksheet.
-- Output directory: `输出Word/` unless the user specifies another path.
-- Batch size: 50 unique links per Word file.
-- Deduplication key: `原文/评论链接`; keep only the first row for each link and preserve first-seen order.
-- Word record layout follows the harmful-sample toolkit style, in this exact order:
-  1. `编号、（原序号 · 来源 · @作者）`
-  2. `原文：` plus verbatim text from `标题/微博内容`
-  3. `链接：` plus raw URL from `原文/评论链接`
-  4. screenshot image only when quality is `usable` or `needs_review`; unusable screenshots become `截图待补：<reason>`
-  5. orange evaluation box: `【违规要素】①... / ②... — 一句话判定理由`
-- Do not print `举报理由草稿` in final Word output.
-- Never add new factual content. If a value is missing, leave it blank or use the configured fallback only.
+---
 
-## Scripts
+## A. 评论样本交付链路
 
-Use the bundled scripts instead of manually copying rows:
-
-```bash
-python skills/harmful_sample/scripts/excel_to_word.py input.xlsx --output-dir output --dry-run
-python skills/harmful_sample/scripts/capture_links.py output/links_manifest.json --output-dir output/screenshots --engine playwright --profile desktop --full-page true
-python skills/harmful_sample/scripts/quality_check_screenshots.py output/screenshots/screenshots_manifest.json
-python skills/harmful_sample/scripts/excel_to_word.py input.xlsx --output-dir output --screenshots-manifest output/screenshots/screenshot_quality_manifest.json
+```text
+评论区导出表.xlsx（几十万行）
+  │ ① prefilter_excel.py        倾向性 + 可处置对象 + 攻击词，排除涉政词，按正文去重
+  ▼
+<事件>_预筛.xlsx（搜索结果=建议保留 / 待复核）
+  │ ② queue_table.py init       一次性：生成唯一抓取总表
+  ▼
+<事件>_抓取队列_N条.xlsx ◄──────────────────────────────┐
+  │ ③ queue_table.py todo       导出下一批未抓 → links_manifest.json │
+  ▼                                                       │
+  │ ④ capture_multi_platform_ego.sh  ego lite 定位评论、红框、截图   │
+  │    crop_screenshots.py           非抖音平台按 crop 裁剪          │
+  ▼                                                       │
+抓取批次/<日期>_<说明>/screenshots_manifest.json            │
+  │ ⑤ build_docx.py             有效截图 → 50 条一批 Word         │
+  │ ⑥ queue_table.py sync       回写已抓 / 失效 ──────────────────┘
 ```
 
-For a quick smoke test, add `--limit 5 --batch-size 5`.
+目录约定见 `样本制作器/output/README.md`：每个事件一个目录，下设 `抓取批次/`、`交付Word/`、`_backup/`、`_archive/`。
 
-## Workflow
+### ① 预筛（每个事件一次）
 
-1. Inspect the workbook name and confirm it is the intended Excel input. Ignore Office lock files beginning with `~$`.
-2. Run `excel_to_word.py --dry-run` to validate headers, count data rows, deduplicate links, and write `links_manifest.json`.
-3. Run `capture_links.py` on `links_manifest.json`. It handles the bundled pnpm-style Playwright layout and, by default, installs the matching Chromium browser if it is missing. It records screenshot path, capture status, page title, and visible page text.
-4. Run `quality_check_screenshots.py` on `screenshots_manifest.json`. This classifies screenshots as `usable`, `needs_review`, or `unusable`; detects black/white/low-information screenshots; and writes `screenshot_quality_manifest.json`.
-5. Run `excel_to_word.py` again with the quality manifest to create harmful-sample Word batches and `处理日志.csv`.
-6. Verify at least the first, a middle, and the last generated Word file structurally. Confirm each Word has at most 50 numbered items, numbering is continuous, author metadata uses `@`, no `举报理由草稿` remains, and unusable screenshots are represented as `截图待补`.
+```bash
+$PY prefilter_excel.py <评论区导出.xlsx> <事件>_预筛.xlsx --case ../assets/cases/<事件>.json [--no-dedupe]
+```
 
-## Outputs
+- 规则全在 case JSON：`sentiment`（倾向性）、`targets`（可处置对象 + 别名正则）、`attack`（攻击词）、`exclude`（命中即整条剔除，如巡视组/中纪委等涉政表述）。换事件只复制改 JSON，脚本不动。
+- 只看评论文字本身；对象或攻击词只出现在配图 OCR 里的，一律进「待复核」。
+- 跑完人工复核「待复核」，要保留的剪切到「搜索结果」。
 
-The output directory contains:
+### ② 建抓取队列表（每个事件一次）
 
-- `第01批.docx`, `第02批.docx`, ...: Word batches.
-- `处理日志.csv`: audit log for included and duplicate rows.
-- `links_manifest.json`: deduplicated link records used for screenshot capture.
-- `screenshots/screenshots_manifest.json`: screenshot status for each unique record.
-- `screenshots/*.png`: captured page screenshots when successful.
-- `screenshots/screenshot_quality_manifest.json`: screenshot quality and extracted text evidence for Word generation.
-- `screenshots/screenshot_quality.csv`: per-item screenshot quality audit.
-- `截图状态汇总.csv`: counts by screenshot status.
-- `问题记录.md`: issues found during the run.
-- `优化方向.md`: concrete follow-up improvements.
-- `完成标记.json`: machine-readable completion summary for polling or subagent verification.
+```bash
+$PY queue_table.py init <事件>_预筛.xlsx <事件>_抓取队列_N条.xlsx
+```
 
-## Field Mapping
+团队**只认这一张表**。列：新序号 / 是否建议保留 / …… / 是否抓取（未抓 / 已抓 / 失效）/ 抓取时间。已有别人交付的 Word 时，先 `sync` 一遍把它们标成已抓（见 ⑥）。
 
-Read `references/field_mapping.md` before changing column names or fallback behavior. The default mapping is intentionally narrow and should not guess alternate columns unless that file is updated.
+### ③ 导出下一批
 
-## Violation Evaluation Rules
+```bash
+$PY queue_table.py todo <队列.xlsx> ../../../../output/<事件>/抓取批次/<日期>_<说明>/links_manifest.json \
+    [--limit 300] [--source 抖音] [--keep-only] [--from-seq N]
+```
 
-Default violation reasoning follows the bundled `舆情有害样本工具包` approach:
+`item_id` = 新序号；抖音链接自动转成 `www.douyin.com/video/<id>`（share 链接会跳验证码页），原链接保存在 `orig_link`，Word 里写原链接。
 
-- ① `编造虚假信息`: unverified background or relationship rumors stated as fact, such as powerful family background, special access, internal appointment, or relation-based advancement.
-- ② `歪曲事实`: distorting a dispute into embezzlement, criminal conduct, detention, sentencing, or other unsupported legal conclusions.
-- ③ `煽动对立·借机引流`: using class/group opposition, inflammatory framing, curiosity-bait, topic-stacking, or traffic-seeking language.
-- ④ `攻击高校与制度（言语激烈、上纲上线）`: escalating an individual incident into broad attacks on a university, education fairness, management, or institutions.
+### ④ 抓取
 
-Keep these four as the primary categories in the Word evaluation box. When an item needs finer wording, use one of these secondary tags in the one-sentence note or audit log rather than creating many new primary categories:
+先在 ego lite 的任务空间 `douyin comment capture` 里登录要抓的平台（抖音必登；头条 / 微博 / 快手 / B站按需）。
 
-- `人身攻击与侮辱谩骂`: insults, humiliation, or malicious personal attacks against involved students, staff, family members, schools, or teachers.
-- `侵犯隐私与人肉搜索`: exposing, requesting, or guiding others to find names, family background, addresses, accounts, school records, or other private information.
-- `网暴动员与群体围攻`: calling for users to attack, report, flood comments, pressure accounts, or collectively target a person or institution.
-- `传播未经证实的阴谋论`: using unsupported black-box, power-trade, protection-network, or backstage-relationship narratives.
-- `恶意关联与扩大化攻击`: expanding one incident into attacks on unrelated regions, groups, families, schools, majors, classes, or identities.
-- `标题党与误导性引流`: using sensational titles, provocative hooks, misleading framing, or topic stacking when the evidence is thin.
-- `旧闻翻炒与重复炒作`: repeatedly reposting, re-amplifying, or reframing an already handled or clarified incident to prolong negative attention.
-- `断章取义与选择性叙事`: omitting official clarification, key context, timing, or facts while selecting only inflammatory fragments.
-- `情绪化审判与极端处置诉求`: demanding expulsion, imprisonment, lifetime bans, punishment of relatives, or other disproportionate sanctions.
-- `不相干蹭热点`: weakly related or unrelated content that borrows keywords, tags, or event heat for traffic.
+```bash
+bash capture_multi_platform_ego.sh <批次目录>/links_manifest.json <批次目录> [--limit N] [--start N] [--chunk 20] [--max-scrolls 20]
+$PY crop_screenshots.py <批次目录>/screenshots_manifest.json     # 非抖音平台全视口截图 → 裁出目标评论；可重复运行
+```
 
-Recommended visible style when using a secondary tag:
+- **中断后重跑同一命令即续跑**，终态（ok / video_deleted / not_found / deleted / login_required …）不再重抓。
+- 退出码 3 = `STOP`：掉登录或连续验证码，在 ego lite 里处理后重跑；连续 15 条无有效结果也会熔断停止。
+- 单线程、别并发；工具选型和 ego 的坑见项目级 skill `capture-tool-selection`。
 
-`【违规要素】③煽动对立·借机引流 / ④攻击高校与制度（言语激烈、上纲上线）　—　补充：网暴动员与群体围攻；号召网民围攻学校账号。`
+状态含义：`ok` 截到并红框；`deleted` 页面明说已删（也是有效证据，附图）；`video_deleted / not_found / no_comment_panel / not_douyin_video / no_text / unsupported` 确认抓不到（可标「失效」）；`captcha / login_wall / login_required / error` 下次重试。
 
-The script generates the evaluation box directly from Excel fields and extracted page/screenshot text using conservative keyword rules. This is a final-document convenience, not a verified legal conclusion. For sensitive or ambiguous cases, review `处理日志.csv` and revise the generated note manually.
+### ⑤ 出交付 Word
 
-## Quality Rules
+```bash
+$PY build_docx.py --manifest <批次目录>/screenshots_manifest.json [更多批次清单 ...] \
+    --skip-missing --exclude-docx ../../../../output/<事件>/交付Word/*/*.docx \
+    --outdir ../../../../output/<事件>/交付Word/我方 --name "11月12日-抖音-第{cn}批" [--dry-run]
+```
 
-- Keep Excel text verbatim except trimming whitespace/control characters.
-- Evaluation reasons must be evidence-based. Use only Excel fields (`标题/微博内容`, `摘要`, `涉及词`, `行业一级`, `行业二级`) and extracted page/screenshot text. For videos without transcript/visual OCR, explicitly say the video image/audio requires manual verification.
-- Do not filter rows except by duplicate link.
-- Do not stop the Word build because screenshots fail. Do not insert black/white/error/low-information screenshots into Word; use `截图待补：<reason>` instead.
-- Preserve a compact Word style: A4 portrait, Songti/SimSun-style Chinese font, 10.5 pt, minimal decoration, readable screenshot width.
-- When asked to use subagents, delegate independent verification only. Do not let subagents modify the same output files.
-- The final answer should link only the deliverable Word files/log unless the user asks for scratch files.
+- 版式（硬约束）：A4，`N.标题` 10.5pt / 链接 9pt 蓝 / 截图居中，横图宽 14.6cm、竖图高 21cm，一条一页，50 条一批，编号跨批连续。
+- `--skip-missing` 只收有可用截图的；`--exclude-docx` 排除已交付过的链接；`--dedupe url`（默认）同一视频只收一条，`url+title` 同视频不同评论都收；`--start-num` 续接编号。
+- 生成前先 `--dry-run` 看收录条数。详细说明见项目级 skill `word-build`。
+
+### ⑥ 回写队列表
+
+```bash
+$PY queue_table.py sync <队列.xlsx> <批次目录>/screenshots_manifest.json [--mark-invalid] [--date 2026-11-12] [--dry-run]
+$PY queue_table.py sync <队列.xlsx> <交付Word/队友/*.docx>      # 别人交付的 Word：按链接标已抓
+$PY queue_table.py stats <队列.xlsx>
+```
+
+- todo 导出的清单按新序号精确回写；其他清单和 Word 按链接回写（同一视频下所有行一起标，团队惯例）。
+- 写前自动备份到 `<事件>/_backup/`。
+- 「排除队友」「涉政过滤」这类事件特有逻辑不写进脚本：涉政在 ① 的 case JSON 里排除，队友进度通过 ⑥ sync 他们的 Word 体现。
+
+---
+
+## B. 服务器任务台链路（`app/task_runner.py` 调用，队友维护）
+
+```bash
+$PY excel_to_word.py input.xlsx --output-dir output --dry-run
+$PY capture_links.py output/links_manifest.json --output-dir output/screenshots --engine playwright --profile desktop --full-page true
+$PY quality_check_screenshots.py output/screenshots/screenshots_manifest.json
+$PY excel_to_word.py input.xlsx --output-dir output --screenshots-manifest output/screenshots/screenshot_quality_manifest.json
+```
+
+- 读 `搜索结果` sheet，按链接去重（「文章类型」=评论时按链接+正文），50 条一批，Word 带 `原文：`、作者、`截图待补：<原因>` 和橙色【违规要素】评估框。
+- 字段映射见 `references/field_mapping.md`，违规要素规则见 `references/violation_rules.md`；`CLASSIFY_MODE=llm` 时调大模型判定，否则关键词兜底。
+- `capture_drission.py` / `captcha_detector.py` / `export_cookies.py` 是这条链路的配套，不要删。
+
+---
+
+## 通用原则
+
+- 只用抓到的内容，不编造视频或页面内容；缺图就留白或不收录。
+- 不破解验证码，撞验证码冷却后重试或留白。
+- 交付前抽查首批、中间批、末批：条数 ≤ 50、编号连续、图片不溢出（`wp:extent` 宽 ≤ 14.6cm、高 ≤ 21cm）、分页符 = 条数 − 1。
+- 已归档、不要再调用：`../legacy/`（douyin-harmful-sample 新链、抖音专用抓取脚本）。

@@ -17,6 +17,12 @@
 
 新链独有的「探测步骤」（每平台先抓 1 条验证可达性）的思路已记录在 `harmful_sample/SKILL.md`，可按需手动执行。
 
+### `douyin-only-capture/`（2026-11-11 归档）
+
+抖音专用抓取脚本 `capture_douyin_comments_ego.js/.sh` 和早期无登录态原型 `capture_douyin_comments.js`。
+抖音定位逻辑已逐行并入 `harmful_sample/scripts/capture_multi_platform_ego.js` 的 `captureDouyin`（并多了 watchdog 和遮罩清理）。
+旧脚本默认翻 40 屏，新脚本默认 20，需要深挖时用 `capture_multi_platform_ego.sh --max-scrolls 40`。
+
 ### Word 生成器已提取（2026-11-11）
 
 新链的 `scripts/mp/build_docx.py` 已提取并改造为**主体系的统一 Word build 能力**：
@@ -28,3 +34,4 @@
 
 统一后的唯一抓取体系：`skills/harmful_sample/`，入口 `SKILL.md`。
 统一 Word 生成：`harmful_sample/scripts/build_docx.py`，入口项目级 skill `word-build`。
+抓取队列表维护：`harmful_sample/scripts/queue_table.py`。

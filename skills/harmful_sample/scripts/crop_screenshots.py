@@ -42,7 +42,12 @@ def main():
         if not crop or not png_path.exists():
             continue
         try:
-            img = Image.open(png_path)
+            # 可重复运行：首次先把全图备份到 screenshots_full/，之后一律从全图备份裁剪，
+            # 避免重跑时对已裁过的小图再裁一次、并用小图覆盖全图备份
+            full_path = full_dir / png_path.name
+            if not full_path.exists():
+                shutil.copy2(png_path, full_path)
+            img = Image.open(full_path)
             # crop 坐标是 CSS 像素，截图是设备像素。用 img.width / viewportWidth 计算比例
             vw = crop.get("viewportWidth", 1280)
             scale = img.width / max(1, vw)
@@ -56,9 +61,6 @@ def main():
             w = max(1, min(w, img.width - x))
             h = max(1, min(h, img.height - y))
             box = (x, y, x + w, y + h)
-
-            # 备份全图
-            shutil.copy2(png_path, full_dir / png_path.name)
 
             cropped_img = img.crop(box)
             cropped_img.save(png_path)
