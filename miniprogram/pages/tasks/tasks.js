@@ -232,7 +232,7 @@ Page({
   },
 
   onGoNew() {
-    wx.switchTab({ url: '/pages/task-new/task-new' });
+    wx.navigateTo({ url: '/pages/task-new/task-new' });
   },
 
   onRetry() {

@@ -1,8 +1,10 @@
 <view class="page-wrap">
   <view class="page-heading">
-    <text class="page-title">任务</text>
-    <text class="page-subtitle">查看处理进度，获取每一份结果</text>
+    <text class="page-title">样本抓取</text>
+    <text class="page-subtitle">上传 Excel，采集截图并生成 Word</text>
   </view>
+
+  <button bindtap="onGoNew" type="primary" style="margin-bottom:32rpx">新建抓取任务</button>
 
   <!-- 概览：点数字可直接切换筛选 -->
   <view class="stats">

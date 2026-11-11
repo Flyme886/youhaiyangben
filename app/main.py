@@ -20,6 +20,8 @@ from .task_runner import cancel_task, enqueue_task
 
 
 app = FastAPI(title="有害样本任务台")
+from .api_statement import router as statement_router
+app.include_router(statement_router)
 app.include_router(wx_router)  # 小程序 /api/wx/* 接口
 app.add_middleware(SessionMiddleware, secret_key=settings.session_secret, same_site="lax")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "app" / "static"), name="static")

@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/tasks/tasks",
+    "pages/statement/statement",
     "pages/task-new/task-new",
     "pages/task-detail/task-detail",
     "pages/mine/mine",
@@ -8,7 +9,7 @@
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",
-    "navigationBarTitleText": "样本任务台",
+    "navigationBarTitleText": "舆见小工具",
     "navigationBarTextStyle": "black",
     "backgroundColor": "#ffffff",
     "backgroundTextStyle": "dark",
@@ -22,13 +23,13 @@
     "list": [
       {
         "pagePath": "pages/tasks/tasks",
-        "text": "任务",
+        "text": "样本抓取",
         "iconPath": "assets/icons/tasks.png",
         "selectedIconPath": "assets/icons/tasks-active.png"
       },
       {
-        "pagePath": "pages/task-new/task-new",
-        "text": "新建",
+        "pagePath": "pages/statement/statement",
+        "text": "声明研判",
         "iconPath": "assets/icons/new.png",
         "selectedIconPath": "assets/icons/new-active.png"
       },

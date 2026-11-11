@@ -1,0 +1,37 @@
+<view class="review-page">
+  <view class="heading">声明研判</view>
+  <view class="subtitle">发布前，检查回应是否充分、措辞是否妥当</view>
+  <view class="card">
+    <view class="label">声明全文</view>
+    <textarea value="{{text}}" data-field="text" bindinput="onInput" maxlength="20000" disabled="{{loading}}" placeholder="粘贴需要研判的声明，建议保留标题、落款与日期" />
+    <view class="count">{{text.length}} / 20000</view>
+  </view>
+  <view class="card">
+    <view class="label" bindtap="toggleContext">补充事件背景（选填） {{expanded ? '收起' : '展开'}}</view>
+    <view class="hint">补充公众关切与历史回应，有助于减少误判</view>
+    <block wx:if="{{expanded}}">
+      <view class="field-title">事件背景</view>
+      <textarea value="{{context}}" data-field="context" bindinput="onInput" maxlength="5000" disabled="{{loading}}" placeholder="事件经过、发生时间及已核实事实" />
+      <view class="field-title">公众核心追问</view>
+      <textarea value="{{questions}}" data-field="questions" bindinput="onInput" maxlength="3000" disabled="{{loading}}" placeholder="公众或媒体最关心哪些问题？" />
+      <view class="field-title">此前声明</view>
+      <textarea value="{{history}}" data-field="history" bindinput="onInput" maxlength="10000" disabled="{{loading}}" placeholder="粘贴此前发布的声明或说法" />
+    </block>
+  </view>
+  <button class="submit" bindtap="submit" loading="{{loading}}" disabled="{{loading}}">{{loading ? '正在研判，请稍候' : '开始研判'}}</button>
+  <view class="hint notice">内容将提交至服务端及配置的模型服务进行分析。结果供人工复核参考。</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view wx:if="{{result}}" class="card">
+    <view class="heading">{{result.judge.available ? result.verdict.overall : '仅规则检测结果'}}</view>
+    <view wx:if="{{!result.judge.available}}" class="error">大模型研判暂不可用，以下结果不代表完整研判。请稍后重试。</view>
+    <view wx:else class="hint">规则检测 + 大模型研判已完成</view>
+    <view class="summary">{{result.judge.summary}}</view>
+    <view wx:if="{{!issues.length}}" class="hint">当前未发现明确问题，仍建议结合事件事实人工复核。</view>
+    <view wx:for="{{issues}}" wx:key="index" class="issue">
+      <view class="label">{{item.name}}</view>
+      <view class="hint">{{item.method === 'semi' ? '待人工确认' : (item.severity === 'low' ? '改进建议' : '需关注')}}</view>
+      <view class="evidence">{{item.evidence}}</view>
+      <view wx:if="{{item.fix}}" class="fix">建议：{{item.fix}}</view>
+    </view>
+  </view>
+</view>

@@ -38,9 +38,7 @@ const FORCE_BASE_URL = '';
 
 const PROFILES = {
   dev: {
-    // 后端只在云服务器上跑（/opt/harmful-sample-web，trendradar-ipv4），
-    // 本机没有 8787 服务，所以联调环境同样打线上地址。
-    // 若某天在本地起了后端，再改回 http://127.0.0.1:8787 并关掉域名校验。
+    // 开发环境与生产环境均连接原云服务器。
     // 开发者工具若报「url not in domain list」，去
     // 「详情 → 本地设置」勾选「不校验合法域名、web-view、TLS 版本以及 HTTPS 证书」。
     baseUrl: 'https://zhuiguang.click',

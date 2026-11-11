@@ -7,3 +7,5 @@ openpyxl==3.1.5
 python-docx==1.1.2
 Pillow==11.1.0
 numpy==2.2.1
+
+openai>=1.0,<4

@@ -7,6 +7,8 @@ description: Convert social-media monitoring Excel workbooks into deduplicated 5
 
 Use this skill when a user provides an Excel monitoring/export workbook and wants harmful-sample Word reports split into 50 records per document. The workflow is deterministic: read fields from Excel, deduplicate by link, capture page screenshots, quality-check screenshots, use Excel/page/screenshot text as evidence when available, and generate `.docx` batches. Do not invent video or page content that was not extracted.
 
+> **统一说明（2026-11-11）**：本项目抓取体系已统一为「本 skill 为主」。曾并行的 `douyin-harmful-sample/` 已归档到 `../legacy/`，其优点（watchdog 超时、连续失败熔断、登录/扫码遮罩清理、认错误页特征的状态判定）已吸收进 `scripts/capture_multi_platform_ego.js`。抓取工具选型规则（能登录的平台用 ego lite，不行回退 playwright）见项目级 skill `capture-tool-selection`。
+
 ## Default Contract
 
 - Input: one `.xlsx` workbook.

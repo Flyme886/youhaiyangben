@@ -134,7 +134,7 @@ function request(options) {
       url: buildUrl(url),
       method,
       data,
-      timeout: config.timeout,
+      timeout: options.timeout || config.timeout,
       header: Object.assign({ 'content-type': 'application/json' }, authHeader(), header),
       success(res) {
         const status = res.statusCode;
