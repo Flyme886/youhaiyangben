@@ -17,8 +17,9 @@ _EMOJI_TAG = re.compile(r"\[[^\[\]]{1,8}\]")
 _AT_PREFIX = re.compile(r"^@[^:：]{1,30}[:：]\s*")
 
 # 抓取状态：哪些算「有效样本」，哪些算「确认失效」（不必再抓）
+# not_douyin_video / unsupported 只说明「这个脚本不支持这个链接」，换脚本还能抓，不算失效
 USABLE_STATUSES = {"ok", "deleted", "usable", "needs_review"}
-INVALID_STATUSES = {"video_deleted", "not_found", "no_comment_panel", "not_douyin_video", "no_text", "unsupported"}
+INVALID_STATUSES = {"video_deleted", "not_found", "no_comment_panel", "no_text"}
 
 
 def url_key(url) -> str:

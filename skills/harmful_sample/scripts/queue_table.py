@@ -179,10 +179,15 @@ def cmd_todo(a) -> int:
 
 # ---------------- sync ----------------
 
+# 只说明「这一条评论」找不到的失效状态：按链接对账时也只能落到同链接 + 同标题的那一行，
+# 不能把同一视频下其他评论一起标失效（视频删除这类整条链接失效的状态才按链接整体标）
+PER_COMMENT_INVALID = {"not_found", "no_text"}
+
+
 def read_source(path: Path, match: str):
-    """返回 (模式, [(键, 新状态, 说明)])。键：新序号(int) 或 url_key 或 (url_key, 标题)。"""
+    """返回 (口径说明, [(匹配模式, 键, 新状态, 抓取状态)])。键：新序号(int) / url_key / (url_key, 标题)。"""
     if path.suffix.lower() == ".docx":
-        return "url", [(url_key(u), DONE, "交付Word") for u in docx_links(path)]
+        return "链接", [("url", url_key(u), DONE, "交付Word") for u in docx_links(path)]
     meta = manifest_meta(path)
     mode = match
     if mode == "auto":
@@ -194,14 +199,17 @@ def read_source(path: Path, match: str):
         if new is None:
             continue  # error / captcha / login_required 等：下次还要重试，不回写
         link = it.get("orig_link") or it.get("link") or ""
-        if mode == "id":
+        m = mode
+        if m == "url" and new == INVALID and st in PER_COMMENT_INVALID:
+            m = "url+title"
+        if m == "id":
             key = int(it["item_id"])
-        elif mode == "url+title":
+        elif m == "url+title":
             key = (url_key(link), norm_title(it.get("title")))
         else:
             key = url_key(link)
-        out.append((key, new, st))
-    return mode, out
+        out.append((m, key, new, st))
+    return {"id": "新序号", "url": "链接", "url+title": "链接+标题"}[mode], out
 
 
 def cmd_sync(a) -> int:
@@ -216,9 +224,9 @@ def cmd_sync(a) -> int:
 
     changed = Counter()
     for src in a.sources:
-        mode, entries = read_source(Path(src), a.match)
+        label, entries = read_source(Path(src), a.match)
         stat = Counter()
-        for key, new, _why in entries:
+        for mode, key, new, _st in entries:
             rows = by[mode].get(key)
             if not rows:
                 stat["表中无此条"] += 1
@@ -236,7 +244,7 @@ def cmd_sync(a) -> int:
                 else:
                     stat["无需改动"] += 1
         changed.update({k: v for k, v in stat.items() if k.startswith("新标")})
-        print(f"{Path(src).name}（按{ {'id': '新序号', 'url': '链接', 'url+title': '链接+标题'}[mode] }对账，{len(entries)} 条）："
+        print(f"{Path(src).name}（按{label}对账，{len(entries)} 条）："
               + "，".join(f"{k} {v}" for k, v in stat.items()))
 
     if not changed:
