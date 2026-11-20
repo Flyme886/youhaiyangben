@@ -2,9 +2,7 @@
   "pages": [
     "pages/tasks/tasks",
     "pages/task-detail/task-detail",
-    "pages/task-new/task-new",
-    "pages/mine/mine",
-    "pages/login/login"
+    "pages/task-new/task-new"
   ],
   "window": {
     "navigationBarBackgroundColor": "#f3f4f1",

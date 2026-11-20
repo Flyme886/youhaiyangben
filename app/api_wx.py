@@ -1,24 +1,16 @@
 """
 小程序专用 REST 接口。
 
-挂载方式（在 app/main.py 里加 3 行，见 server-patch/README.md）：
-    from .api_wx import router as wx_router, on_startup as wx_on_startup
-    wx_on_startup()
-    app.include_router(wx_router)
-
 安全约定
 --------
 1. **绝不返回 task_dir**：那是服务器绝对路径，属于信息泄露。
    `_serialize_task` 负责白名单式输出。
-2. 每个涉及具体任务的接口都做归属校验（`_load_owned_task`）。
-3. 下载走 `Path(name).name` 归一，挡住 `../` 穿越。
-4. 上传复用与原链路一致的校验规则（.xlsx、排除 `~$` 临时锁文件）。
-5. **错误信息与日志脱敏**：worker 抛出的异常里常带服务器绝对路径
-   （如 `/opt/harmful-sample-web/data/tasks/<id>/skills/...`），
-   业务用户和审核员都不该看到。`_scrub_paths` 统一替换成占位符。
-
-   注意：脱敏只作用于本模块（小程序面）。管理员用的网页后台走 `main.py` 的另一套
-   模板渲染，仍然能看到完整日志，排查问题不受影响。
+2. 任务和 Word 对所有已通过微信静默登录的使用者共享可见；
+   取消、补图、重跑只允许任务创建者操作。
+3. 小程序交付面只暴露 Word（.doc/.docx）；ZIP 与中间产物不从小程序接口下发。
+4. 下载走 `Path(name).name` 归一，挡住 `../` 穿越。
+5. 上传复用与原链路一致的校验规则（.xlsx、排除 `~$` 临时锁文件）。
+6. 错误信息与日志统一脱敏，不向小程序暴露服务器绝对路径。
 """
 
 from __future__ import annotations
@@ -48,12 +40,11 @@ from .wechat_auth import (
     code2session,
     issue_token,
     verify_token,
-    wx_settings,
 )
 
 router = APIRouter(prefix="/api/wx", tags=["miniprogram"])
 
-API_VERSION = "1.0.0"
+API_VERSION = "1.1.0"
 LOG_TAIL_LINES = 80
 
 
@@ -70,17 +61,12 @@ def on_startup() -> None:
 @dataclass
 class Principal:
     openid: str
-    source: str  # wechat | password
+    source: str  # wechat
 
     @property
-    def is_admin(self) -> bool:
-        """密码登录视为管理员：可看全部任务、可对任意任务操作。"""
-        return self.source == "password"
-
-    @property
-    def owner_scope(self) -> str | None:
-        """传给 db_wx 的归属过滤。None = 不限归属。"""
-        return None if self.is_admin else self.openid
+    def owner_scope(self) -> str:
+        """“我的任务”的归属过滤值。"""
+        return self.openid
 
 
 def current_principal(authorization: str | None = Header(default=None)) -> Principal:
@@ -90,7 +76,7 @@ def current_principal(authorization: str | None = Header(default=None)) -> Princ
     token = authorization.split(" ", 1)[1].strip()
     payload = verify_token(token)
     if not payload:
-        raise HTTPException(status_code=401, detail="登录已过期，请重新登录")
+        raise HTTPException(status_code=401, detail="登录已过期，请重新进入")
 
     return Principal(openid=str(payload.get("sub") or ""), source=str(payload.get("src") or "wechat"))
 
@@ -121,25 +107,14 @@ _ABS_PATH_RE = re.compile(r"(?<![\w:/])(/(?:[\w.\-]+/)+[\w.\-]*)")
 
 
 def _scrub_paths(text: str | None) -> str:
-    """把服务器绝对路径换成占位符，避免信息泄露。
-
-    真实场景：worker 找不到技能脚本时会直接抛
-    ``can't open file '/opt/harmful-sample-web/data/tasks/<id>/skills/...'``，
-    原样透传到小程序界面上既难看，也暴露了服务器目录结构。
-    """
+    """把服务器绝对路径换成占位符，避免信息泄露。"""
     if not text:
         return text or ""
     return _ABS_PATH_RE.sub("<服务器路径>", text)
 
 
 def _scrub_deep(value):
-    """递归脱敏。
-
-    脱敏统一放在**响应边界**做一次，而不是散落在各个字段上——
-    因为路径会从多个地方漏出来：error_message、current_step、run.log 的 log_tail，
-    以及 summary（它来自 worker 写的原始 summary_json，里面也嵌了命令行）。
-    漏一处就等于没做。
-    """
+    """递归脱敏，统一在响应边界做一次。"""
     if isinstance(value, str):
         return _scrub_paths(value)
     if isinstance(value, dict):
@@ -157,13 +132,18 @@ def _serialize_task(task: dict) -> dict:
     return _scrub_deep(out)
 
 
+def _is_word_file(filename: str) -> bool:
+    return filename.lower().endswith((".doc", ".docx"))
+
+
 def _list_output_files(task_dir: str) -> list[dict]:
+    """小程序只返回 Word 交付文件。"""
     output_dir = Path(task_dir) / "output"
     if not output_dir.exists():
         return []
     files = []
     for path in sorted(output_dir.iterdir()):
-        if path.is_file():
+        if path.is_file() and _is_word_file(path.name):
             files.append({"name": path.name, "size": path.stat().st_size})
     return files
 
@@ -173,29 +153,19 @@ def _log_tail(task_dir: str) -> str:
     if not log_path.exists():
         return ""
     text = log_path.read_text(encoding="utf-8", errors="replace")
-    # 不在这里脱敏：统一由调用方的 _scrub_deep 处理，避免两处逻辑漂移
     return "\n".join(text.splitlines()[-LOG_TAIL_LINES:])
 
 
-def _can_access(task: dict, principal: Principal) -> bool:
-    if principal.is_admin:
-        return True
-    owner = str(task.get("owner_openid") or "")
-    # 历史遗留任务（网页/飞书创建，无归属）对所有人可见，
-    # 与 db_wx._INCLUDE_LEGACY 的策略保持一致
-    if owner == "":
-        return True
-    return owner == principal.openid
-
-
-def _load_owned_task(task_id: str, principal: Principal) -> dict:
+def _load_task(task_id: str) -> dict:
     task = get_task(task_id)
     if not task:
         raise HTTPException(status_code=404, detail="任务不存在")
-    if not _can_access(task, principal):
-        # 用 404 而不是 403，避免通过状态码探测任务是否存在
-        raise HTTPException(status_code=404, detail="任务不存在")
     return task
+
+
+def _can_manage(task: dict, principal: Principal) -> bool:
+    owner = str(task.get("owner_openid") or "")
+    return bool(principal.openid) and owner == principal.openid
 
 
 # --------------------------------------------------------------------------
@@ -213,22 +183,8 @@ def wx_login(payload: dict):
         raise HTTPException(status_code=401, detail=str(exc)) from exc
 
     token, ttl = issue_token(session["openid"], source="wechat")
-    # 注意：session_key 不下发，需要时由服务端另行持有
+    # session_key 不下发，需要时由服务端另行持有
     return {"token": token, "openid": session["openid"], "expires_in": ttl}
-
-
-@router.post("/login/password")
-def password_login(payload: dict):
-    """访问密码兜底登录。用于未配置 AppID 或管理员应急入口。"""
-    if not wx_settings.allow_password_login:
-        raise HTTPException(status_code=403, detail="服务端已关闭密码登录")
-
-    password = str((payload or {}).get("password") or "")
-    if not password or password != settings.app_password:
-        raise HTTPException(status_code=401, detail="访问密码不正确")
-
-    token, ttl = issue_token("", source="password")
-    return {"token": token, "openid": "", "expires_in": ttl, "admin": True}
 
 
 # --------------------------------------------------------------------------
@@ -247,8 +203,7 @@ def health():
 
 @router.get("/stats")
 def stats(principal: Principal = Depends(current_principal)):
-    data = task_stats(principal.owner_scope)
-    return data
+    return task_stats(principal.owner_scope)
 
 
 # --------------------------------------------------------------------------
@@ -259,8 +214,8 @@ def stats(principal: Principal = Depends(current_principal)):
 def _parse_statuses(raw: str | None) -> list[str] | None:
     if not raw:
         return None
-    items = [s.strip() for s in raw.split(",") if s.strip()]
-    valid = [s for s in items if s in ALL_STATUSES]
+    items = [item.strip() for item in raw.split(",") if item.strip()]
+    valid = [item for item in items if item in ALL_STATUSES]
     return valid or None
 
 
@@ -272,10 +227,7 @@ def list_tasks(
     keyword: str | None = Query(None, max_length=60),
     principal: Principal = Depends(current_principal),
 ):
-    """管理视角：不限归属。非管理员调用会被拒绝。"""
-    if not principal.is_admin:
-        raise HTTPException(status_code=403, detail="仅管理员可查看全部任务")
-
+    """全部任务：已登录使用者共享可见。"""
     rows, total = query_tasks(
         page=page,
         size=size,
@@ -294,7 +246,7 @@ def list_my_tasks(
     keyword: str | None = Query(None, max_length=60),
     principal: Principal = Depends(current_principal),
 ):
-    """业务视角：微信登录只看自己的；密码登录（管理员）看全部。"""
+    """我的任务：严格按创建者微信身份过滤。"""
     rows, total = query_tasks(
         page=page,
         size=size,
@@ -317,11 +269,11 @@ def _page_payload(rows: list[dict], total: int, page: int, size: int) -> dict:
 
 @router.get("/tasks/{task_id}")
 def task_detail(task_id: str, principal: Principal = Depends(current_principal)):
-    task = _load_owned_task(task_id, principal)
-    # summary 与 log_tail 里都可能嵌服务器绝对路径，整包过一遍脱敏
+    task = _load_task(task_id)
     return _scrub_deep(
         {
             **_serialize_task(task),
+            "can_manage": _can_manage(task, principal),
             "summary": parse_summary(task),
             "files": _list_output_files(task["task_dir"]),
             "log_tail": _log_tail(task["task_dir"]),
@@ -331,7 +283,7 @@ def task_detail(task_id: str, principal: Principal = Depends(current_principal))
 
 @router.get("/tasks/{task_id}/files")
 def task_files(task_id: str, principal: Principal = Depends(current_principal)):
-    task = _load_owned_task(task_id, principal)
+    task = _load_task(task_id)
     return _list_output_files(task["task_dir"])
 
 
@@ -347,7 +299,7 @@ async def create_task_api(
     file: UploadFile = File(...),
     principal: Principal = Depends(current_principal),
 ):
-    """上传 .xlsx 建任务。校验规则与原网页入口完全一致。"""
+    """上传 .xlsx 建任务。任务名缺省时使用去掉扩展名的文件名。"""
     filename = Path(file.filename or "").name
     if not filename.lower().endswith(".xlsx") or filename.startswith("~$"):
         raise HTTPException(status_code=400, detail="请上传正常的 .xlsx 文件")
@@ -358,7 +310,7 @@ async def create_task_api(
     with (task_dir / "input.xlsx").open("wb") as dst:
         shutil.copyfileobj(file.file, dst)
 
-    task_name = name.strip() or filename
+    task_name = name.strip() or Path(filename).stem
     create_task(task_id, task_name, note.strip(), task_dir, filename)
     set_task_owner(task_id, principal.openid, principal.source)
     enqueue_task(task_id)
@@ -366,12 +318,14 @@ async def create_task_api(
     return {"task_id": task_id, "name": task_name}
 
 
-_RESUMABLE = {"paused_captcha", "partial_completed", "failed"}
+_RESUMABLE = {"paused_captcha", "partial_completed", "failed", "cancelled"}
 
 
 @router.post("/tasks/{task_id}/resume")
 def resume_task(task_id: str, principal: Principal = Depends(current_principal)):
-    task = _load_owned_task(task_id, principal)
+    task = _load_task(task_id)
+    if not _can_manage(task, principal):
+        raise HTTPException(status_code=404, detail="任务不存在")
     if task["status"] not in _RESUMABLE:
         return {"ok": True, "resumed": False, "status": task["status"]}
 
@@ -382,7 +336,9 @@ def resume_task(task_id: str, principal: Principal = Depends(current_principal))
 
 @router.post("/tasks/{task_id}/cancel")
 def cancel_task_api(task_id: str, principal: Principal = Depends(current_principal)):
-    _load_owned_task(task_id, principal)
+    task = _load_task(task_id)
+    if not _can_manage(task, principal):
+        raise HTTPException(status_code=404, detail="任务不存在")
     ok = cancel_task(task_id)
     current = get_task(task_id)
     return {"ok": ok, "status": current["status"] if current else ""}
@@ -395,10 +351,13 @@ def cancel_task_api(task_id: str, principal: Principal = Depends(current_princip
 
 @router.get("/tasks/{task_id}/download/{filename}")
 def download(task_id: str, filename: str, principal: Principal = Depends(current_principal)):
-    task = _load_owned_task(task_id, principal)
+    task = _load_task(task_id)
 
     # Path(...).name 归一，`../../etc/passwd` 会被压成 `passwd`
     safe_name = Path(filename).name
+    if not _is_word_file(safe_name):
+        raise HTTPException(status_code=404, detail="文件不存在")
+
     path = Path(task["task_dir"]) / "output" / safe_name
     if not path.exists() or not path.is_file():
         raise HTTPException(status_code=404, detail="文件不存在")
