@@ -1,0 +1,153 @@
+.nav-row {
+  display: flex;
+  align-items: center;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.editor {
+  margin-top: 24rpx;
+}
+
+.decl-input {
+  width: 100%;
+  min-height: 320rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: var(--well);
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+
+.placeholder {
+  color: var(--faint);
+}
+
+.extra-toggle {
+  margin-top: 20rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  color: var(--primary);
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.extra-input {
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  background: var(--well);
+  font-size: 29rpx;
+  min-height: 84rpx;
+}
+
+.extra-area {
+  min-height: 120rpx;
+}
+
+.detect-btn {
+  margin-top: 32rpx;
+}
+
+.btn-loading {
+  opacity: 0.7;
+}
+
+.verdict {
+  margin-top: 32rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.verdict-label {
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.verdict.ok .verdict-label {
+  color: var(--got);
+}
+
+.verdict.warn .verdict-label {
+  color: var(--blocked-ink);
+  background: var(--blocked-wash);
+  border-radius: 16rpx;
+  padding: 8rpx 32rpx;
+}
+
+.verdict.bad .verdict-label {
+  color: var(--bad);
+  background: var(--bad-wash);
+  border-radius: 16rpx;
+  padding: 8rpx 32rpx;
+}
+
+.section {
+  margin-top: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.finding {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: var(--well);
+}
+
+.finding-head {
+  align-items: center;
+}
+
+.finding-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sev {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.sev.bad {
+  color: var(--bad);
+  background: var(--bad-wash);
+}
+
+.sev.warn {
+  color: var(--blocked-ink);
+  background: var(--blocked-wash);
+}
+
+.sev.muted {
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.finding-evidence {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: var(--ink-2);
+}
+
+.finding-fix {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: var(--primary);
+}

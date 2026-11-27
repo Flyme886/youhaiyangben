@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="nav" style="padding-top: {{nav.top}}px; height: {{nav.bottom}}px; padding-right: {{nav.reserve}}px;">
+    <view class="nav-row" style="height: {{nav.height}}px;">
+      <text class="nav-title">舆情日报</text>
+    </view>
+  </view>
+
+  <view class="panel panel-pad">
+    <picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDateChange">
+      <view class="row date-row" hover-class="row-press" aria-role="button">
+        <text class="date-label">日期</text>
+        <text class="date-value grow">{{date}}</text>
+        <view class="date-caret" aria-hidden="true"></view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="panel panel-pad">
+    <block wx:if="{{loadingMaterials}}">
+      <view class="skeleton sk-line"></view>
+      <view class="skeleton sk-line sk-line-short"></view>
+    </block>
+
+    <view wx:elif="{{materialsError}}" class="notice notice-bad">
+      <text>{{materialsError}}</text>
+      <view class="btn btn-sm btn-soft retry" hover-class="btn-press" bindtap="loadMaterials">重试</view>
+    </view>
+
+    <block wx:else>
+      <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" class="channel">
+        <view class="row channel-head">
+          <text class="channel-label">{{group.label}}</text>
+          <text class="channel-count">{{group.items.length}} 条</text>
+        </view>
+        <view wx:if="{{!group.items.length}}" class="channel-empty">当日无素材</view>
+        <view
+          wx:for="{{group.items}}"
+          wx:key="id"
+          class="material"
+          hover-class="row-press"
+          bindtap="onCopyLink"
+          data-url="{{item.url}}"
+        >
+          <text class="material-title">{{item.title}}</text>
+        </view>
+      </view>
+
+      <view
+        class="btn btn-primary gen-btn {{genLoading || !hasData ? 'btn-loading' : ''}}"
+        hover-class="btn-press"
+        bindtap="onGenerate"
+        aria-role="button"
+      >{{genLoading ? '生成中…' : (hasData ? '生成日报' : '当日无素材')}}</view>
+    </block>
+  </view>
+
+  <view wx:if="{{reportError}}" class="notice notice-bad">{{reportError}}</view>
+
+  <block wx:if="{{report}}">
+    <view class="panel panel-pad report">
+      <view class="row report-head">
+        <text class="report-title">{{report.date}} 日报</text>
+        <view
+          class="btn btn-sm btn-soft"
+          hover-class="btn-press"
+          bindtap="onDownload"
+        >{{downloading ? '下载中…' : '下载 Word'}}</view>
+      </view>
+
+      <view wx:for="{{report.articles}}" wx:key="sourceId" class="article">
+        <text class="article-title">{{item.title}}</text>
+        <text class="article-body">{{item.body}}</text>
+      </view>
+    </view>
+  </block>
+</view>

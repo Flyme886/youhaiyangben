@@ -127,7 +127,8 @@ function request(options) {
     data = {},
     header = {},
     showError = true,
-    silent401 = false
+    silent401 = false,
+    timeout
   } = options;
 
   return new Promise((resolve, reject) => {
@@ -135,7 +136,7 @@ function request(options) {
       url: buildUrl(url),
       method,
       data,
-      timeout: config.timeout,
+      timeout: timeout || config.timeout,
       header: Object.assign({ 'content-type': 'application/json' }, authHeader(), header),
       success(res) {
         const status = res.statusCode;
