@@ -1,74 +1,102 @@
-<view class="page">
-  <view class="nav" style="padding-top: {{nav.top}}px; height: {{nav.bottom}}px; padding-right: {{nav.reserve}}px;">
-    <view class="nav-row" style="height: {{nav.height}}px;">
-      <text class="nav-title">声明研判</text>
-    </view>
-  </view>
+<view class="gj-page {{noBlur ? 'no-blur' : ''}}">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-b"></view>
+  <view class="orb orb-c"></view>
 
-  <view class="panel panel-pad editor">
-    <textarea
-      class="decl-input"
-      value="{{form.text}}"
-      placeholder="粘贴要发布的声明全文"
-      placeholder-class="placeholder"
-      maxlength="20000"
-      bindinput="onInput"
-      data-field="text"
-      disable-default-padding
-    ></textarea>
-
-    <view class="extra-toggle" hover-class="row-press" bindtap="onToggleExtra" aria-role="button">
-      <text>{{extraOpen ? '收起补充信息' : '补充信息'}}</text>
-    </view>
-
-    <block wx:if="{{extraOpen}}">
-      <input class="extra-input" value="{{form.title}}" placeholder="标题" maxlength="200" bindinput="onInput" data-field="title" />
-      <textarea class="extra-input extra-area" value="{{form.context}}" placeholder="事件背景" maxlength="5000" bindinput="onInput" data-field="context" auto-height></textarea>
-      <textarea class="extra-input extra-area" value="{{form.questions}}" placeholder="公众关注的问题" maxlength="3000" bindinput="onInput" data-field="questions" auto-height></textarea>
-      <textarea class="extra-input extra-area" value="{{form.history}}" placeholder="此前的回应情况" maxlength="10000" bindinput="onInput" data-field="history" auto-height></textarea>
-    </block>
-
-    <view
-      class="btn btn-primary detect-btn {{loading ? 'btn-loading' : ''}}"
-      hover-class="btn-press"
-      bindtap="onDetect"
-      aria-role="button"
-    >{{loading ? '研判中…' : '开始研判'}}</view>
-  </view>
-
-  <view wx:if="{{error}}" class="notice notice-bad">{{error}}</view>
-
-  <block wx:if="{{result}}">
-    <view class="panel panel-pad verdict {{result.verdict.cls}}">
-      <text class="verdict-label">{{result.verdict.label}}</text>
-    </view>
-
-    <view wx:if="{{result.ruleFindings.length}}" class="panel panel-pad section">
-      <text class="section-title">规则检查</text>
-      <view wx:for="{{result.ruleFindings}}" wx:key="id" class="finding">
-        <view class="row finding-head">
-          <text class="finding-name grow">{{item.name}}</text>
-          <view class="sev {{item.sevCls}}">{{item.severity}}</view>
-        </view>
-        <text class="finding-evidence">{{item.evidence}}</text>
-        <text class="finding-fix">{{item.fix}}</text>
+  <view class="shell">
+    <view class="head" style="padding-top: {{nav.top}}px;">
+      <view class="head-row" style="height: {{nav.height}}px; padding-right: {{nav.reserve}}px;">
+        <text class="h1">声明研判</text>
       </view>
     </view>
 
-    <view wx:if="{{result.judgeFindings.length}}" class="panel panel-pad section">
-      <text class="section-title">模型研判</text>
-      <view wx:for="{{result.judgeFindings}}" wx:key="id" class="finding">
-        <view class="row finding-head">
-          <text class="finding-name grow">{{item.name}}</text>
-          <view class="sev {{item.sevCls}}">{{item.severity}}</view>
+    <view class="glass editor">
+      <textarea
+        class="decl"
+        value="{{form.text}}"
+        placeholder="粘贴声明全文"
+        placeholder-class="ph"
+        maxlength="20000"
+        bindinput="onInput"
+        data-field="text"
+        disable-default-padding
+      ></textarea>
+
+      <view class="extra-row">
+        <view class="extra-btn" hover-class="press" bindtap="onToggleExtra" aria-role="button">
+          <text class="plus-sign">{{extraOpen ? '−' : '+'}}</text>
+          <text>补充背景信息</text>
         </view>
-        <text class="finding-evidence">{{item.evidence}}</text>
-        <text class="finding-fix">{{item.fix}}</text>
       </view>
+
+      <block wx:if="{{extraOpen}}">
+        <input class="extra-input" value="{{form.title}}" placeholder="标题" maxlength="200" bindinput="onInput" data-field="title" />
+        <textarea class="extra-input extra-area" value="{{form.context}}" placeholder="事件背景" maxlength="5000" bindinput="onInput" data-field="context" auto-height disable-default-padding></textarea>
+        <textarea class="extra-input extra-area" value="{{form.questions}}" placeholder="公众关注的问题" maxlength="3000" bindinput="onInput" data-field="questions" auto-height disable-default-padding></textarea>
+        <textarea class="extra-input extra-area" value="{{form.history}}" placeholder="此前的回应情况" maxlength="10000" bindinput="onInput" data-field="history" auto-height disable-default-padding></textarea>
+      </block>
+
+      <view
+        class="btn-primary detect {{loading ? 'busy' : ''}}"
+        hover-class="press"
+        bindtap="onDetect"
+        aria-role="button"
+      >{{loading ? '研判中…' : (result ? '重新研判' : '开始研判')}}</view>
     </view>
 
-    <view wx:if="{{!result.ruleFindings.length && !result.judgeFindings.length}}" class="panel panel-pad section">
-      <text class="section-title">规则检查与模型研判均未发现问题</text>
+    <view wx:if="{{error}}" class="glass notice">
+      <text>{{error}}</text>
     </view>
-  </block>
+
+    <view wx:if="{{result}}" class="glass result">
+      <view class="verdict-row">
+        <view class="verdict-left">
+          <text class="verdict {{result.verdictCls}}">{{result.verdictLabel}}</text>
+          <text class="pcount num">{{result.problemCount}} 项问题</text>
+        </view>
+        <view class="share-btn glass-inner" hover-class="press" bindtap="onShareShot" aria-role="button" aria-label="转发截图">
+          <view class="i-share" aria-hidden="true"></view>
+        </view>
+      </view>
+
+      <view wx:if="{{result.hasProblems}}">
+        <view wx:for="{{result.findings}}" wx:key="id" class="problem">
+          <view class="p-head">
+            <view class="badge {{item.sevCls}}">{{item.sevText}}</view>
+            <view class="p-body">
+              <text class="p-name">{{item.name}}</text>
+              <text class="p-evidence">{{item.evidence}}</text>
+            </view>
+          </view>
+
+          <view class="advice glass-inner">
+            <view class="advice-head">
+              <view class="i-bulb" aria-hidden="true"></view>
+              <text>修改建议</text>
+            </view>
+
+            <view wx:if="{{item.kind === 'elements'}}" class="tags">
+              <view
+                wx:for="{{item.elements}}"
+                wx:for-item="el"
+                wx:key="label"
+                class="tag {{el.missing ? 'tag-on' : ''}}"
+              >{{el.label}}</view>
+            </view>
+
+            <view wx:elif="{{item.kind === 'sign'}}" class="sign-box">
+              <text>单位全称</text>
+              <text>YYYY年M月D日</text>
+            </view>
+
+            <text wx:else class="advice-text">{{item.fix}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="no-problem">规则检查与模型研判均未发现问题</view>
+    </view>
+  </view>
+
+  <canvas type="2d" id="shot" class="shot-canvas"></canvas>
 </view>

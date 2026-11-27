@@ -1,13 +1,9 @@
 const taskApi = require('../../services/task');
 const { ensureLogin } = require('../../utils/auth');
-const { describeStep, isLive } = require('../../utils/status');
+const { isLive } = require('../../utils/status');
 const { formatShort } = require('../../utils/util');
+const { shouldDisableBlur } = require('../../utils/ui');
 const config = require('../../config/index');
-
-const SCOPES = [
-  { key: 'all', label: '全部任务' },
-  { key: 'mine', label: '我的任务' }
-];
 
 const FILTERS = [
   { key: 'all', label: '全部', status: '' },
@@ -19,28 +15,25 @@ const FILTERS = [
 const SEARCH_DEBOUNCE = 400;
 
 function enrich(task) {
-  const live = isLive(task.status);
-  const missing = Number(task.issue_count || 0);
-  const needsImages = task.status === 'partial_completed' && missing > 0;
   return Object.assign({}, task, {
-    live,
+    live: isLive(task.status),
     nameText: task.name || '未命名任务',
     createdText: formatShort(task.created_at),
-    detailText: live ? describeStep(task.current_step) : (needsImages ? '缺图 ' + missing + ' 条' : ''),
-    detailWarn: needsImages
+    missing: Number(task.issue_count || 0)
   });
 }
 
 Page({
   data: {
     nav: { top: 24, height: 32, reserve: 100, bottom: 64 },
-    scopes: SCOPES,
-    scope: 'all',
+    noBlur: false,
     filters: FILTERS,
     activeFilter: 'all',
+    scope: 'all',
     keyword: '',
     list: [],
     total: 0,
+    missingTotal: 0,
     page: 1,
     hasMore: true,
     loading: false,
@@ -53,10 +46,12 @@ Page({
     this.searchTimer = null;
     const app = getApp();
     if (app && app.navMetrics) this.setData({ nav: app.navMetrics() });
+    this.setData({ noBlur: shouldDisableBlur() });
     this.boot();
   },
 
   onShow() {
+    this.syncTabBar();
     if (this.booted) this.reload();
   },
 
@@ -67,6 +62,12 @@ Page({
   onUnload() {
     this.stopPoll();
     clearTimeout(this.searchTimer);
+  },
+
+  syncTabBar() {
+    if (typeof this.getTabBar !== 'function') return;
+    const tabBar = this.getTabBar();
+    if (tabBar) tabBar.setData({ selected: 0 });
   },
 
   boot() {
@@ -125,6 +126,7 @@ Page({
           list: merged,
           page: reset && silent ? Math.max(1, Math.ceil(merged.length / config.pageSize)) : params.page,
           total,
+          missingTotal: merged.reduce((sum, item) => sum + (Number(item.issue_count) || 0), 0),
           hasMore: merged.length < total,
           loading: false,
           firstLoading: false,
@@ -156,7 +158,7 @@ Page({
 
   resetAndLoad() {
     this.stopPoll();
-    this.setData({ list: [], page: 1, hasMore: true, firstLoading: true, error: '' });
+    this.setData({ list: [], page: 1, hasMore: true, firstLoading: true, error: '', missingTotal: 0 });
     return this.loadList(true);
   },
 
@@ -177,9 +179,9 @@ Page({
     }
   },
 
-  onScopeTap(e) {
-    const scope = e.currentTarget.dataset.key;
-    if (scope === this.data.scope) return;
+  /** “只看我的”开关：开 = 我的任务 */
+  onToggleMine() {
+    const scope = this.data.scope === 'mine' ? 'all' : 'mine';
     this.setData({ scope });
     this.resetAndLoad();
   },

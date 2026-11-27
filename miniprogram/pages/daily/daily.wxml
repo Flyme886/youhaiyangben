@@ -1,70 +1,114 @@
-<view class="page">
-  <view class="nav" style="padding-top: {{nav.top}}px; height: {{nav.bottom}}px; padding-right: {{nav.reserve}}px;">
-    <view class="nav-row" style="height: {{nav.height}}px;">
-      <text class="nav-title">舆情日报</text>
-    </view>
-  </view>
+<view class="gj-page {{noBlur ? 'no-blur' : ''}}">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-b"></view>
+  <view class="orb orb-c"></view>
 
-  <view class="panel panel-pad">
-    <picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDateChange">
-      <view class="row date-row" hover-class="row-press" aria-role="button">
-        <text class="date-label">日期</text>
-        <text class="date-value grow">{{date}}</text>
-        <view class="date-caret" aria-hidden="true"></view>
+  <view class="shell">
+    <view class="head" style="padding-top: {{nav.top}}px;">
+      <view class="head-row" style="height: {{nav.height}}px; padding-right: {{nav.reserve}}px;">
+        <text class="h1">舆情日报</text>
       </view>
-    </picker>
-  </view>
+    </view>
 
-  <view class="panel panel-pad">
-    <block wx:if="{{loadingMaterials}}">
-      <view class="skeleton sk-line"></view>
-      <view class="skeleton sk-line sk-line-short"></view>
-    </block>
+    <view class="glass datebar">
+      <view class="arrow" hover-class="press" bindtap="onPrev" aria-role="button" aria-label="前一天">
+        <view class="i-arrow-l" aria-hidden="true"></view>
+      </view>
+      <picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDateChange">
+        <view class="date-center">
+          <text class="num date-text">{{dateLabel}}</text>
+        </view>
+      </picker>
+      <view
+        class="arrow {{isToday ? 'arrow-off' : ''}}"
+        hover-class="{{isToday ? 'none' : 'press'}}"
+        bindtap="onNext"
+        aria-role="button"
+        aria-label="后一天"
+        aria-disabled="{{isToday}}"
+      >
+        <view class="i-arrow-r" aria-hidden="true"></view>
+      </view>
+    </view>
 
-    <view wx:elif="{{materialsError}}" class="notice notice-bad">
-      <text>{{materialsError}}</text>
-      <view class="btn btn-sm btn-soft retry" hover-class="btn-press" bindtap="loadMaterials">重试</view>
+    <view class="glass counts">
+      <view class="cell">
+        <text class="num cnum {{counts.sjtu > 0 ? '' : 'cnum-zero'}}">{{counts.sjtu}}</text>
+        <text class="clabel">交大版</text>
+      </view>
+      <view class="cell cell-mid">
+        <text class="num cnum {{counts.university > 0 ? '' : 'cnum-zero'}}">{{counts.university}}</text>
+        <text class="clabel">高校群</text>
+      </view>
+      <view class="cell">
+        <text class="num cnum {{counts.science_edu > 0 ? '' : 'cnum-zero'}}">{{counts.science_edu}}</text>
+        <text class="clabel">科教圈</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMaterials}}" class="glass list">
+      <view wx:for="{{[1, 2]}}" wx:key="*this" class="row">
+        <view class="skeleton sk-line"></view>
+        <view class="skeleton sk-line sk-short"></view>
+      </view>
+    </view>
+
+    <view wx:elif="{{materialsError}}" class="glass empty">
+      <text class="empty-text">{{materialsError}}</text>
+      <view class="btn-mini" hover-class="press" bindtap="onRetry">重试</view>
+    </view>
+
+    <view wx:elif="{{allEmpty}}" class="glass empty-state">
+      <view class="empty-icon">
+        <view class="i-doc-big" aria-hidden="true"></view>
+      </view>
+      <text class="empty-title">{{isToday ? '今天还没有素材' : '这天还没有素材'}}</text>
+      <view class="btn-primary cta" hover-class="press" bindtap="onGoGrab" aria-role="button">
+        <text>去样本抓取</text>
+        <view class="i-arrow-go" aria-hidden="true"></view>
+      </view>
     </view>
 
     <block wx:else>
-      <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" class="channel">
-        <view class="row channel-head">
-          <text class="channel-label">{{group.label}}</text>
-          <text class="channel-count">{{group.items.length}} 条</text>
-        </view>
-        <view wx:if="{{!group.items.length}}" class="channel-empty">当日无素材</view>
-        <view
-          wx:for="{{group.items}}"
-          wx:key="id"
-          class="material"
-          hover-class="row-press"
-          bindtap="onCopyLink"
-          data-url="{{item.url}}"
-        >
-          <text class="material-title">{{item.title}}</text>
+      <view class="glass list">
+        <view wx:for="{{groups}}" wx:key="key" wx:for-item="group">
+          <view wx:if="{{group.items.length}}" class="group">
+            <view class="group-head">
+              <text class="group-label">{{group.label}}</text>
+              <text class="num group-count">{{group.items.length}}</text>
+            </view>
+            <view
+              wx:for="{{group.items}}"
+              wx:key="id"
+              class="material"
+              hover-class="row-press"
+              bindtap="onCopyLink"
+              data-url="{{item.url}}"
+            >
+              <text class="material-title">{{item.title}}</text>
+            </view>
+          </view>
         </view>
       </view>
 
       <view
-        class="btn btn-primary gen-btn {{genLoading || !hasData ? 'btn-loading' : ''}}"
-        hover-class="btn-press"
+        class="btn-primary gen {{genLoading ? 'busy' : ''}}"
+        hover-class="press"
         bindtap="onGenerate"
         aria-role="button"
-      >{{genLoading ? '生成中…' : (hasData ? '生成日报' : '当日无素材')}}</view>
+      >{{genLoading ? '生成中…' : '生成日报'}}</view>
     </block>
-  </view>
 
-  <view wx:if="{{reportError}}" class="notice notice-bad">{{reportError}}</view>
+    <view wx:if="{{reportError}}" class="glass notice">
+      <text>{{reportError}}</text>
+    </view>
 
-  <block wx:if="{{report}}">
-    <view class="panel panel-pad report">
-      <view class="row report-head">
-        <text class="report-title">{{report.date}} 日报</text>
-        <view
-          class="btn btn-sm btn-soft"
-          hover-class="btn-press"
-          bindtap="onDownload"
-        >{{downloading ? '下载中…' : '下载 Word'}}</view>
+    <view wx:if="{{report}}" class="glass report">
+      <view class="report-head">
+        <text class="num report-date">{{report.date}} 日报</text>
+        <view class="dl glass-inner" hover-class="press" bindtap="onDownload" aria-role="button">
+          {{downloading ? '下载中…' : '下载 Word'}}
+        </view>
       </view>
 
       <view wx:for="{{report.articles}}" wx:key="sourceId" class="article">
@@ -72,5 +116,5 @@
         <text class="article-body">{{item.body}}</text>
       </view>
     </view>
-  </block>
+  </view>
 </view>

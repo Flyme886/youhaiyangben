@@ -8,6 +8,15 @@ App({
   },
 
   onLaunch() {
+    // 正式版 / 体验版一律关闭 vConsole 等调试面板（开发版仍可在开发者工具里调试）
+    if (config.env === 'prod' && wx.setEnableDebug) {
+      try {
+        wx.setEnableDebug({ enableDebug: false });
+      } catch (e) {
+        /* 忽略：部分基础库不支持 */
+      }
+    }
+
     const problems = config.validate();
     if (problems.length) {
       console.error('[app] 配置自检未通过：\n' + problems.map((item, index) => (index + 1) + '. ' + item).join('\n'));

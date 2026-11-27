@@ -1,0 +1,115 @@
+/* ============================================================
+   舆见 · 毛玻璃改版 —— 设计变量与通用样式
+   来源：设计包 styles/tokens.wxss（rpx = px × 750 / 390 ≈ px × 1.923）
+   改动说明：
+   · 变量挂在 .gj-page 根节点上，而不是全局 page，
+     这样 task-detail / task-new 两个未改版页面仍沿用旧色板，不会被牵连；
+   · .glass / .glass-inner / .btn-primary / .orb 等类本身仍是全局类。
+   ============================================================ */
+
+.gj-page {
+  /* —— 颜色 —— */
+  --bg: #f4f5f9;               /* 页面底色：冷白，不带绿 */
+  --ink: #151a26;              /* 主文字 / 主按钮底色 */
+  --ink-2: #5a6070;            /* 次级文字 */
+  --ink-3: #6b7080;            /* 时间等辅助文字 */
+  --ink-muted: #9096a6;        /* 空值数字 "0"、箭头 */
+  --accent: #3b4fd8;           /* 靛蓝：选中态、链接、建议标题 */
+  --accent-deep: #2b3aa8;      /* 靛蓝标签内文字 */
+  --accent-soft: rgba(59, 79, 216, 0.1);
+  --danger: #b42318;           /* "需重写"、高风险 */
+  --danger-soft: rgba(180, 35, 24, 0.1);
+  --warn: #9a5208;             /* 中风险文字 */
+  --warn-soft: rgba(217, 130, 43, 0.14);
+  --divider: rgba(21, 26, 38, 0.07);
+  --chip-neutral: rgba(21, 26, 38, 0.05);
+
+  /* —— 背景光斑 —— */
+  --orb-violet: #e7e3fc;
+  --orb-sky: #d3e6f9;
+  --orb-peach: #fbe6d3;
+  --orb-rose: #f8dce2;
+
+  /* —— 圆角 —— */
+  --r-card: 46rpx;
+  --r-field: 28rpx;
+  --r-btn: 32rpx;
+  --r-chip: 16rpx;
+
+  /* —— 字体 —— */
+  --font: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Noto Sans SC', sans-serif;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+/* 数字统一等宽 */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* —— 毛玻璃卡片 —— */
+.glass {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20rpx 58rpx rgba(30, 40, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+/* 玻璃卡里再套的一层浅白卡 */
+.glass-inner {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8rpx 32rpx rgba(30, 40, 80, 0.05);
+}
+
+/* —— 不支持模糊时的兜底 —— */
+.no-blur .glass {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.no-blur .glass-strong {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.no-blur .glass-inner {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* —— 背景光斑 —— */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* —— 主按钮（深墨色） ——
+   注意：app.wxss 里旧的绿色 .btn-primary 定义在后，会覆盖同名类，
+   所以这里加 .gj-page 前缀提高优先级，未改版页面仍用旧按钮样式。 */
+.gj-page .btn-primary {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 16rpx 40rpx rgba(21, 26, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.gj-page .btn-primary::after {
+  border: none;
+}
+
+.gj-page .btn-primary.btn-disabled {
+  opacity: 0.45;
+}

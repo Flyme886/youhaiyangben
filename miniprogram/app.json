@@ -7,10 +7,11 @@
     "pages/daily/daily"
   ],
   "tabBar": {
-    "color": "#7d8983",
-    "selectedColor": "#1f6a54",
+    "custom": true,
+    "color": "#5a6070",
+    "selectedColor": "#3b4fd8",
     "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/tasks/tasks",
