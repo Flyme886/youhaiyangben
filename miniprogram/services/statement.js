@@ -16,4 +16,17 @@ function detectStatement(payload) {
   });
 }
 
-module.exports = { detectStatement };
+/**
+ * 案例库：GET /api/wx/statements/cases
+ * 返回: { count, cases: [{ id, 资料类型(full|excerpt|no_statement|report), 资料状态, 主体, 事件, 标题, 全文,
+ *                         反响(好|差|混合|未评价), 事件简述, 问题标签[], 亮点标签[], 原文URL, 反响证据[{来源,URL,要点}] }] }
+ * 约 220KB，页面内只拉一次并缓存在内存。
+ */
+function getCases() {
+  return request({
+    url: '/statements/cases',
+    showError: false
+  });
+}
+
+module.exports = { detectStatement, getCases };

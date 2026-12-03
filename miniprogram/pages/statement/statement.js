@@ -1,5 +1,48 @@
-const { detectStatement } = require('../../services/statement');
+const { detectStatement, getCases } = require('../../services/statement');
 const { shouldDisableBlur } = require('../../utils/ui');
+
+/* ---------------- 案例参考（与服务器网页版 statement.html 的逻辑一致） ---------------- */
+
+/** 问题编号 → 案例库「问题标签」里的关键词（任一关键词被标签包含即算匹配） */
+const CASE_TAG_MAP = {
+  B1: ['事实要素缺失'], B2: ['只有结论'], B3: ['依据', '格式不规范'], B4: ['模糊表述'],
+  D1: ['官腔套话'], D3: ['威胁', '恐吓', '傲慢'], E1: ['泄露隐私'], E3: ['没有后续', '时间表'],
+  A3: ['格式不规范'], A4: ['回应迟缓'], C1: ['避重就轻', '答非所问'],
+  C3: ['处理过轻', '不对称'], E2: ['程序', '只有结论', '事实要素缺失'], B5: ['矛盾'],
+  C5: ['护短', '过度维护'], D2: ['冷漠', '共情'], A1: ['格式不规范', '回应迟缓'],
+  A2: ['格式不规范', '落款', '日期'], C2: ['偷换概念'], C4: ['推责', '甩锅'], D4: ['傲慢', '格式不规范']
+};
+
+const REACTION_CLS = { 好: 'good', 差: 'bad', 混合: 'mixed' };
+const KIND_LABEL = { full: '声明全文', excerpt: '声明摘录', no_statement: '无声明记录', report: '风险研判报告摘录' };
+
+function findRefCases(cases, issueId) {
+  const keys = CASE_TAG_MAP[issueId] || [];
+  if (!keys.length) return [];
+  return (cases || []).filter((c) =>
+    (c['问题标签'] || []).some((tag) => keys.some((k) => String(tag).indexOf(k) !== -1))
+  );
+}
+
+function normCase(c) {
+  const reaction = c['反响'] || '未评价';
+  return {
+    id: c.id,
+    reaction,
+    rvCls: REACTION_CLS[reaction] || 'none',
+    kindLabel: KIND_LABEL[c['资料类型']] || '',
+    party: c['主体'] || '',
+    event: c['事件'] || '',
+    brief: c['事件简述'] || '',
+    full: c['全文'] || '',
+    url: c['原文URL'] || '',
+    evidence: (c['反响证据'] || []).map((e) => ({
+      source: e && e['来源'] ? e['来源'] : '',
+      point: e && e['要点'] ? e['要点'] : '',
+      url: e && e['URL'] ? e['URL'] : ''
+    }))
+  };
+}
 
 const VERDICT_CLS = {
   '合格': 'ok',
@@ -58,7 +101,9 @@ Page({
     extraOpen: false,
     loading: false,
     result: null,
-    error: ''
+    error: '',
+    refsOpen: false,
+    refs: []
   },
 
   onLoad() {
@@ -66,7 +111,83 @@ Page({
       nav: getApp().navMetrics(),
       noBlur: shouldDisableBlur()
     });
+    this._cases = [];
+    this._casesPromise = null;
+    this.loadCases();
   },
+
+  /* ---------------- 案例库 ---------------- */
+
+  /** 只拉一次；失败时清掉 promise，下次点「查看案例」会再试 */
+  loadCases() {
+    if (this._casesPromise) return this._casesPromise;
+    const app = getApp();
+    const ready = app && app.whenLoginReady ? app.whenLoginReady() : Promise.resolve(null);
+    this._casesPromise = ready
+      .then(() => getCases())
+      .then((res) => {
+        this._cases = (res && res.cases) || [];
+        if (this.data.result) this.setData({ 'result.findings': this.withRefs(this._findings || []) });
+        return this._cases;
+      })
+      .catch((err) => {
+        this._casesPromise = null;
+        throw err;
+      });
+    return this._casesPromise;
+  },
+
+  /** 给每条问题标上可对照的案例数 */
+  withRefs(findings) {
+    return findings.map((f) => Object.assign({}, f, {
+      refCount: findRefCases(this._cases, f.id).length
+    }));
+  },
+
+  onOpenRefs(e) {
+    const id = e.currentTarget.dataset.id;
+    const finding = (this._findings || []).find((f) => f.id === id);
+    if (!finding || !CASE_TAG_MAP[id]) return;
+
+    const open = () => {
+      const refs = findRefCases(this._cases, id).map(normCase);
+      if (!refs.length) {
+        wx.showToast({ title: '这类问题还没有收录案例', icon: 'none' });
+        return;
+      }
+      this.setData({ refsOpen: true, refs });
+    };
+
+    if (this._casesPromise && this._cases.length) {
+      open();
+      return;
+    }
+    wx.showLoading({ title: '加载案例', mask: true });
+    this.loadCases()
+      .then(() => {
+        wx.hideLoading();
+        open();
+      })
+      .catch(() => {
+        wx.hideLoading();
+        wx.showToast({ title: '案例库加载失败，请稍后重试', icon: 'none' });
+      });
+  },
+
+  onCloseRefs() {
+    this.setData({ refsOpen: false });
+  },
+
+  onCopyUrl(e) {
+    const url = e.currentTarget.dataset.url;
+    if (!url) {
+      wx.showToast({ title: '这条没有原文链接', icon: 'none' });
+      return;
+    }
+    wx.setClipboardData({ data: url });
+  },
+
+  noop() {},
 
   onShow() {
     if (typeof this.getTabBar !== 'function') return;
@@ -101,6 +222,7 @@ Page({
 
         const findings = ruleFindings.concat(judgeFindings)
           .sort((a, b) => a.order - b.order);
+        this._findings = findings;
 
         this.setData({
           loading: false,
@@ -110,7 +232,7 @@ Page({
             problemCount: findings.length,
             hasProblems: findings.length > 0,
             ruleCount: ruleFindings.length,
-            findings
+            findings: this.withRefs(findings)
           }
         });
       })
