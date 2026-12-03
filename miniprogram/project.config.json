@@ -68,12 +68,6 @@
           "pathName": "pages/task-detail/task-detail",
           "query": "id=demo",
           "scene": null
-        },
-        {
-          "name": "登录页",
-          "pathName": "pages/login/login",
-          "query": "",
-          "scene": null
         }
       ]
     }
