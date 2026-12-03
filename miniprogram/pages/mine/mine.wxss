@@ -1,0 +1,143 @@
+.intro {
+  padding: 32rpx 8rpx 40rpx;
+}
+
+/* ---------- 账号 ---------- */
+
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 88rpx;
+  height: 88rpx;
+  margin-right: 26rpx;
+  border-radius: 50%;
+  background: var(--primary-wash);
+  overflow: hidden;
+}
+
+.avatar-head {
+  position: absolute;
+  top: 20rpx;
+  left: 32rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.avatar-body {
+  position: absolute;
+  top: 52rpx;
+  left: 20rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.who {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.who-id {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.health {
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+
+.health-dot {
+  width: 14rpx;
+  height: 14rpx;
+  margin-right: 18rpx;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.health-ok .health-dot {
+  background: var(--got);
+}
+
+.health-bad {
+  color: var(--bad);
+}
+
+.health-bad .health-dot {
+  background: var(--bad);
+}
+
+.health-retry {
+  color: var(--primary);
+}
+
+/* ---------- 统计 ---------- */
+
+.stats {
+  display: flex;
+  overflow: hidden;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx 0 28rpx;
+}
+
+.stat + .stat {
+  border-left: 1rpx solid var(--line);
+}
+
+.stat-n {
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stat-bad {
+  color: var(--bad);
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--muted);
+}
+
+/* ---------- 常见问题 ---------- */
+
+.faq + .faq {
+  border-top: 1rpx solid var(--line);
+}
+
+.faq-on {
+  font-weight: 600;
+}
+
+.faq-a {
+  display: block;
+  padding: 0 32rpx 32rpx;
+  margin-top: -8rpx;
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* ---------- 环境 / 退出 ---------- */
+
+.env {
+  margin-top: 48rpx;
+}
+
+.logout {
+  margin-top: 48rpx;
+}

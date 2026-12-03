@@ -3,30 +3,9 @@
     "pages/tasks/tasks",
     "pages/task-detail/task-detail",
     "pages/task-new/task-new",
-    "pages/statement/statement",
-    "pages/daily/daily"
+    "pages/mine/mine",
+    "pages/login/login"
   ],
-  "tabBar": {
-    "custom": true,
-    "color": "#5a6070",
-    "selectedColor": "#3b4fd8",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "white",
-    "list": [
-      {
-        "pagePath": "pages/tasks/tasks",
-        "text": "样本抓取"
-      },
-      {
-        "pagePath": "pages/statement/statement",
-        "text": "声明研判"
-      },
-      {
-        "pagePath": "pages/daily/daily",
-        "text": "舆情日报"
-      }
-    ]
-  },
   "window": {
     "navigationBarBackgroundColor": "#f3f4f1",
     "navigationBarTitleText": "",

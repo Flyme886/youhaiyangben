@@ -2,10 +2,27 @@ const taskApi = require('../../services/task');
 const { ensureLogin } = require('../../utils/auth');
 const { formatSize } = require('../../utils/util');
 
+/** 与后端 app/api_wx.py 的校验保持一致 */
 const LOCK_PREFIX = '~$';
 const ALLOWED = /\.xlsx$/i;
+
+/**
+ * 体积上限。监测表通常几十 KB 到几 MB；超过 10MB 基本是误选了带大量图片的表，
+ * 前端先拦下，免得用户在弱网下等很久才看到失败。
+ */
 const MAX_BYTES = 10 * 1024 * 1024;
 
+const FLOW = [
+  '核对表头，按链接去掉重复条目',
+  '逐条打开链接，截下整页',
+  '剔除空白页和平台验证页',
+  '每 50 条装订成一册 Word'
+];
+
+/**
+ * 部分安卓机型上 chooseMessageFile 返回的临时路径可能已失效，
+ * 上传前先确认文件真的读得到，失败时让用户重新选，而不是传到一半报错。
+ */
 function verifyTempFile(path) {
   return new Promise((resolve) => {
     let fs = null;
@@ -30,10 +47,14 @@ function verifyTempFile(path) {
 Page({
   data: {
     file: null,
+    name: '',
+    note: '',
     uploading: false,
     checking: false,
     progress: 0,
-    error: ''
+    error: '',
+    stepsOpen: false,
+    flow: FLOW
   },
 
   onLoad() {
@@ -41,13 +62,17 @@ Page({
   },
 
   onUnload() {
+    // 用户返回时如果还在上传，顺手中止，避免后台悄悄建出一个任务
     if (this.data.uploading && this.pendingUpload && this.pendingUpload.abort) {
       this.pendingUpload.abort();
     }
   },
 
+  /* ---------------- 选文件 ---------------- */
+
+  /** 小程序没有「浏览本机文件」的通用接口，只能从聊天记录里取文件 */
   onChooseFile() {
-    if (this.data.uploading || this.data.checking) return;
+    if (this.data.uploading) return;
     wx.chooseMessageFile({
       count: 1,
       type: 'file',
@@ -58,7 +83,7 @@ Page({
       },
       fail: (err) => {
         if (String((err && err.errMsg) || '').indexOf('cancel') !== -1) return;
-        this.setData({ error: '没能选择文件，请再试一次' });
+        this.setData({ error: '没能打开聊天记录，请再试一次' });
       }
     });
   },
@@ -70,68 +95,77 @@ Page({
       return;
     }
     if (filename.indexOf(LOCK_PREFIX) === 0) {
-      this.setData({ error: '请选择正式的 Excel 文件' });
+      this.setData({ error: '这是 Excel 打开时产生的临时文件，请选择正式的表格' });
       return;
     }
     if (!ALLOWED.test(filename)) {
-      this.setData({ error: '只支持 .xlsx 文件' });
+      this.setData({ error: '只支持 .xlsx。如果是 .xls，请先在 Excel 里另存为 .xlsx' });
       return;
     }
     if (picked.size > MAX_BYTES) {
-      this.setData({ error: '文件不能超过 10 MB' });
+      this.setData({
+        error: '这个文件有 ' + formatSize(picked.size) + '，超过 10 MB 上限。请删掉表里的图片或拆成几份再传'
+      });
       return;
     }
 
+    // 换文件时，如果任务名还是上一个文件名，就跟着换
+    const prevAuto = this.data.file ? this.data.file.name.replace(ALLOWED, '') : '';
+    const keepName = this.data.name && this.data.name !== prevAuto;
+
     this.setData({
-      file: {
-        name: filename,
-        taskName: filename.replace(ALLOWED, ''),
-        path: picked.path,
-        sizeText: formatSize(picked.size)
-      },
+      file: { name: filename, path: picked.path, size: picked.size, sizeText: formatSize(picked.size) },
+      name: keepName ? this.data.name : filename.replace(ALLOWED, ''),
       error: ''
     });
   },
 
+  /* ---------------- 表单 ---------------- */
+
+  onNameInput(e) {
+    this.setData({ name: e.detail.value });
+  },
+
+  onNoteInput(e) {
+    this.setData({ note: e.detail.value });
+  },
+
+  toggleSteps() {
+    this.setData({ stepsOpen: !this.data.stepsOpen });
+  },
+
+  /* ---------------- 提交 ---------------- */
+
   onSubmit() {
     if (this.data.uploading || this.data.checking) return;
     if (!this.data.file) {
-      this.setData({ error: '请先选择 Excel' });
+      this.setData({ error: '先选一份 .xlsx' });
       return;
     }
 
     this.setData({ checking: true, error: '' });
-    ensureLogin()
-      .then((ok) => {
-        if (!ok) throw new Error('暂时无法连接，请重试');
-        return verifyTempFile(this.data.file.path);
-      })
-      .then((ok) => {
-        if (!ok) {
-          this.setData({
-            checking: false,
-            file: null,
-            error: '文件已失效，请重新选择'
-          });
-          return;
-        }
-        this.setData({ checking: false });
-        this.startUpload();
-      })
-      .catch((err) => {
-        this.setData({ checking: false, error: err.message || '暂时无法提交，请重试' });
-      });
+    verifyTempFile(this.data.file.path).then((ok) => {
+      this.setData({ checking: false });
+      if (!ok) {
+        this.setData({
+          file: null,
+          error: '微信给的临时文件已经失效，请重新从聊天记录选一次'
+        });
+        return;
+      }
+      this.startUpload();
+    });
   },
 
   startUpload() {
-    const file = this.data.file;
-    this.setData({ uploading: true, progress: 0, error: '' });
+    this.setData({ uploading: true, progress: 0 });
 
     const pending = taskApi.createTask({
-      filePath: file.path,
-      name: file.taskName,
-      onProgress: (value) => {
-        if (value !== this.data.progress) this.setData({ progress: value });
+      filePath: this.data.file.path,
+      name: (this.data.name || '').trim(),
+      note: (this.data.note || '').trim(),
+      onProgress: (v) => {
+        if (v !== this.data.progress) this.setData({ progress: v });
       }
     });
     this.pendingUpload = pending;
@@ -140,17 +174,19 @@ Page({
       .then((res) => {
         this.pendingUpload = null;
         this.setData({ uploading: false, progress: 100 });
-        wx.showToast({ title: '任务已创建', icon: 'success', duration: 900 });
+        wx.showToast({ title: '任务已提交', icon: 'success', duration: 900 });
+        // redirectTo：详情页替换掉新建页，返回时直接回到首页而不是空表单
         setTimeout(() => {
           wx.redirectTo({ url: '/pages/task-detail/task-detail?id=' + res.task_id });
-        }, 500);
+        }, 600);
       })
       .catch((err) => {
         this.pendingUpload = null;
+        const aborted = err && err.aborted;
         this.setData({
           uploading: false,
           progress: 0,
-          error: err && err.aborted ? '' : '上传没有成功，请重试'
+          error: aborted ? '' : (err && err.message) || '上传没有成功，请重试'
         });
       });
   },

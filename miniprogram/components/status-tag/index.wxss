@@ -1,51 +1,72 @@
+/* 状态：一个色点 + 文字。不用底色块，避免列表里满屏彩色胶囊 */
 .st {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 14rpx 20rpx;
-  border-radius: 999rpx;
-  background: #edf1ee;
-  color: #4b5852;
-  font-size: 26rpx;
-  font-weight: 550;
+  font-size: 25rpx;
+  font-weight: 500;
   line-height: 1;
+  color: #4b535a;
 }
 
 .st-compact {
-  padding: 12rpx 16rpx;
-  font-size: 25rpx;
+  font-size: 23rpx;
 }
 
 .st-dot {
-  width: 10rpx;
-  height: 10rpx;
-  margin-right: 9rpx;
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
   border-radius: 50%;
   background: currentColor;
 }
 
-.st-info,
-.st-muted {
-  background: #edf1ee;
-  color: #7d8983;
+.st-compact .st-dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 8rpx;
+}
+
+.st-dot-live {
+  animation: st-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes st-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-dot-live {
+    animation: none;
+  }
+}
+
+.st-info {
+  color: #858c92;
 }
 
 .st-active {
-  background: #e1efe7;
-  color: #1f6a54;
+  color: #1f5a4c;
 }
 
 .st-ok {
-  background: #e5f2e9;
   color: #2e7d5b;
 }
 
 .st-warn {
-  background: #f8efdf;
   color: #8e5e12;
 }
 
 .st-bad {
-  background: #f9e8e5;
   color: #b4433a;
+}
+
+.st-muted {
+  color: #858c92;
 }

@@ -40,18 +40,17 @@ function authHeader() {
 
 /* ---------------- 401 统一处理 ---------------- */
 
-let refreshingLogin = false;
+let redirecting = false;
 
 function handleUnauthorized() {
-  // 没有登录页：只清掉旧凭据并触发一次静默重登，界面停留在当前页重试。
   clearSession();
-  if (refreshingLogin) return;
-  refreshingLogin = true;
-  const app = getApp();
-  const refresh = app && app.refreshLogin ? app.refreshLogin() : Promise.resolve(null);
-  refresh.finally(() => {
-    refreshingLogin = false;
-  });
+  if (redirecting) return;
+  redirecting = true;
+  wx.showToast({ title: '登录已过期，请重新登录', icon: 'none' });
+  setTimeout(() => {
+    wx.reLaunch({ url: '/pages/login/login' });
+    redirecting = false;
+  }, 900);
 }
 
 /** FastAPI 的报错体可能是 {detail: "..."} 或 {detail: [{msg: "..."}]}，统一抽成一句话 */
@@ -127,8 +126,7 @@ function request(options) {
     data = {},
     header = {},
     showError = true,
-    silent401 = false,
-    timeout
+    silent401 = false
   } = options;
 
   return new Promise((resolve, reject) => {
@@ -136,7 +134,7 @@ function request(options) {
       url: buildUrl(url),
       method,
       data,
-      timeout: timeout || config.timeout,
+      timeout: config.timeout,
       header: Object.assign({ 'content-type': 'application/json' }, authHeader(), header),
       success(res) {
         const status = res.statusCode;

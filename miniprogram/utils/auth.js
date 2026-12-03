@@ -1,4 +1,6 @@
-const { request, setToken, setOpenid, getToken } = require('./request');
+const { request, setToken, setOpenid, getToken, clearSession } = require('./request');
+
+const LOGIN_PAGE = '/pages/login/login';
 
 /** 把 wx.login 包成 Promise，失败返回 null 而不是抛错 */
 function wxLoginCode() {
@@ -16,8 +18,9 @@ function wxLoginCode() {
 }
 
 /**
- * 微信静默登录：wx.login 拿 code → 后端 code2session → 换自定义 token。
- * 小程序不展示登录页，只保留这个后台身份用于「我的任务」和创建者操作。
+ * 微信静默登录：wx.login 拿 code → 后端 code2session → 换自定义 token
+ * @param {boolean} [silent] true 时不弹任何错误提示
+ * @returns {Promise<{token:string, openid:string}|null>}
  */
 function silentLogin(silent) {
   if (getToken()) {
@@ -29,7 +32,7 @@ function silentLogin(silent) {
       url: '/login',
       method: 'POST',
       data: { code },
-      showError: false,
+      showError: !silent,
       silent401: true
     })
       .then((res) => {
@@ -41,18 +44,58 @@ function silentLogin(silent) {
   });
 }
 
+/**
+ * 账号密码登录（兜底通道）
+ * 用于两种场景：
+ *  1. 开发阶段还没配 AppID / AppSecret，无法 code2session
+ *  2. 管理员在未绑定微信的环境下登录
+ */
+function loginWithPassword(password) {
+  return request({
+    url: '/login/password',
+    method: 'POST',
+    data: { password },
+    silent401: true
+  }).then((res) => {
+    setToken(res.token);
+    if (res.openid) setOpenid(res.openid);
+    return res;
+  });
+}
+
+/**
+ * 页面调用：确保有登录态，没有就跳登录页
+ * @returns {Promise<boolean>} 是否已具备登录态
+ */
 function ensureLogin() {
   if (getToken()) return Promise.resolve(true);
   const app = getApp();
-  const ready = app && app.whenLoginReady ? app.whenLoginReady() : silentLogin(true);
-  return ready.then((session) => {
-    if (session && (session.token || getToken())) return true;
-    return silentLogin(true).then((retry) => !!(retry && (retry.token || getToken())));
-  });
+  return (app && app.whenLoginReady ? app.whenLoginReady() : silentLogin(true)).then(
+    (session) => {
+      if (session && (session.token || getToken())) return true;
+      redirectToLogin();
+      return false;
+    }
+  );
+}
+
+function redirectToLogin() {
+  const pages = getCurrentPages();
+  const current = pages.length ? '/' + pages[pages.length - 1].route : '';
+  if (current === LOGIN_PAGE) return;
+  wx.reLaunch({ url: LOGIN_PAGE });
+}
+
+function logout() {
+  clearSession();
+  wx.reLaunch({ url: LOGIN_PAGE });
 }
 
 module.exports = {
   silentLogin,
+  loginWithPassword,
   ensureLogin,
+  redirectToLogin,
+  logout,
   isLoggedIn: () => !!getToken()
 };
