@@ -1,0 +1,9 @@
+[Unit]
+Description=Send the previous day's WeCom report at 09:02 Asia/Shanghai
+
+[Timer]
+OnCalendar=*-*-* 09:02:00 Asia/Shanghai
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

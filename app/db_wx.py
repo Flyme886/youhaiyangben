@@ -8,15 +8,12 @@
 设计要点
 --------
 1. 迁移是**幂等**的：`PRAGMA table_info` 探测后再 ALTER，重复执行无副作用。
-2. 老任务（网页 / 飞书创建的）`owner_openid` 为空。默认把它们也算进
-   「我的任务」，让从飞书迁过来的同事不会看到空列表；
-   上线稳定后可把 `WX_INCLUDE_LEGACY_TASKS` 关掉。
+2. “我的任务”严格按 `owner_openid` 过滤；无归属历史任务只出现在“全部任务”。
 3. 查询全部走参数绑定，status 多选用占位符展开，不做字符串拼接。
 """
 
 from __future__ import annotations
 
-import os
 from typing import Any
 
 from .db import connect
@@ -31,13 +28,6 @@ ALL_STATUSES = (
     "cancelled",
     "paused_captcha",
 )
-
-_INCLUDE_LEGACY = os.environ.get("WX_INCLUDE_LEGACY_TASKS", "true").lower() in {
-    "1",
-    "true",
-    "yes",
-    "on",
-}
 
 
 def ensure_schema() -> None:
@@ -93,13 +83,9 @@ def _where_clause(
         params.extend([like, like])
 
     if owner_openid is not None:
-        if _INCLUDE_LEGACY and owner_openid:
-            # 自己创建的 + 迁移前的无归属任务
-            clauses.append("(owner_openid = ? OR owner_openid = '')")
-            params.append(owner_openid)
-        else:
-            clauses.append("owner_openid = ?")
-            params.append(owner_openid)
+        # “我的任务”严格按创建者过滤；无归属历史任务只走“全部任务”。
+        clauses.append("owner_openid = ?")
+        params.append(owner_openid)
 
     where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
     return where, params
@@ -113,7 +99,7 @@ def query_tasks(
     keyword: str = "",
     owner_openid: str | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
-    """返回 (当前页记录, 总条数)。owner_openid=None 表示不限归属（管理员视角）。"""
+    """返回 (当前页记录, 总条数)。owner_openid=None 表示不限归属（全部任务）。"""
     where, params = _where_clause(statuses, keyword, owner_openid)
     offset = max(0, (page - 1) * size)
 

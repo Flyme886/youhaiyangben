@@ -1,61 +1,41 @@
 const taskApi = require('../../services/task');
 const { ensureLogin } = require('../../utils/auth');
 const {
-  describeStatus,
   describeStep,
-  buildSteps,
-  progressOf,
   canResume,
   canCancel,
   isLive,
-  describeError,
-  captureSummary
+  friendlyError
 } = require('../../utils/status');
-const { formatFull, fromNow, durationText, formatSize, safeFileName } = require('../../utils/util');
+const { formatShort, safeFileName } = require('../../utils/util');
 const config = require('../../config/index');
-
-const PREVIEWABLE = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'pdf'];
 
 Page({
   data: {
     taskId: '',
     task: null,
-    steps: [],
-    progress: 0,
-    statusLabel: '',
-    statusTone: 'muted',
-    statusHint: '',
-    stepText: '等待执行',
-
-    createdFull: '',
-    createdText: '',
-    finishedText: '',
-    durationText: '',
-
-    errorList: [],
-    capture: [],
-    quality: [],
-    files: [],
-    logTail: '',
-    logOpen: false,
-
-    actions: { resume: false, cancel: false },
     live: false,
-
+    stepText: '',
+    createdText: '',
+    errorText: '',
+    files: [],
+    actions: { show: false, cancel: false, resume: false, resumeText: '' },
     loading: true,
     busy: false,
     loadError: ''
   },
 
   onLoad(options) {
-    const id = (options && options.id) || '';
-    this.setData({ taskId: id });
     this.pollTimer = null;
-
+    this.setData({ taskId: (options && options.id) || '' });
     ensureLogin().then((ok) => {
-      if (!ok) return;
-      this.fetchDetail(true);
+      if (ok) this.fetchDetail(true);
+      else this.setData({ loading: false, loadError: '暂时无法连接，请重新进入' });
     });
+  },
+
+  onShow() {
+    if (this.data.task && this.data.live) this.startPoll();
   },
 
   onHide() {
@@ -67,79 +47,63 @@ Page({
   },
 
   onPullDownRefresh() {
-    this.fetchDetail(true).then(() => wx.stopPullDownRefresh());
+    this.fetchDetail(false).then(() => wx.stopPullDownRefresh());
   },
-
-  /* ---------------- 数据 ---------------- */
 
   fetchDetail(showLoading) {
     if (!this.data.taskId) {
-      this.setData({ loading: false, loadError: '缺少任务 ID' });
+      this.setData({ loading: false, loadError: '任务不存在' });
       return Promise.resolve();
     }
+    const seq = (this.seq = (this.seq || 0) + 1);
+    const stale = () => seq !== this.seq;
     if (showLoading) this.setData({ loading: true, loadError: '' });
 
     return taskApi
       .getTask(this.data.taskId)
-      .then((res) => this.applyTask(res))
-      .catch((err) => {
-        this.setData({
-          loading: false,
-          loadError: (err && err.message) || '加载失败'
-        });
+      .then((res) => {
+        if (!stale()) this.applyTask(res);
       })
-      .then(() => this.syncPoll());
+      .catch((err) => {
+        if (stale() || (!showLoading && this.data.task)) return;
+        console.warn('[detail] 加载失败', err && err.message);
+        this.setData({ loading: false, loadError: '任务详情没有加载出来' });
+      })
+      .then(() => {
+        if (!stale()) this.syncPoll();
+      });
   },
 
   applyTask(res) {
-    const meta = describeStatus(res.status);
-    const summary = res.summary || {};
-    const counts = captureSummary(summary);
-
-    const files = (res.files || []).map((f) => {
-      const ext = String(f.name || '').split('.').pop().toLowerCase();
-      return Object.assign({}, f, {
-        ext: ext,
-        extLabel: ext.toUpperCase(),
-        sizeText: formatSize(f.size),
-        previewable: PREVIEWABLE.indexOf(ext) !== -1
-      });
-    });
+    const live = isLive(res.status);
+    const docs = (res.files || []).filter((file) => /\.docx?$/i.test(file.name || ''));
+    const files = docs.map((file, index) => ({
+      name: file.name,
+      title: docs.length === 1 ? 'Word 交付文件' : 'Word 第 ' + (index + 1) + ' 册'
+    }));
+    const canManage = res.can_manage !== false;
+    const status = res.status;
+    const errorText = status === 'failed' || status === 'paused_captcha'
+      ? friendlyError(res.error_message)
+      : '';
 
     this.setData({
       task: res,
-      steps: buildSteps(res),
-      progress: progressOf(res),
-      statusLabel: meta.label,
-      statusTone: meta.tone,
-      statusHint: meta.hint,
-      stepText: describeStep(res.current_step),
-
-      createdFull: formatFull(res.created_at),
-      createdText: fromNow(res.created_at),
-      finishedText: res.finished_at ? formatFull(res.finished_at) : '',
-      durationText: res.started_at ? durationText(res.started_at, res.finished_at) : '',
-
-      errorList: describeError(res.error_message),
-      capture: counts.capture,
-      quality: counts.quality,
-      // 结案结论：后端每次任务收尾时生成（大模型不可用则降级模板），可能为空
-      conclusion: String((summary && summary.conclusion) || '').trim(),
-      files: files,
-      logTail: res.log_tail || '',
-      live: isLive(res.status),
-
+      live,
+      stepText: live ? describeStep(res.current_step) : '',
+      createdText: formatShort(res.created_at),
+      errorText,
+      files,
       actions: {
-        resume: canResume(res.status),
-        cancel: canCancel(res.status)
+        cancel: canManage && canCancel(status),
+        resume: canManage && canResume(status),
+        resumeText: status === 'partial_completed' ? '补齐图片' : '重新处理',
+        show: canManage && (canCancel(status) || canResume(status))
       },
-
       loading: false,
       loadError: ''
     });
   },
-
-  /* ---------------- 轮询 ---------------- */
 
   syncPoll() {
     if (this.data.live) this.startPoll();
@@ -148,9 +112,7 @@ Page({
 
   startPoll() {
     if (this.pollTimer) return;
-    this.pollTimer = setInterval(() => {
-      this.fetchDetail(false);
-    }, config.pollInterval);
+    this.pollTimer = setInterval(() => this.fetchDetail(false), config.pollInterval);
   },
 
   stopPoll() {
@@ -160,39 +122,23 @@ Page({
     }
   },
 
-  /* ---------------- 操作 ---------------- */
-
   onResume() {
     if (this.data.busy) return;
-    this.setData({ busy: true });
-    taskApi
-      .resumeTask(this.data.taskId)
-      .then((res) => {
-        wx.showToast({
-          title: res && res.resumed === false ? '当前状态无需重试' : '已重新排队',
-          icon: 'none'
-        });
-        this.fetchDetail(false);
-      })
-      .catch(() => {})
-      .then(() => this.setData({ busy: false }));
-  },
-
-  onCancel() {
-    if (this.data.busy) return;
+    const partial = this.data.task && this.data.task.status === 'partial_completed';
     wx.showModal({
-      title: '取消任务',
-      content: '任务会立即停止，已生成的中间产物会保留。确定取消吗？',
-      confirmText: '确定取消',
-      confirmColor: '#9a2f2f',
-      success: (r) => {
-        if (!r.confirm) return;
+      title: partial ? '补齐图片' : '重新处理',
+      content: partial ? '将为缺图条目重新截图。' : '任务将重新排队。',
+      confirmText: '确定',
+      confirmColor: '#1f6a54',
+      success: (result) => {
+        if (!result.confirm) return;
         this.setData({ busy: true });
         taskApi
-          .cancelTask(this.data.taskId)
-          .then(() => {
-            wx.showToast({ title: '已取消', icon: 'none' });
-            this.fetchDetail(false);
+          .resumeTask(this.data.taskId)
+          .then((res) => {
+            const resumed = !(res && res.resumed === false);
+            wx.showToast({ title: resumed ? '已重新排队' : '当前无需处理', icon: 'none' });
+            return this.fetchDetail(false);
           })
           .catch(() => {})
           .then(() => this.setData({ busy: false }));
@@ -200,89 +146,75 @@ Page({
     });
   },
 
-  /* ---------------- 文件 ---------------- */
+  onCancel() {
+    if (this.data.busy) return;
+    wx.showModal({
+      title: '取消任务',
+      content: '确定取消这个任务吗？',
+      confirmText: '确定取消',
+      cancelText: '继续处理',
+      confirmColor: '#b4433a',
+      success: (result) => {
+        if (!result.confirm) return;
+        this.setData({ busy: true });
+        taskApi
+          .cancelTask(this.data.taskId)
+          .then(() => {
+            wx.showToast({ title: '任务已取消', icon: 'none' });
+            return this.fetchDetail(false);
+          })
+          .catch(() => {})
+          .then(() => this.setData({ busy: false }));
+      }
+    });
+  },
 
-  onDownload(e) {
+  onOpenFile(e) {
     const name = e.currentTarget.dataset.name;
-    wx.showLoading({ title: '下载中', mask: true });
+    this.download(name, '正在打开').then((res) => {
+      wx.openDocument({
+        filePath: res.tempFilePath,
+        fileType: 'docx',
+        showMenu: true,
+        fail: () => wx.showToast({ title: '无法打开文件', icon: 'none' })
+      });
+    });
+  },
 
-    taskApi
+  onShareFile(e) {
+    const name = e.currentTarget.dataset.name;
+    if (!wx.shareFileMessage) {
+      wx.showToast({ title: '当前微信版本不支持转发', icon: 'none' });
+      return;
+    }
+    this.download(name, '正在准备').then((res) => {
+      wx.shareFileMessage({
+        filePath: res.tempFilePath,
+        fileName: safeFileName(name),
+        fail: (err) => {
+          if (String((err && err.errMsg) || '').indexOf('cancel') !== -1) return;
+          wx.showToast({ title: '转发未完成，请重试', icon: 'none' });
+        }
+      });
+    });
+  },
+
+  download(name, loadingText) {
+    wx.showLoading({ title: loadingText, mask: true });
+    return taskApi
       .downloadFile(this.data.taskId, name)
       .then((res) => {
         wx.hideLoading();
-        const ext = String(name).split('.').pop().toLowerCase();
-        if (PREVIEWABLE.indexOf(ext) !== -1) {
-          this.openDocument(res.tempFilePath, ext, name);
-        } else {
-          this.shareFile(res.tempFilePath, name);
-        }
+        return res;
       })
-      .catch(() => {
+      .catch((err) => {
         wx.hideLoading();
+        return Promise.reject(err);
       });
   },
 
-  /** docx / pdf 等走系统预览，预览页自带「用其他应用打开」入口 */
-  openDocument(filePath, ext, name) {
-    wx.openDocument({
-      filePath: filePath,
-      fileType: ext,
-      showMenu: true,
-      success: () => {},
-      fail: () => {
-        // 预览失败（缺少办公类 App）时退化为「发送到聊天」
-        this.shareFile(filePath, name);
-      }
-    });
-  },
-
-  /** zip 等无法预览的文件：转发到聊天，用户可在微信内保存 */
-  shareFile(filePath, name) {
-    if (!wx.shareFileMessage) {
-      wx.showModal({
-        title: '文件已下载',
-        content: '当前微信版本不支持转发文件。文件名：' + name,
-        showCancel: false
-      });
-      return;
-    }
-    wx.shareFileMessage({
-      filePath: filePath,
-      fileName: safeFileName(name),
-      fail: (err) => {
-        const msg = (err && err.errMsg) || '';
-        if (msg.indexOf('cancel') !== -1) return;
-        wx.showModal({
-          title: '文件已下载',
-          content: '转发未完成。可在微信中重新打开小程序再试。',
-          showCancel: false
-        });
-      }
-    });
-  },
-
-  /* ---------------- 其它 ---------------- */
-
-  toggleLog() {
-    this.setData({ logOpen: !this.data.logOpen });
-  },
-
-  onCopyLog() {
-    if (!this.data.logTail) return;
-    wx.setClipboardData({
-      data: this.data.logTail,
-      success: () => wx.showToast({ title: '日志已复制', icon: 'none' })
-    });
-  },
-
-  onCopyId() {
-    wx.setClipboardData({
-      data: this.data.taskId,
-      success: () => wx.showToast({ title: '任务 ID 已复制', icon: 'none' })
-    });
-  },
-
-  onBackToTasks() {
-    wx.switchTab({ url: '/pages/tasks/tasks' });
+  onBack() {
+    if (getCurrentPages().length > 1) wx.navigateBack();
+    else wx.reLaunch({ url: '/pages/tasks/tasks' });
   }
 });

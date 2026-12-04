@@ -1,215 +1,302 @@
-/* ---------------- 概览 ---------------- */
-.stats {
-  display: flex;
-  margin-bottom: 28rpx;
-  padding: 0 0 28rpx;
-  border-bottom: 1rpx solid #e5e5ea;
-}
+/* 样本抓取 —— 毛玻璃版 */
 
-.stat {
-  flex: 1;
+.shell {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
+  gap: 28rpx;
+  padding: 0 40rpx calc(300rpx + env(safe-area-inset-bottom));
 }
 
-.stat-value {
-  color: #1c1c1e;
-  font-size: 44rpx;
-  font-weight: 600;
+/* 背景光斑（位置按设计稿 390 宽换算） */
+.orb-a {
+  width: 538rpx;
+  height: 538rpx;
+  top: -154rpx;
+  left: -173rpx;
+  background: var(--orb-violet);
+  opacity: 0.45;
+}
+
+.orb-b {
+  width: 462rpx;
+  height: 462rpx;
+  top: 577rpx;
+  right: -212rpx;
+  background: var(--orb-sky);
+  opacity: 0.55;
+}
+
+.orb-c {
+  width: 423rpx;
+  height: 423rpx;
+  bottom: 77rpx;
+  left: -135rpx;
+  background: var(--orb-peach);
+  opacity: 0.5;
+}
+
+/* 标题：与胶囊垂直居中对齐 */
+.head-row {
+  display: flex;
+  align-items: center;
+}
+
+.h1 {
+  font-size: 50rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+/* 汇总卡 */
+.summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 31rpx 35rpx;
+  border-radius: var(--r-card);
+}
+
+.sum-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.sum-num {
+  font-size: 70rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
   line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  transition: color 0.18s ease;
+  color: var(--ink);
 }
 
-.stat-on .stat-value,
-.stat-on .stat-label {
-  color: #1d6f5f;
+.sum-unit {
+  font-size: 25rpx;
+  color: var(--ink-2);
 }
 
-.stat-label {
-  margin-top: 10rpx;
-  color: #6e6e73;
-  font-size: 22rpx;
+.mine {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  min-height: 84rpx;
+  padding-left: 12rpx;
 }
 
-/* 状态色仅在非选中状态承担语义提示 */
-.stat-active {
-  color: #1d6f5f;
+.mine-label {
+  font-size: 25rpx;
+  color: var(--ink);
 }
 
-.stat-ok {
-  color: #1c1c1e;
+.switch {
+  position: relative;
+  width: 77rpx;
+  height: 46rpx;
+  border-radius: 23rpx;
+  background: rgba(21, 26, 38, 0.12);
+  transition: background 0.18s ease;
 }
 
-.stat-bad {
-  color: #c43c3c;
+.switch-on {
+  background: var(--accent);
 }
 
-.stat-muted {
-  color: #8e8e93;
+.knob {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.2);
+  transition: transform 0.18s ease;
 }
 
-/* ---------------- iPhone 式分段筛选 ---------------- */
+.switch-on .knob {
+  transform: translateX(31rpx);
+}
+
+/* 搜索 */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 19rpx;
+  height: 84rpx;
+  padding: 0 27rpx;
+  border-radius: var(--r-field);
+}
+
+.search-input {
+  height: 84rpx;
+  font-size: 29rpx;
+  color: var(--ink);
+}
+
+.ph {
+  color: var(--ink-2);
+  opacity: 0.7;
+}
+
+.search-clear {
+  flex-shrink: 0;
+  padding-left: 16rpx;
+  font-size: 25rpx;
+  color: var(--accent);
+}
+
+/* 状态筛选：纯文字 tab */
 .tabs {
   display: flex;
-  gap: 4rpx;
-  margin-bottom: 12rpx;
-  padding: 6rpx;
-  border-radius: 18rpx;
-  background: #f5f5f7;
+  gap: 42rpx;
+  padding: 2rpx 8rpx 0;
 }
 
 .tab {
-  flex: 1;
-  height: 64rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 13rpx;
-  color: #6e6e73;
-  font-size: 25rpx;
-  transition: color 0.18s ease, background 0.18s ease;
+  padding: 12rpx 0;
+  border-bottom: 4rpx solid transparent;
+  font-size: 29rpx;
+  color: var(--ink-2);
 }
 
 .tab-on {
-  background: #ffffff;
-  color: #1c1c1e;
+  color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.07);
+  border-bottom-color: var(--accent);
 }
 
-/* ---------------- 连续任务列表 ---------------- */
-.task-card {
-  position: relative;
-  padding: 30rpx 0;
-}
-
-.task-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18rpx;
-}
-
-.task-name {
-  flex: 1;
-  color: #1c1c1e;
-  font-size: 31rpx;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.task-meta {
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-  margin-top: 10rpx;
-  flex-wrap: wrap;
-}
-
-.task-note {
-  display: block;
-  margin-top: 10rpx;
-}
-
-.progress {
-  height: 6rpx;
-  margin-top: 22rpx;
+/* 列表：所有任务一张玻璃卡 */
+.list {
+  border-radius: var(--r-card);
   overflow: hidden;
-  border-radius: 3rpx;
-  background: #ececf0;
 }
 
-.progress-bar {
-  height: 100%;
-  border-radius: 3rpx;
-  background: #1d6f5f;
-  transition: width 0.25s ease;
-}
-
-.task-foot {
+.row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-  margin-top: 16rpx;
+  gap: 23rpx;
+  padding: 27rpx 31rpx 27rpx 35rpx;
+  border-top: 2rpx solid var(--divider);
 }
 
-.foot-chips {
+.row-first {
+  border-top: 0;
+}
+
+.row-press {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  gap: 18rpx;
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: 10rpx;
 }
 
-.chip {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #6e6e73;
-  font-size: 22rpx;
-  line-height: 1.4;
+.row-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.chip-ok {
-  color: #1c1c1e;
+.row-time {
+  font-size: 23rpx;
+  color: var(--ink-3);
 }
 
-.chip-warn {
-  color: #9a5b13;
+.row-num {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
 }
 
-/* ---------------- 骨架 / 错误 ---------------- */
-.sk-title {
-  width: 55%;
-  height: 34rpx;
-  margin-bottom: 18rpx;
+.n {
+  font-size: 38rpx;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.sk-sub {
-  width: 35%;
-  height: 22rpx;
-  margin-bottom: 22rpx;
+.n-zero {
+  color: var(--ink-muted);
 }
 
-.sk-bar {
-  width: 100%;
-  height: 6rpx;
+.u {
+  font-size: 21rpx;
+  color: var(--ink-3);
 }
 
-.error-card {
+/* 空态 / 错误 */
+.empty {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24rpx;
-  margin-top: 24rpx;
-  padding: 36rpx 28rpx;
-  border: 0;
-  border-radius: 20rpx;
-  background: #fff1f1;
+  padding: 72rpx 48rpx;
+  border-radius: var(--r-card);
 }
 
-.retry-btn {
-  padding: 0 40rpx;
+.empty-text {
+  font-size: 29rpx;
+  color: var(--ink-2);
 }
 
-/* 失败详情完整可见，便于真机排查 */
-.error-detail {
-  display: block;
-  width: 100%;
-  padding: 18rpx 20rpx;
-  border-radius: 12rpx;
-  background: rgba(255, 255, 255, 0.72);
-  color: #6e6e73;
-  font-size: 22rpx;
-  line-height: 1.5;
-  text-align: left;
-  white-space: pre-wrap;
-  word-break: break-all;
+.btn-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+  padding: 0 36rpx;
+  border-radius: 38rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 27rpx;
+  font-weight: 600;
 }
 
-.load-more {
-  padding: 30rpx 0 16rpx;
-  text-align: center;
+/* 骨架 */
+.skeleton {
+  border-radius: 999rpx;
+  background: rgba(21, 26, 38, 0.06);
+}
+
+.sk-name {
+  width: 58%;
+  height: 30rpx;
+}
+
+.sk-time {
+  width: 34%;
+  height: 22rpx;
+  margin-top: 12rpx;
+}
+
+/* 悬浮新建按钮 */
+.fab {
+  position: fixed;
+  right: 38rpx;
+  bottom: calc(200rpx + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  height: 96rpx;
+  padding: 0 38rpx;
+  border-radius: 48rpx;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 29rpx;
+  font-weight: 600;
+  box-shadow: 0 20rpx 48rpx rgba(21, 26, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.press {
+  opacity: 0.75;
 }

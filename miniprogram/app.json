@@ -1,52 +1,47 @@
 {
   "pages": [
     "pages/tasks/tasks",
+    "pages/task-detail/task-detail",
+    "pages/task-new/task-new",
     "pages/statement/statement",
     "pages/daily/daily",
-    "pages/task-new/task-new",
-    "pages/task-detail/task-detail",
-    "pages/mine/mine",
-    "pages/login/login"
+    "pages/daily-material/daily-material",
+    "pages/daily-subscription/daily-subscription"
   ],
-  "window": {
-    "navigationBarBackgroundColor": "#ffffff",
-    "navigationBarTitleText": "舆见小工具",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#ffffff",
-    "backgroundTextStyle": "dark",
-    "enablePullDownRefresh": false
-  },
   "tabBar": {
-    "color": "#8e8e93",
-    "selectedColor": "#1d6f5f",
+    "custom": true,
+    "color": "#5a6070",
+    "selectedColor": "#3b4fd8",
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/tasks/tasks",
-        "text": "样本抓取",
-        "iconPath": "assets/icons/tasks.png",
-        "selectedIconPath": "assets/icons/tasks-active.png"
+        "text": "样本抓取"
       },
       {
         "pagePath": "pages/statement/statement",
-        "text": "声明研判",
-        "iconPath": "assets/icons/new.png",
-        "selectedIconPath": "assets/icons/new-active.png"
+        "text": "声明研判"
       },
       {
         "pagePath": "pages/daily/daily",
-        "text": "舆情日报",
-        "iconPath": "assets/icons/tasks.png",
-        "selectedIconPath": "assets/icons/tasks-active.png"
+        "text": "舆情日报"
       },
       {
-        "pagePath": "pages/mine/mine",
-        "text": "我的",
-        "iconPath": "assets/icons/mine.png",
-        "selectedIconPath": "assets/icons/mine-active.png"
+        "pagePath": "pages/daily-subscription/daily-subscription",
+        "text": "订阅日报"
       }
     ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#f3f4f1",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f4f1",
+    "backgroundColorTop": "#f3f4f1",
+    "backgroundColorBottom": "#f3f4f1",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",

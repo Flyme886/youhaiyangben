@@ -23,15 +23,3 @@ test('login endpoint 401 preserves backend cause instead of reporting expired se
   const auth = setup('401');
   await assert.rejects(auth.silentLogin(false), e => e.code === 401 && e.message === 'AppSecret 配置不正确');
 });
-test('login page releases loading and shows real failure without navigating', async () => {
-  setup('domain');
-  let page;
-  global.Page = p => {page = p;};
-  require(path.join(root, 'pages/login/login'));
-  page.data = {...page.data};
-  page.setData = update => Object.assign(page.data, update);
-  page.onWechatLogin();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(page.data.loading, false);
-  assert.match(page.data.error, /服务器域名配置/);
-});

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>水源风险线索 · 舆见</title>
+  <style nonce="{{ nonce }}">
+    :root {
+      color-scheme: light;
+      --canvas: #f4f5f9;
+      --ink: #202334;
+      --secondary: #535970;
+      --accent: #3042b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      max-width: 680px;
+      margin-inline: auto;
+      padding: clamp(22px, 5vw, 46px) max(16px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    header { margin-bottom: 22px; }
+    h1 { margin: 0 0 10px; font-size: clamp(27px, 6.5vw, 38px); line-height: 1.2; }
+    p { margin: 0; }
+    .meta { color: var(--secondary); font-size: 14px; }
+    .hint { margin-top: 6px; }
+    .latest { display: inline-block; padding: 6px 0; color: var(--accent); font-weight: 650; }
+    .entries { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+    .entry {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      -webkit-tap-highlight-color: #e7eaff;
+    }
+    .entry:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .entry:active { background: #eaedff; }
+    .entry h2 { margin: 0; font-size: 18px; line-height: 1.45; }
+    .risk { color: #8b4a0c; font-size: 14px; font-weight: 650; }
+    .risk-high, .risk-urgent { color: #a82a36; }
+    .entry-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+    .open { color: var(--accent); font-size: 15px; font-weight: 650; }
+    .state { padding: 16px; border-radius: 16px; background: #fff; }
+    @media (min-width: 600px) { .entry { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>水源风险线索</h1>
+      {% if edition %}
+        <p>{{ edition }} 晨报快照</p>
+        <a class="latest" href="{{ request.url.path }}">查看最新线索</a>
+      {% endif %}
+      {% if updated %}
+        <p class="meta">更新于 {{ updated }}（北京时间）</p>
+      {% endif %}
+      <p class="meta hint">点击任意条目打开水源原帖。原帖由水源社区提供，访问时可能需要登录水源。</p>
+    </header>
+    {% if error %}
+      <p class="state" role="status">{{ error }}。</p>
+    {% elif items %}
+      <ul class="entries">
+        {% for item in items %}
+          <li>
+            <a class="entry" href="{{ item.url }}" rel="noreferrer">
+              {% if item.riskLevel %}
+                <p class="risk risk-{{ item.riskLevel }}">{{ {'urgent': '紧急风险', 'high': '高风险', 'medium': '中风险'}.get(item.riskLevel, '') }}{% if item.status %} · {{ item.status }}{% endif %}</p>
+              {% endif %}
+              <h2>{{ item.preview }}</h2>
+              <p>{{ item.reason }}</p>
+              {% if item.progress %}
+                <p>最近进展：{{ item.progress }}{% if item.progressAt %}（{{ item.progressAt[5:16].replace('T', ' ') }}）{% endif %}</p>
+              {% endif %}
+              <div class="entry-footer">
+                <span class="meta">{% if item.replyDelta24h and item.replyDelta24h > 0 %}近 24 小时 +{{ item.replyDelta24h }} 回复 · {% endif %}活跃于 {{ item.publishedAt }} · 待核实</span>
+                <span class="open">查看原帖 <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="state">暂未发现符合筛选规则的线索。</p>
+    {% endif %}
+  </main>
+</body>
+</html>

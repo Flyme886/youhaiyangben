@@ -1,0 +1,23 @@
+<view class="reader">
+  <block wx:if="{{material}}">
+    <text class="reader-title">{{material.title}}</text>
+    <view class="reader-meta">
+      <text wx:if="{{material.source}}">{{material.source}}</text>
+      <text wx:if="{{material.publishedAt}}">{{material.publishedAt}}</text>
+    </view>
+    <block wx:if="{{material.reason}}">
+      <text wx:if="{{material.riskLabel}}" class="reader-meta">{{material.riskLabel}}</text>
+      <text wx:if="{{material.progress}}" class="reader-meta">最近进展 {{material.progress}}{{material.progressTime ? ' · ' + material.progressTime : ''}}</text>
+      <text wx:if="{{material.replyDelta24h > 0}}" class="reader-meta">近 24 小时 +{{material.replyDelta24h}} 回复</text>
+      <canvas type="2d" id="risk-preview" class="risk-canvas" aria-hidden="true"></canvas>
+      <image wx:if="{{riskPreview}}" class="risk-preview" src="{{riskPreview}}" mode="widthFix"
+        bindtap="openRiskPreview" aria-role="button" aria-label="{{'放大线索预览。' + material.reason}}" />
+      <text wx:else class="reader-body">{{material.reason}}</text>
+      <text class="reader-meta">预览根据舆见已收录的线索生成。浏览原帖时请在水源社区自行登录。</text>
+      <text class="reader-url" selectable user-select>{{material.url}}</text>
+      <button class="reader-open" bindtap="copyShuiyuanUrl">复制水源原帖链接</button>
+    </block>
+    <text wx:else class="reader-body" selectable user-select>{{material.text || '暂无正文快照'}}</text>
+  </block>
+  <text wx:else class="reader-meta">请从舆情日报选择一篇文章。</text>
+</view>

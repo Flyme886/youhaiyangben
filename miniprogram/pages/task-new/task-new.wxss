@@ -1,200 +1,126 @@
-.new-task-page {
-  padding-bottom: 184rpx;
-}
-
-.upload-section {
-  padding-top: 0;
-}
-
-/* ---------------- 文件选择 ---------------- */
-.picker {
+.pick {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 26rpx;
-  padding: 52rpx 28rpx;
-  border-radius: 22rpx;
-  background: #f5f5f7;
-  transition: opacity 0.18s ease, background 0.18s ease;
+  justify-content: center;
+  min-height: 440rpx;
+  margin-top: 32rpx;
+  padding: 56rpx 36rpx;
+  border-radius: 40rpx;
+  background: var(--primary-wash);
 }
 
-.picker-hover {
-  background: #ececf0;
-}
-
-.picker-plus {
+.pick-plus {
   position: relative;
-  width: 72rpx;
-  height: 72rpx;
-  margin-bottom: 22rpx;
+  width: 112rpx;
+  height: 112rpx;
+  margin-bottom: 34rpx;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--surface);
 }
 
-.plus-h,
-.plus-v {
+.pick-plus::before,
+.pick-plus::after {
+  content: '';
   position: absolute;
-  border-radius: 3rpx;
-  background: #1d6f5f;
+  left: 50%;
+  top: 50%;
+  border-radius: 999rpx;
+  background: var(--primary);
+  transform: translate(-50%, -50%);
 }
 
-.plus-h {
-  left: 20rpx;
-  top: 34rpx;
-  width: 32rpx;
-  height: 4rpx;
+.pick-plus::before {
+  width: 44rpx;
+  height: 5rpx;
 }
 
-.plus-v {
-  left: 34rpx;
-  top: 20rpx;
-  width: 4rpx;
-  height: 32rpx;
+.pick-plus::after {
+  width: 5rpx;
+  height: 44rpx;
 }
 
-.picker-text {
-  color: #1d6f5f;
-  font-size: 29rpx;
-  font-weight: 600;
+.pick-title {
+  color: var(--primary);
+  font-size: 34rpx;
+  font-weight: 650;
 }
 
-.picker-hint {
-  max-width: 480rpx;
-  margin-top: 12rpx;
-  color: #6e6e73;
-  font-size: 23rpx;
-  line-height: 1.55;
-  text-align: center;
+.pick-format {
+  margin-top: 10rpx;
+  color: var(--ink-2);
+  font-size: 26rpx;
 }
 
-/* ---------------- 已选文件 ---------------- */
-.file-row {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  margin-top: 26rpx;
-  padding: 24rpx;
-  border-radius: 20rpx;
-  background: #edf6f3;
+.picked {
+  margin-top: 32rpx;
+  padding: 34rpx 30rpx;
+  border-radius: 36rpx;
 }
 
-.file-icon {
+.xls {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   width: 76rpx;
   height: 76rpx;
-  border-radius: 16rpx;
-  background: #ffffff;
-  color: #1d6f5f;
-  font-size: 21rpx;
+  border-radius: 24rpx;
+  background: var(--primary-wash);
+  color: var(--primary);
+  font-size: 32rpx;
   font-weight: 700;
-  letter-spacing: 1rpx;
 }
 
-.file-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6rpx;
+.picked-copy {
+  margin: 0 24rpx;
 }
 
-.file-name {
-  color: #1c1c1e;
-  font-size: 28rpx;
+.picked-name {
+  display: block;
+  font-size: 30rpx;
   font-weight: 600;
 }
 
-.file-remove {
+.picked-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--muted);
+  font-size: 26rpx;
+}
+
+.picked-busy .picked-meta {
+  color: var(--primary);
+}
+
+.picked-swap {
   flex-shrink: 0;
-  padding: 12rpx 0 12rpx 16rpx;
-  color: #c43c3c;
-  font-size: 25rpx;
-}
-
-/* ---------------- 表单 ---------------- */
-.field-last {
-  margin-bottom: 0;
-}
-
-/* ---------------- 流程说明 ---------------- */
-.guide-body {
-  margin-top: 26rpx;
-}
-
-.guide-item {
-  display: flex;
-  align-items: center;
-  margin-bottom: 18rpx;
-}
-
-.guide-no {
-  flex-shrink: 0;
-  width: 40rpx;
-  margin-right: 14rpx;
-  color: #1d6f5f;
-  font-size: 24rpx;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.guide-text {
-  color: #1c1c1e;
+  padding: 14rpx 0 14rpx 16rpx;
+  color: var(--primary);
   font-size: 27rpx;
 }
 
-.guide-tail {
-  display: block;
-  margin-top: 24rpx;
-  color: #6e6e73;
-  line-height: 1.65;
-}
-
-/* ---------------- 进度 / 错误 ---------------- */
-.progress-card {
-  border-bottom: 0;
-}
-
-.progress {
-  height: 6rpx;
-  margin: 24rpx 0;
+.upload-track {
+  height: 8rpx;
+  margin-top: 28rpx;
+  border-radius: 999rpx;
+  background: var(--well);
   overflow: hidden;
-  border-radius: 3rpx;
-  background: #ececf0;
 }
 
-.progress-bar {
+.upload-fill {
   height: 100%;
-  border-radius: 3rpx;
-  background: #1d6f5f;
+  border-radius: 999rpx;
+  background: var(--primary);
   transition: width 0.25s ease;
 }
 
-.cancel-btn {
-  width: 100%;
-}
-
-.error-card {
+.error {
   margin-top: 24rpx;
-  padding: 24rpx;
-  border: 0;
-  border-radius: 18rpx;
-  background: #fff1f1;
 }
 
-.error-card .error-text {
-  font-size: 26rpx;
-  line-height: 1.6;
-}
-
-/* ---------------- 固定提交动作 ---------------- */
-.submit {
-  position: fixed;
-  z-index: 20;
-  right: 32rpx;
-  bottom: calc(24rpx + constant(safe-area-inset-bottom));
-  bottom: calc(24rpx + env(safe-area-inset-bottom));
-  left: 32rpx;
-  width: auto;
-  margin: 0;
+@media (prefers-reduced-motion: reduce) {
+  .upload-fill {
+    transition: none;
+  }
 }

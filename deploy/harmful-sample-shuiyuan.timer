@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh Shuiyuan risk tracking every fifteen minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00 Asia/Shanghai
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

@@ -1,169 +1,56 @@
-<view class="page-wrap detail-page">
-  <!-- 加载中 -->
+<view class="page {{actions.show ? 'page-with-bar' : ''}}">
   <block wx:if="{{loading}}">
-    <view class="card">
-      <view class="skeleton sk-title"></view>
+    <view class="head">
+      <view class="skeleton sk-name"></view>
       <view class="skeleton sk-sub"></view>
-      <view class="skeleton sk-bar"></view>
     </view>
+    <view class="panel panel-pad"><view class="skeleton sk-file"></view></view>
   </block>
 
-  <!-- 加载失败 -->
-  <view wx:elif="{{loadError}}" class="card error-card">
-    <text class="error-text">{{loadError}}</text>
-    <view class="btn btn-ghost btn-sm" bindtap="onBackToTasks">返回任务列表</view>
+  <view wx:elif="{{loadError}}" class="head">
+    <view class="notice notice-bad">{{loadError}}</view>
+    <view class="btn btn-soft btn-sm back-btn" hover-class="btn-press" bindtap="onBack">返回任务列表</view>
   </view>
 
   <block wx:else>
-    <!-- 当前状态与进度 -->
-    <view class="card overview">
-      <view class="head">
-        <text class="task-name">{{task.name}}</text>
+    <view class="head">
+      <text class="name">{{task.name || '未命名任务'}}</text>
+      <view class="row head-meta">
         <status-tag status="{{task.status}}" />
-      </view>
-      <text class="tiny muted status-hint">{{statusHint}}</text>
-
-      <view class="meta" bindtap="onCopyId" hover-class="meta-hover">
-        <text class="tiny muted mono ellipsis flex-1">{{task.id}}</text>
-        <text class="tiny copy-tip">复制</text>
-      </view>
-
-      <view class="progress">
-        <view class="progress-bar {{live ? 'bar-live' : ''}}" style="width: {{progress}}%"></view>
-      </view>
-
-      <view class="meta-line">
-        <text class="tiny muted">创建于 {{createdText}}</text>
-        <text wx:if="{{durationText}}" class="tiny muted">耗时 {{durationText}}</text>
+        <text class="head-when">{{createdText}}</text>
       </view>
     </view>
 
-    <!-- 需要用户处理时，操作紧跟状态 -->
-    <view wx:if="{{actions.resume || actions.cancel}}" class="actions">
-      <view
-        wx:if="{{actions.resume}}"
-        class="btn flex-1 {{task.status === 'paused_captcha' ? 'btn-primary' : 'btn-ghost'}}"
-        bindtap="onResume"
-      >
-        {{task.status === 'paused_captcha' ? '重跑任务' : '补齐图片'}}
-      </view>
-      <view
-        wx:if="{{actions.cancel}}"
-        class="btn btn-danger flex-1"
-        bindtap="onCancel"
-      >
-        取消任务
-      </view>
+    <view wx:if="{{live}}" class="panel panel-pad state-card">
+      <text class="state-title">{{stepText}}</text>
     </view>
 
-    <!-- 结果优先：产物下载放在处理明细之前 -->
-    <view class="card download-section">
-      <text class="card-title">结果文件</text>
-      <view wx:if="{{files.length > 0}}" class="file-list">
-        <view wx:for="{{files}}" wx:key="name" class="file-row" bindtap="onDownload" data-name="{{item.name}}">
-          <view class="file-icon file-{{item.previewable ? 'doc' : 'zip'}}">{{item.extLabel}}</view>
-          <view class="flex-1 file-info">
-            <text class="file-name ellipsis">{{item.name}}</text>
-            <text class="tiny muted">{{item.sizeText}}</text>
-          </view>
-          <text class="file-action">{{item.previewable ? '预览' : '发送'}}</text>
+    <view wx:if="{{errorText}}" class="notice notice-bad state-card">{{errorText}}</view>
+    <view wx:if="{{task.status === 'partial_completed' && task.issue_count > 0}}" class="notice notice-warn state-card">
+      缺图 {{task.issue_count}} 条
+    </view>
+
+    <block wx:if="{{files.length > 0}}">
+      <view class="section-title">交付文件</view>
+      <view wx:for="{{files}}" wx:key="name" class="panel word-card">
+        <view class="row">
+          <view class="word-icon" aria-hidden="true">W</view>
+          <text class="word-title grow ellipsis">{{item.title}}</text>
+        </view>
+        <view class="word-actions">
+          <view class="btn btn-primary" hover-class="btn-press" bindtap="onOpenFile" data-name="{{item.name}}">打开</view>
+          <view class="btn btn-soft" hover-class="btn-press" bindtap="onShareFile" data-name="{{item.name}}">转发</view>
         </view>
       </view>
-      <view wx:else class="empty-inline">
-        <text class="tiny muted">{{live ? '任务处理中，结果生成后可在此下载' : '没有可下载的结果文件'}}</text>
-      </view>
+    </block>
+
+    <view wx:elif="{{!live && !errorText}}" class="panel panel-pad empty-result">
+      {{task.status === 'cancelled' ? '没有生成交付文件' : '暂无可交付文件'}}
     </view>
-
-    <!-- 结案结论：后端在任务收尾时生成，失败任务也会给出原因 -->
-    <view wx:if="{{conclusion}}" class="card conclusion-section">
-      <text class="card-title">结案结论</text>
-      <text class="conclusion-text">{{conclusion}}</text>
-    </view>
-
-    <!-- 指标 -->
-    <view class="metrics">
-      <view class="metric">
-        <text class="metric-label">Word 份数</text>
-        <text class="metric-value">{{task.docx_count}}</text>
-      </view>
-      <view class="metric">
-        <text class="metric-label">未附图条数</text>
-        <text class="metric-value">{{task.issue_count}}</text>
-      </view>
-      <view class="metric">
-        <text class="metric-label">完成时间</text>
-        <text class="metric-value metric-value-sm">{{finishedText ? finishedText : '处理中'}}</text>
-      </view>
-    </view>
-
-    <!-- 步骤流 -->
-    <view class="card">
-      <text class="card-title">处理进度</text>
-      <view class="steps">
-        <view wx:for="{{steps}}" wx:key="key" class="step">
-          <view class="step-rail">
-            <view class="step-dot dot-{{item.state}}"></view>
-            <view wx:if="{{index !== steps.length - 1}}" class="step-line line-{{item.state}}"></view>
-          </view>
-          <view class="step-body">
-            <text class="step-label label-{{item.state}}">{{item.label}}</text>
-            <text class="tiny muted">{{item.hint}}</text>
-          </view>
-        </view>
-      </view>
-      <text class="tiny muted step-current">当前步骤：{{stepText || '等待执行'}}</text>
-    </view>
-
-    <!-- 交付说明 -->
-    <view wx:if="{{errorList.length > 0}}" class="card warn-card">
-      <text class="card-title">交付说明</text>
-      <view wx:for="{{errorList}}" wx:key="*this" class="warn-item">
-        <view class="warn-dot"></view>
-        <text class="warn-text">{{item}}</text>
-      </view>
-    </view>
-
-    <!-- 采集状态 -->
-    <view wx:if="{{capture.length > 0 || quality.length > 0}}" class="card">
-      <text class="card-title">采集状态</text>
-
-      <block wx:if="{{capture.length > 0}}">
-        <text class="tiny muted group-label">截图结果</text>
-        <view class="chips">
-          <view wx:for="{{capture}}" wx:key="key" class="chip chip-{{item.key === 'ok' ? 'ok' : 'warn'}}">
-            {{item.label}} {{item.count}}
-          </view>
-        </view>
-      </block>
-
-      <block wx:if="{{quality.length > 0}}">
-        <text class="tiny muted group-label">质检分档</text>
-        <view class="chips">
-          <view wx:for="{{quality}}" wx:key="key" class="chip chip-{{item.key === 'usable' ? 'ok' : 'warn'}}">
-            {{item.label}} {{item.count}}
-          </view>
-        </view>
-      </block>
-    </view>
-
-    <!-- 技术信息默认折叠 -->
-    <view class="card log-section">
-      <view class="flex-between" bindtap="toggleLog">
-        <text class="card-title">技术信息</text>
-        <text class="tiny muted">{{logOpen ? '收起' : '展开'}}</text>
-      </view>
-
-      <block wx:if="{{logOpen}}">
-        <view wx:if="{{logTail}}" class="log-box">
-          <text class="log-text" user-select="{{true}}">{{logTail}}</text>
-        </view>
-        <view wx:else class="empty-inline">
-          <text class="tiny muted">任务尚未写入日志</text>
-        </view>
-        <view wx:if="{{logTail}}" class="btn btn-muted btn-sm copy-btn" bindtap="onCopyLog">复制日志</view>
-      </block>
-    </view>
-
-    <view class="safe-bottom"></view>
   </block>
+
+  <view wx:if="{{actions.show}}" class="dock">
+    <view wx:if="{{actions.cancel}}" class="btn btn-danger" hover-class="btn-press" bindtap="onCancel">{{busy ? '请稍候' : '取消任务'}}</view>
+    <view wx:if="{{actions.resume}}" class="btn btn-primary" hover-class="btn-press" bindtap="onResume">{{busy ? '请稍候' : actions.resumeText}}</view>
+  </view>
 </view>

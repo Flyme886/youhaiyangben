@@ -12,20 +12,25 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
+from .api_daily import router as daily_router
+from .api_daily_subscription import router as daily_subscription_router
+from .api_statement import router as statement_router
 from .api_wx import on_startup as wx_on_startup
 from .api_wx import router as wx_router
 from .config import BASE_DIR, settings
 from .wechat_auth import issue_token
+from .daily.subscriptions import ensure_schema as ensure_daily_subscription_schema
 from .db import create_task, get_task, init_db, list_recoverable_tasks, list_tasks, parse_summary, update_task
 from .task_runner import cancel_task, enqueue_task
 
 
 app = FastAPI(title="有害样本任务台")
-from .api_statement import router as statement_router
-app.include_router(statement_router)
-from .api_daily import router as daily_router
-app.include_router(daily_router)
 app.include_router(wx_router)  # 小程序 /api/wx/* 接口
+# 声明研判与舆情日报是独立 router（自带 /api/wx/... 前缀），必须在 app 层挂载；
+# 若挂进 wx_router 会嵌套成 /api/wx/api/wx/...，这正是此前接口 404 的原因。
+app.include_router(statement_router)
+app.include_router(daily_router)
+app.include_router(daily_subscription_router)
 app.add_middleware(SessionMiddleware, secret_key=settings.session_secret, same_site="lax")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "app" / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
@@ -36,6 +41,7 @@ def startup() -> None:
     settings.task_root.mkdir(parents=True, exist_ok=True)
     init_db()
     wx_on_startup()  # 补齐小程序所需字段与索引（幂等）
+    ensure_daily_subscription_schema()
     for task in list_recoverable_tasks():
         update_task(task["id"], status="queued", current_step="服务重启后重新排队")
         enqueue_task(task["id"])

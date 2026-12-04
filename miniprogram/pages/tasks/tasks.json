@@ -1,13 +1,9 @@
 {
-  "navigationBarTitleText": "样本抓取",
-  "navigationBarBackgroundColor": "#ffffff",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#ffffff",
-  "backgroundTextStyle": "dark",
+  "navigationStyle": "custom",
   "enablePullDownRefresh": true,
-  "onReachBottomDistance": 120,
-  "usingComponents": {
-    "status-tag": "/components/status-tag/index",
-    "empty-state": "/components/empty-state/index"
-  }
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#f4f5f9",
+  "backgroundColorTop": "#f4f5f9",
+  "backgroundColorBottom": "#f4f5f9",
+  "onReachBottomDistance": 200
 }
