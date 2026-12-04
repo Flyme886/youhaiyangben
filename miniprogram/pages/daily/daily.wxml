@@ -82,10 +82,13 @@
               wx:key="id"
               class="material"
               hover-class="row-press"
-              bindtap="onCopyLink"
-              data-url="{{item.url}}"
+              bindtap="onOpenMaterial"
+              data-channel="{{group.key}}"
+              data-id="{{item.id}}"
+              aria-role="link"
             >
               <text class="material-title">{{item.title}}</text>
+              <view class="i-arrow-r" aria-hidden="true"></view>
             </view>
           </view>
         </view>

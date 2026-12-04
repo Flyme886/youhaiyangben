@@ -1,0 +1,11 @@
+[Unit]
+Description=Send a daily report update through PushPlus
+
+[Service]
+Type=oneshot
+User=harmfulsample
+WorkingDirectory=/opt/harmful-sample-web
+LoadCredential=pushplus.token:/etc/harmful-sample-web/pushplus.token
+StateDirectory=harmful-sample-daily-pushplus
+StateDirectoryMode=0700
+ExecStart=/opt/harmful-sample-web/.venv/bin/python -B -m app.daily.pushplus

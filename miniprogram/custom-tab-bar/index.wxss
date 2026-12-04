@@ -1,4 +1,6 @@
-/* 悬浮玻璃底栏：左右各缩进 16px、离底 24px（含安全区）、高 64px、圆角 24px */
+@import "../styles/icons.wxss";
+
+/* 悬浮底栏在组件内加载图标，避免样式隔离导致真机上只显示文字。 */
 .tabbar {
   position: fixed;
   left: 32rpx;
@@ -7,18 +9,22 @@
   z-index: 90;
   display: flex;
   align-items: center;
+  gap: 8rpx;
+  box-sizing: border-box;
   height: 124rpx;
   padding: 0 12rpx;
   border-radius: 46rpx;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8rpx 34rpx rgba(28, 37, 92, 0.13);
 }
 
 .no-blur {
-  background: rgba(255, 255, 255, 0.95);
+  background: #fff;
 }
 
 .tab {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,6 +34,7 @@
   border-radius: 36rpx;
   color: #5a6070;
   font-size: 22rpx;
+  background: #f6f7fb;
 }
 
 .tab-on {
@@ -43,6 +50,7 @@
 .icon {
   width: 44rpx;
   height: 44rpx;
+  flex-shrink: 0;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -50,4 +58,35 @@
 
 .label {
   line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tab-subscription,
+.tab-subscription-on {
+  position: relative;
+}
+
+.tab-subscription::before,
+.tab-subscription-on::before {
+  position: absolute;
+  content: '';
+  box-sizing: border-box;
+  left: 8rpx;
+  top: 6rpx;
+  width: 28rpx;
+  height: 27rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 15rpx 15rpx 5rpx 5rpx;
+}
+
+.tab-subscription::after,
+.tab-subscription-on::after {
+  position: absolute;
+  content: '';
+  width: 9rpx;
+  height: 4rpx;
+  background: currentColor;
+  border-radius: 4rpx;
+  left: 18rpx;
+  top: 37rpx;
 }

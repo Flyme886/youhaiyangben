@@ -1,0 +1,8 @@
+[Unit]
+Description=Harmful Sample Web daily WeCom report
+
+[Service]
+Type=oneshot
+User=harmfulsample
+WorkingDirectory=/opt/harmful-sample-web
+ExecStart=/opt/harmful-sample-web/.venv/bin/python -m app.daily.push

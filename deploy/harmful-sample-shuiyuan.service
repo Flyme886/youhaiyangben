@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh the Shuiyuan risk links for the mini-program
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/harmful-sample-web
+ExecStart=/opt/harmful-sample-web/.venv/bin/python -B scripts/sync_shuiyuan_risks.py
+TimeoutStartSec=240

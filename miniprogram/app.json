@@ -4,7 +4,9 @@
     "pages/task-detail/task-detail",
     "pages/task-new/task-new",
     "pages/statement/statement",
-    "pages/daily/daily"
+    "pages/daily/daily",
+    "pages/daily-material/daily-material",
+    "pages/daily-subscription/daily-subscription"
   ],
   "tabBar": {
     "custom": true,
@@ -24,6 +26,10 @@
       {
         "pagePath": "pages/daily/daily",
         "text": "舆情日报"
+      },
+      {
+        "pagePath": "pages/daily-subscription/daily-subscription",
+        "text": "订阅日报"
       }
     ]
   },

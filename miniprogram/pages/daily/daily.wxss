@@ -157,6 +157,9 @@ picker {
 }
 
 .material {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
   margin-top: 15rpx;
   padding: 19rpx 23rpx;
   border-radius: var(--r-field);
@@ -164,9 +167,15 @@ picker {
 }
 
 .material-title {
+  flex: 1;
   font-size: 27rpx;
   line-height: 1.5;
-  color: var(--ink-2);
+  color: #3042b8;
+  text-decoration: underline;
+}
+
+.material .i-arrow-r {
+  flex-shrink: 0;
 }
 
 .row-press {

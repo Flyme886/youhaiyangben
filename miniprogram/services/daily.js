@@ -1,5 +1,17 @@
 const { request, download } = require('../utils/request');
 
+function downloadSubscriptionCode() {
+  return download({ url: '/daily-reports/pushplus-invite', showError: false });
+}
+
+function getLatestSections() {
+  return request({ url: '/daily-reports/latest-sections', showError: false });
+}
+
+function getShuiyuanRisks() {
+  return request({ url: '/daily-reports/shuiyuan-risks', showError: false });
+}
+
 /**
  * 日报素材：GET /api/wx/daily-reports/materials?date=YYYY-MM-DD
  * 返回: { date, items: [{id, channel(sjtu|university|science_edu), label, title, text, url, source, ...}], hasData }
@@ -34,4 +46,4 @@ function downloadReport(reportId) {
   });
 }
 
-module.exports = { getMaterials, generateDaily, downloadReport };
+module.exports = { downloadSubscriptionCode, getLatestSections, getShuiyuanRisks, getMaterials, generateDaily, downloadReport };

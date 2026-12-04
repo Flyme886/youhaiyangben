@@ -7,7 +7,8 @@ Component({
     items: [
       { pagePath: 'pages/tasks/tasks', text: '样本抓取', icon: 'tab-sample' },
       { pagePath: 'pages/statement/statement', text: '声明研判', icon: 'tab-judge' },
-      { pagePath: 'pages/daily/daily', text: '舆情日报', icon: 'tab-daily' }
+      { pagePath: 'pages/daily/daily', text: '舆情日报', icon: 'tab-daily' },
+      { pagePath: 'pages/daily-subscription/daily-subscription', text: '订阅日报', icon: 'tab-subscription' }
     ]
   },
 

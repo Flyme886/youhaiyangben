@@ -177,10 +177,16 @@ Page({
       });
   },
 
-  onCopyLink(e) {
-    const url = e.currentTarget.dataset.url;
-    if (!url) return;
-    wx.setClipboardData({ data: url });
+  onOpenMaterial(e) {
+    const { channel, id } = e.currentTarget.dataset;
+    const group = this.data.groups.find((entry) => entry.key === channel);
+    const material = group && group.items.find((item) => String(item.id) === String(id));
+    if (!material) return;
+    wx.navigateTo({
+      url: '/pages/daily-material/daily-material',
+      success: ({ eventChannel }) => eventChannel.emit('material', material),
+      fail: () => wx.showToast({ title: '无法打开这篇文章', icon: 'none' })
+    });
   },
 
   onRetry() {

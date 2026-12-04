@@ -1,0 +1,180 @@
+page {
+  background: #f4f5f9;
+}
+
+.subscribe-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 24rpx 32rpx calc(210rpx + env(safe-area-inset-bottom));
+}
+
+.subscribe-card,
+.feed-card {
+  border-radius: 32rpx;
+  background: #fff;
+}
+
+.subscribe-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  padding: 28rpx;
+  background: linear-gradient(120deg, #f0efff, #f8faff 76%);
+  border: 2rpx solid #fafaff;
+}
+
+.feed-card {
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(27, 39, 97, 0.05);
+}
+
+.subscribe-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.subscribe-title {
+  display: block;
+  color: #202334;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.subscribe-detail,
+.feed-status {
+  color: #5a6070;
+  font-size: 24rpx;
+}
+
+.full-row {
+  flex-basis: 100%;
+}
+
+.subscribe-card .open-code {
+  flex: none;
+  margin: 0;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  background: #3b4fd8;
+  color: #fff;
+  font-size: 26rpx;
+  line-height: 68rpx;
+}
+
+.feed-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 20rpx 26rpx;
+  color: #202334;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.feed-toggle-pressed {
+  background: #f7f8fe;
+}
+
+.feed-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+
+.feed-heading-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.feed-marker {
+  width: 6rpx;
+  height: 31rpx;
+  margin-top: 4rpx;
+  flex-shrink: 0;
+  border-radius: 8rpx;
+  background: #3b4fd8;
+}
+
+.marker-science_edu { background: #00826f; }
+.marker-university { background: #7761bd; }
+.marker-shuiyuan { background: #a74e2d; }
+
+.feed-date {
+  color: #5a6070;
+  font-size: 22rpx;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fold-control {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 50rpx;
+  gap: 10rpx;
+  padding: 0 12rpx;
+  border-radius: 16rpx;
+  background: #f0f2fc;
+  color: #3346bc;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.fold-arrow {
+  width: 9rpx;
+  height: 9rpx;
+  border-top: 2rpx solid currentColor;
+  border-left: 2rpx solid currentColor;
+  transform: translateY(2rpx) rotate(45deg);
+}
+
+.fold-arrow-down {
+  transform: translateY(-2rpx) rotate(225deg);
+}
+
+.feed-content {
+  padding: 0 26rpx 18rpx;
+}
+
+.feed-content > .feed-status {
+  display: block;
+}
+
+.feed-content > .feed-status + .feed-status {
+  margin-top: 6rpx;
+}
+
+.feed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  padding: 19rpx 0;
+  border-top: 1rpx solid #e5e8f0;
+}
+
+.feed-link {
+  color: #3042b8;
+  font-size: 27rpx;
+}
+
+.risk-label {
+  color: #8b4a0c;
+  font-size: 24rpx;
+  font-weight: 650;
+}
+
+.risk-urgent,
+.risk-high {
+  color: #a82a36;
+}

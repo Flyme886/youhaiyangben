@@ -1,0 +1,63 @@
+page {
+  background: #f4f5f9;
+  color: #202334;
+}
+
+.reader {
+  padding: 38rpx 40rpx calc(64rpx + env(safe-area-inset-bottom));
+}
+
+.reader-title {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.reader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx 20rpx;
+  margin: 20rpx 0 34rpx;
+  color: #5a6070;
+  font-size: 24rpx;
+}
+
+.reader-body {
+  display: block;
+  padding-top: 28rpx;
+  border-top: 1rpx solid #d9dce6;
+  font-size: 31rpx;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reader-url {
+  display: block;
+  color: #5a6070;
+  overflow-wrap: anywhere;
+}
+
+.risk-canvas {
+  position: fixed;
+  left: -2000px;
+  top: 0;
+  width: 640px;
+  height: 720px;
+  pointer-events: none;
+}
+
+.risk-preview {
+  display: block;
+  width: 100%;
+  border-radius: 28rpx;
+}
+
+.reader-open {
+  margin: 22rpx 0 0;
+  border-radius: 999rpx;
+  background: #3b4fd8;
+  color: #fff;
+  font-size: 27rpx;
+}

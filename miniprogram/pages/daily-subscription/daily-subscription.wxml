@@ -1,0 +1,65 @@
+<view class="subscribe-page">
+  <view class="subscribe-card">
+    <view class="subscribe-copy">
+      <text class="subscribe-title">微信日报提醒</text>
+      <text class="subscribe-detail">每天 09:02，昨日日报有素材时推送</text>
+    </view>
+    <button class="open-code" size="mini" bindtap="onSubscribe" loading="{{loading}}">订阅</button>
+    <text wx:if="{{error}}" class="subscribe-detail full-row">{{error}}</text>
+    <text wx:else class="subscribe-detail full-row">打开二维码后，长按识别并加入 PushPlus 群组。</text>
+  </view>
+
+  <text wx:if="{{loadingFeed && !sections.length}}" class="feed-status">正在加载最新日报…</text>
+  <text wx:if="{{dailyError}}" class="feed-status">{{dailyError}}</text>
+  <view wx:for="{{sections}}" wx:for-item="section" wx:key="key" class="feed-card">
+    <view class="feed-toggle" hover-class="feed-toggle-pressed" aria-role="button"
+      bindtap="toggleSection" data-key="{{section.key}}" aria-expanded="{{!folded[section.key]}}">
+      <view class="feed-heading">
+        <view class="feed-marker marker-{{section.key}}" aria-hidden="true"></view>
+        <view class="feed-heading-copy">
+          <text class="feed-title">{{section.label}}</text>
+          <text class="feed-date">{{section.date || '近两周暂无'}}</text>
+        </view>
+      </view>
+      <view class="fold-control">
+        <text>{{folded[section.key] ? '展开' : '收起'}}</text>
+        <view class="fold-arrow {{folded[section.key] ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
+      </view>
+    </view>
+    <view wx:if="{{!folded[section.key]}}" class="feed-content">
+      <view wx:for="{{section.items}}" wx:for-item="entry" wx:key="id" class="feed-item"
+        bindtap="openMaterial" data-index="{{index}}" data-key="{{section.key}}" aria-role="link">
+        <text class="feed-link">{{entry.title}}</text>
+      </view>
+      <text wx:if="{{!section.items.length}}" class="feed-status">暂无素材</text>
+    </view>
+  </view>
+
+  <view class="feed-card">
+    <view class="feed-toggle" hover-class="feed-toggle-pressed" aria-role="button"
+      bindtap="toggleSection" data-key="shuiyuan" aria-expanded="{{!folded.shuiyuan}}">
+      <view class="feed-heading">
+        <view class="feed-marker marker-shuiyuan" aria-hidden="true"></view>
+        <text class="feed-title">水源风险舆情</text>
+      </view>
+      <view class="fold-control">
+        <text>{{folded.shuiyuan ? '展开' : '收起'}}</text>
+        <view class="fold-arrow {{folded.shuiyuan ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
+      </view>
+    </view>
+    <view wx:if="{{!folded.shuiyuan}}" class="feed-content">
+      <text wx:if="{{riskUpdated}}" class="feed-status">最近刷新 {{riskUpdated}}</text>
+      <text wx:if="{{riskError}}" class="feed-status">{{riskError}}</text>
+      <text wx:elif="{{!riskUpdated}}" class="feed-status">正在加载水源线索…</text>
+      <text wx:elif="{{!risks.length}}" class="feed-status">本轮未发现符合规则的线索</text>
+      <view wx:for="{{risks}}" wx:key="id" class="feed-item" bindtap="openMaterial"
+        data-index="{{index}}" data-key="shuiyuan" aria-role="link">
+        <text wx:if="{{item.riskLabel}}" class="risk-label risk-{{item.riskLevel}}">{{item.riskLabel}}</text>
+        <text class="feed-link">{{item.title}}</text>
+        <text class="feed-status">{{item.reason}}</text>
+        <text wx:if="{{item.progress}}" class="feed-status">最近进展 {{item.progress}}{{item.progressTime ? ' · ' + item.progressTime : ''}}</text>
+        <text wx:if="{{item.replyDelta24h > 0}}" class="feed-status">近 24 小时 +{{item.replyDelta24h}} 回复</text>
+      </view>
+    </view>
+  </view>
+</view>
