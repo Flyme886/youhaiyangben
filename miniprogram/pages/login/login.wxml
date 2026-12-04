@@ -5,8 +5,8 @@
       <view class="bar bar-b"></view>
       <view class="bar bar-c"></view>
     </view>
-    <text class="brand-title">样本任务台</text>
-    <text class="brand-sub">提交文件、查看处理进度、下载结果</text>
+    <text class="brand-title">舆见小工具</text>
+    <text class="brand-sub">样本抓取 · 声明研判 · 舆情日报</text>
   </view>
 
   <!-- 服务端连通性：把「网络不通」和「登录失败」分开，避免用户误判 -->

@@ -1,0 +1,19 @@
+<view class="review-page">
+ <view class="heading">舆情日报</view><view class="subtitle">网站选材 · 三栏成稿 · Word 标题原文链接</view>
+ <view class="card"><picker mode="date" value="{{date}}" bindchange="onDate" disabled="{{loading || fetching || downloading}}"><view class="label">报告日期：{{date}}　›</view></picker><view class="hint">按日期筛选相关素材并去重，最多选取交大版 1 条、高校群 3 条、科教圈 2 条；不足时不凑数。</view><button bindtap="loadMaterials" disabled="{{loading || fetching || downloading}}" loading="{{fetching}}">刷新已采集素材</button></view>
+ <view wx:if="{{!fetching && !error && !items.length}}" class="card">所选日期暂无网站素材，请选择其他日期或等待采集。没有素材不代表当日无舆情。</view>
+ <view wx:if="{{items.length}}" class="material-count">已选 {{items.length}} 条网站素材</view>
+ <view wx:for="{{items}}" wx:key="id" class="card"><view class="hint">{{item.label}} · {{item.source}}</view><view class="label">{{item.title}}</view><view wx:if="{{item.selectionReason}}" class="hint">{{item.selectionReason}}</view><view class="hint">发布时间：{{item.publishedAt}}<view></view>采集时间：{{item.fetchedAt}}</view><button size="mini" data-url="{{item.url}}" bindtap="copySource">复制来源链接</button></view>
+ <button class="submit" bindtap="generate" loading="{{loading}}" disabled="{{loading || fetching || downloading || !items.length}}">{{loading ? '正在生成日报' : '生成日报草稿'}}</button>
+ <view class="hint notice">网站素材将提交至模型服务整理。草稿请核实后使用；缺失栏目会明确标注。</view>
+ <view wx:if="{{error}}" class="error">{{error}}</view>
+ <view wx:if="{{result}}" id="daily-result" class="card result-card">
+  <view class="label">日报草稿 · {{result.date}}</view>
+  <view class="hint">Word 中的概要与正文报道标题均可打开原文。请核实草稿后使用。</view>
+  <button class="submit word-button" wx:if="{{result.reportId}}" bindtap="openWord" loading="{{downloading}}" disabled="{{downloading || loading}}">{{downloading ? '正在打开 Word' : '下载 Word（标题含原文链接）'}}</button>
+  <button bindtap="copy" disabled="{{loading}}">复制纯文本</button>
+  <view class="hint">复制纯文本不保留超链接，请使用 Word 交付日报。</view>
+  <view class="preview-title">正文预览</view>
+  <text user-select="{{true}}" class="report-text">{{result.fullText}}</text>
+ </view>
+</view>

@@ -2,6 +2,7 @@
   "pages": [
     "pages/tasks/tasks",
     "pages/statement/statement",
+    "pages/daily/daily",
     "pages/task-new/task-new",
     "pages/task-detail/task-detail",
     "pages/mine/mine",
@@ -32,6 +33,12 @@
         "text": "声明研判",
         "iconPath": "assets/icons/new.png",
         "selectedIconPath": "assets/icons/new-active.png"
+      },
+      {
+        "pagePath": "pages/daily/daily",
+        "text": "舆情日报",
+        "iconPath": "assets/icons/tasks.png",
+        "selectedIconPath": "assets/icons/tasks-active.png"
       },
       {
         "pagePath": "pages/mine/mine",

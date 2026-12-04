@@ -1,6 +1,7 @@
 <view class="review-page">
   <view class="heading">声明研判</view>
   <view class="subtitle">发布前，检查回应是否充分、措辞是否妥当</view>
+  <button size="mini" data-all="{{true}}" bindtap="openCases">查看全部声明分析资料</button>
   <view class="card">
     <view class="label">声明全文</view>
     <textarea value="{{text}}" data-field="text" bindinput="onInput" maxlength="20000" disabled="{{loading}}" placeholder="粘贴需要研判的声明，建议保留标题、落款与日期" />
@@ -32,6 +33,38 @@
       <view class="hint">{{item.method === 'semi' ? '待人工确认' : (item.severity === 'low' ? '改进建议' : '需关注')}}</view>
       <view class="evidence">{{item.evidence}}</view>
       <view wx:if="{{item.fix}}" class="fix">建议：{{item.fix}}</view>
+      <button class="case-button" size="mini" data-index="{{index}}" bindtap="openCases">查看同类问题与正面案例</button>
     </view>
   </view>
+</view>
+
+<view wx:if="{{caseOpen}}" class="case-mask" bindtap="closeCases">
+ <view class="case-panel" catchtap="stopTap">
+  <view class="case-header"><view class="label">{{caseTitle}} · 案例对照</view><button size="mini" bindtap="closeCases">关闭</button></view>
+  <scroll-view scroll-y class="case-scroll">
+   <view class="hint">以下为案例库收录的历史声明与评价依据。正面案例仅供对应写法参考，不代表整份声明或事件处置完全正确。</view>
+   <view wx:if="{{caseLoading}}" class="hint">正在加载真实案例…</view>
+   <view wx:if="{{caseError}}" class="error">{{caseError}}</view>
+   <view wx:for="{{caseGroups}}" wx:key="title" wx:for-item="group">
+    <view class="case-group-title">{{group.title}}（{{group.items.length}}）</view>
+    <view wx:if="{{!group.items.length}}" class="hint">案例库暂无与此问题直接匹配的案例，不以无关案例补足。</view>
+    <view wx:for="{{group.items}}" wx:key="id" wx:for-item="example" class="case-entry">
+     <view class="label">{{example.subject}} · {{example.event}}</view>
+     <view class="hint">资料类型：{{example.status}}</view>
+     <view wx:if="{{example.sourceFile}}" class="hint">资料出处：{{example.sourceFile}}</view>
+     <view class="hint">库内反响评价：{{example.rating}}</view>
+     <view wx:if="{{example.matchReason}}" class="fix">对应标签：{{example.matchReason}}</view>
+     <view class="field-title">{{example.contentLabel}} · {{example.title}}</view>
+     <text user-select="{{true}}" class="case-full">{{example.fullText}}</text>
+     <button wx:if="{{example.url}}" size="mini" data-url="{{example.url}}" bindtap="openCaseLink">浏览器查看来源</button>
+     <view class="field-title">反响与评价依据</view>
+     <view wx:if="{{!example.evidence.length}}" class="hint">暂无收录的评价证据，请结合原文核实。</view>
+     <view wx:for="{{example.evidence}}" wx:key="index" wx:for-item="proof" class="case-proof">
+      <view class="hint">{{proof.source}}</view><text user-select="{{true}}">{{proof.point}}</text>
+      <button wx:if="{{proof.url}}" size="mini" data-url="{{proof.url}}" bindtap="openCaseLink">浏览器查看证据</button>
+     </view>
+    </view>
+   </view>
+  </scroll-view>
+ </view>
 </view>

@@ -1,0 +1,5 @@
+page{background:#f5f7f6;color:#203c35}.review-page{padding:36rpx 30rpx 70rpx}.heading{font-size:42rpx;font-weight:700}.subtitle{font-size:26rpx;color:#73817b;margin:16rpx 0 32rpx;line-height:1.7}.card{background:#fff;padding:30rpx;border-radius:24rpx;margin-bottom:24rpx}.label{font-size:29rpx;font-weight:600}.hint,.count{font-size:24rpx;color:#7b8781;line-height:1.7;margin-top:12rpx}.count{text-align:right}.field-title{margin-top:28rpx;font-size:26rpx}.submit{background:#1d6f5f;color:white;border-radius:18rpx;font-size:30rpx}.notice{margin:20rpx 8rpx 30rpx}.error{background:#fff1dd;color:#865a20;padding:22rpx;border-radius:12rpx;font-size:26rpx;line-height:1.7;margin:20rpx 0}.issue{border-top:1rpx solid #e8eeeb;margin-top:26rpx;padding-top:26rpx}.evidence,.summary,.fix{font-size:27rpx;line-height:1.8;margin-top:14rpx}.fix{color:#1d6f5f}
+
+.report-text{display:block;white-space:pre-wrap;font-size:28rpx;line-height:1.9;margin:28rpx 0}
+
+.material-count{font-size:26rpx;color:#526d63;margin:24rpx 4rpx}.word-button{margin:24rpx 0 16rpx}.preview-title{font-size:26rpx;font-weight:600;border-top:1rpx solid #e8eeeb;padding-top:26rpx;margin-top:26rpx}

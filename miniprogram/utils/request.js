@@ -79,13 +79,13 @@ function toast(message) {
 function describeNetworkError(err) {
   const errMsg = (err && err.errMsg) || '';
 
-  // 未备案域名 + 没开「开发调试」时，微信会直接拦掉，返回这个错误
+  // 合法域名校验失败发生在请求发送之前；不能据此断定域名未备案。
   if (/url not in domain list/i.test(errMsg)) {
     return {
       short: '域名未在白名单内',
       full:
-        '该域名不在微信的合法域名白名单内（未备案域名）。' +
-        '请在右上角胶囊「···」→ 弹层滑到底部 → 打开「开发调试」，然后重试。'
+        '服务域名尚未获当前小程序授权，请联系管理员完善服务器域名配置。' +
+        '重试或切换网络不能解决此配置问题。'
     };
   }
   if (/timeout/i.test(errMsg)) {
@@ -142,7 +142,7 @@ function request(options) {
 
         if (status === 401) {
           if (!silent401) handleUnauthorized();
-          reject({ code: 401, message: '未登录或登录已过期' });
+          reject({ code: 401, message: silent401 ? pickMessage(body, '未登录或登录已过期') : '未登录或登录已过期' });
           return;
         }
         if (status >= 200 && status < 300) {

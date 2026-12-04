@@ -3,7 +3,7 @@ from threading import BoundedSemaphore
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from .api_wx import current_principal, Principal
-from .statement.service import detect
+from .statement.service import detect, get_cases
 
 router = APIRouter(prefix='/api/wx/statements', tags=['statement'])
 _slots = BoundedSemaphore(2)
@@ -14,6 +14,11 @@ class StatementRequest(BaseModel):
     context: str = Field(default='', max_length=5000)
     questions: str = Field(default='', max_length=3000)
     history: str = Field(default='', max_length=10000)
+
+@router.get('/cases')
+def list_cases(principal: Principal = Depends(current_principal)):
+    cases = get_cases()
+    return {"count": len(cases), "cases": cases}
 
 @router.post('/detect')
 def review(payload: StatementRequest, principal: Principal = Depends(current_principal)):

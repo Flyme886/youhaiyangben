@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>声明检测</title>
+<style>
+:root{
+  --bg:#0f1115; --card:#1b1f2b; --card2:#202636; --border:#2a3040; --border2:#343c52;
+  --text:#e8eaf0; --muted:#9aa3b5; --dim:#6b7280;
+  --red:#ef4444; --orange:#f59e0b; --green:#22c55e; --blue:#3b82f6; --teal:#14b8a6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 100px}
+
+h1{font-size:20px;font-weight:700;margin-bottom:24px;text-align:center}
+textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:12px;
+  color:var(--text);padding:16px;font-size:15px;font-family:inherit;resize:vertical;min-height:240px;
+  transition:border .15s}
+textarea:focus{outline:none;border-color:var(--blue)}
+
+.opt{background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);
+  padding:12px;font-size:14px;font-family:inherit;resize:vertical;min-height:56px;
+  width:100%;margin-top:12px;transition:border .15s}
+.opt:focus{outline:none;border-color:var(--teal)}
+.opt-label{font-size:12px;color:var(--dim);margin:14px 0 0}
+.opt-label:first-of-type{margin-top:16px}
+
+.btn{display:block;margin:16px auto 0;background:var(--blue);color:#fff;border:none;border-radius:10px;
+  padding:13px 32px;font-size:15px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.9}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* 结论 */
+#result{margin-top:32px}
+.verdict{text-align:center;padding:20px 0}
+.verdict .big{font-size:34px;font-weight:800;letter-spacing:2px}
+.verdict .sub{color:var(--muted);font-size:13px;margin-top:6px}
+.verdict.good .big{color:var(--green)}
+.verdict.bad .big{color:var(--red)}
+.verdict.warn .big{color:var(--orange)}
+
+/* 问题列表 */
+#issues{margin-top:8px}
+.issue{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;margin-bottom:10px}
+.issue .body{flex:1;min-width:0}
+.issue .name{font-weight:600;font-size:15px}
+.issue .name .rid{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--dim);margin-left:6px}
+.issue .why{color:var(--muted);font-size:13px;margin-top:4px}
+.ref{flex-shrink:0;background:var(--card2);border:1px solid var(--border2);color:var(--muted);
+  padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.ref:hover{border-color:var(--blue);color:var(--text)}
+.ref.has{color:var(--teal);border-color:rgba(20,184,166,.4)}
+
+/* 案例弹层 */
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;padding:40px 16px}
+#dialog{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;max-height:82vh;display:flex;flex-direction:column;overflow:hidden}
+#dialog .dh{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+#dialog .dh .t{font-weight:600;font-size:16px;flex:1}
+#dialog .close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0 4px}
+#dialog .db{padding:20px;overflow:auto}
+#dialog .meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+#dialog .full{background:var(--card2);border-radius:10px;padding:14px;font-size:14px;white-space:pre-wrap;
+  color:var(--text)}
+#dialog .verdict-tag{font-size:12px;padding:3px 10px;border-radius:8px}
+#dialog .verdict-tag.好{background:rgba(34,197,94,.15);color:var(--green)}
+#dialog .verdict-tag.差{background:rgba(239,68,68,.15);color:var(--red)}
+#dialog .verdict-tag.混合{background:rgba(245,158,11,.15);color:var(--orange)}
+#dialog .sec{margin-top:14px;font-size:13px;color:var(--muted)}
+#dialog .sec b{color:var(--text)}
+.case-block{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.case-block:last-child{border-bottom:none}
+.case-link{color:var(--blue);text-decoration:none;font-weight:600}
+.case-link:hover{text-decoration:underline}
+.evidence-list{margin-top:8px}
+.evidence-item{font-size:13px;padding:8px 0;border-top:1px dashed var(--border)}
+.evidence-item:first-child{border-top:none}
+.ev-link{color:var(--teal);text-decoration:none}
+.ev-link:hover{text-decoration:underline}
+.ev-point{color:var(--muted);display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>声明检测</h1>
+  <textarea id="text" placeholder="把声明全文粘贴到这里…"></textarea>
+
+  <div class="opt-label">事件背景（可选，帮助 AI 判断避重就轻、处理过轻等）</div>
+  <textarea id="context" class="opt" placeholder="发生了什么、舆论焦点是什么…"></textarea>
+
+  <div class="opt-label">舆论核心追问（可选，逐条列出热评/媒体最关心的问题）</div>
+  <textarea id="questions" class="opt" placeholder="如：为何拖了三天才回应？处理是否偏轻？"></textarea>
+
+  <div class="opt-label">同一主体此前的声明/说法（可选，用于判断前后矛盾）</div>
+  <textarea id="history" class="opt" placeholder="此前说过什么、是否被推翻…"></textarea>
+
+  <button class="btn" id="btn" onclick="detect()">检测</button>
+
+  <div id="result"></div>
+</div>
+
+<div id="overlay" onclick="if(event.target===this)closeDialog()">
+  <div id="dialog"></div>
+</div>
+
+<script>
+let cases = [];
+let caseMap = {};
+let AUTH_TOKEN = '';
+
+async function getToken(){
+  try{
+    const r = await fetch('/statement/token');
+    const d = await r.json();
+    if(d.token) AUTH_TOKEN = d.token;
+  }catch(e){}
+}
+
+async function api(path, options){
+  options = options || {};
+  options.headers = Object.assign({'Authorization':'Bearer '+AUTH_TOKEN}, options.headers||{});
+  const r = await fetch(path, options);
+  if(r.status === 401){
+    // token 失效，尝试重新获取一次
+    await getToken();
+    options.headers['Authorization'] = 'Bearer '+AUTH_TOKEN;
+    return fetch(path, options);
+  }
+  return r;
+}
+
+async function loadCases(){
+  try{
+    const d = await (await api('/api/wx/statements/cases')).json();
+    cases = d.cases;
+    caseMap = Object.fromEntries(cases.map(c=>[c.id, c]));
+  }catch(e){}
+}
+
+function esc(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+// 问题 id → 匹配的案例（用问题标签模糊匹配）
+function findRefCases(issueId){
+  const keyMap = {
+    'B1':['事实要素缺失'], 'B2':['只有结论'], 'B3':['依据','格式不规范'], 'B4':['模糊表述'],
+    'D1':['官腔套话'], 'D3':['威胁','恐吓','傲慢'], 'E1':['泄露隐私'], 'E3':['没有后续','时间表'],
+    'A3':['格式不规范'], 'A4':['回应迟缓'], 'C1':['避重就轻','答非所问'],
+    'C3':['处理过轻','不对称'], 'E2':['程序','只有结论','事实要素缺失'], 'B5':['矛盾'],
+    'C5':['护短','过度维护'], 'D2':['冷漠','共情'], 'A1':['格式不规范','回应迟缓'],
+    'A2':['格式不规范','落款','日期'], 'C2':['偷换概念'], 'C4':['推责','甩锅'], 'D4':['傲慢','格式不规范']
+  };
+  const keys = keyMap[issueId] || [];
+  if(!keys.length) return [];
+  return cases.filter(c => (c.问题标签||[]).some(t => keys.some(k => t.includes(k))));
+}
+
+async function detect(){
+  const text = document.getElementById('text').value.trim();
+  if(!text){alert('请先粘贴声明');return;}
+  const context = document.getElementById('context').value.trim();
+  const questions = document.getElementById('questions').value.trim();
+  const history = document.getElementById('history').value.trim();
+  const btn = document.getElementById('btn');
+  const result = document.getElementById('result');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>';
+  result.innerHTML = '<div class="verdict"><div class="sub">检测中，AI 研判约需 10–30 秒…</div></div>';
+
+  try{
+    const r = await api('/api/wx/statements/detect',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text, context, questions, history})
+    });
+    const d = await r.json();
+    if(d.error) throw new Error(d.error);
+    render(d);
+  }catch(e){
+    result.innerHTML = '<div class="verdict bad"><div class="big">出错</div><div class="sub">'+esc(e.message)+'</div></div>';
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = '检测';
+  }
+}
+
+function render(d){
+  const v = d.verdict;
+  const result = document.getElementById('result');
+  const judgeAvail = !!(d.judge && d.judge.available);
+
+  // 收集问题：规则层 + 研判层命中的；过滤掉"建议/待确认"级噪音，只留真正的问题
+  const isReal = f => f.severity!=='low' && f.id!=='A2b' && f.id!=='B2s' && f.id!=='E4';
+  const ruleHits = (d.rule||[]).filter(f=>f.method==='rule' && isReal(f));
+  const judgeHits = (d.judge&&d.judge.findings||[]).filter(f=>f.hit);
+  const issues = [...ruleHits, ...judgeHits];
+
+  const cls = v.overall==='合格'?'good':(v.overall==='需修改'?'warn':'bad');
+  const big = v.overall==='合格'?'没问题':(v.overall==='需修改'?'有问题':'问题严重');
+  let sub;
+  if(!judgeAvail){
+    // 模型不可用时，明确告知只做了规则层，避免误以为已完整研判
+    sub = '⚠ 仅规则层检测（AI 研判未启用或调用失败），深度问题如避重就轻/程序瑕疵未判断';
+  }else if(v.overall==='合格'){
+    sub = '规则层 + AI 研判均未发现明显问题';
+  }else{
+    sub = '发现 '+issues.length+' 处问题，点击「查看案例」可对照真实翻车/优秀先例';
+  }
+
+  let html = `<div class="verdict ${cls}">
+    <div class="big">${big}</div>
+    <div class="sub">${sub}</div>`;
+
+  // 研判状态徽标
+  if(!judgeAvail){
+    html += `<div class="sub" style="color:var(--orange);margin-top:8px">
+      AI 研判未启用（${d.judge && d.judge.summary ? '见摘要' : '后端未配置模型或调用失败'}）</div>`;
+  }
+
+  html += `</div>`;
+
+  if(issues.length){
+    html += '<div id="issues">';
+    html += issues.map((f,i)=>{
+      const refs = findRefCases(f.id);
+      const refCls = refs.length?'has':'';
+      const refLabel = refs.length?`查看案例（${refs.length}）`:'查看案例';
+      return `<div class="issue">
+        <div class="body">
+          <div class="name">${esc(f.name)}<span class="rid">${f.id}</span></div>
+          <div class="why">${esc(f.evidence||f.fix||'')}</div>
+        </div>
+        <button class="ref ${refCls}" ${refs.length?`onclick="openRefs('${f.id}')"`:'disabled'}>${refLabel}</button>
+      </div>`;
+    }).join('');
+    html += '</div>';
+  }
+  result.innerHTML = html;
+}
+
+function openRefs(issueId){
+  const refs = findRefCases(issueId);
+  if(!refs.length) return;
+  const dlg = document.getElementById('dialog');
+  dlg.innerHTML = `
+    <div class="dh">
+      <span class="t">案例参考</span>
+      <button class="close" onclick="closeDialog()">×</button>
+    </div>
+    <div class="db">
+      ${refs.map(c=>`
+        <div class="case-block">
+          <div class="meta">
+            <span class="verdict-tag ${c.反响}">${c.反响}</span>
+            ${c.原文URL
+              ? `<a class="case-link" href="${esc(c.原文URL)}" target="_blank" rel="noopener">${esc(c.主体)} · ${esc(c.事件)}</a>`
+              : `${esc(c.主体)} · ${esc(c.事件)}`}
+            <span style="color:var(--dim)">${c.id}</span>
+          </div>
+          <div class="full">${esc(c.全文)}</div>
+          ${c.反响证据 && c.反响证据.length ? `
+            <div class="sec"><b>为什么这么评</b></div>
+            <div class="evidence-list">
+              ${c.反响证据.map(e=>`
+                <div class="evidence-item">
+                  <a class="ev-link" href="${esc(e.URL||'')}" target="_blank" rel="noopener">${esc(e.来源||'')}</a>
+                  <span class="ev-point">${esc(e.要点||'')}</span>
+                </div>
+              `).join('')}
+            </div>
+          `:''}
+          ${c.原文URL ? `<div class="sec"><b>原文</b> <a class="ev-link" href="${esc(c.原文URL)}" target="_blank" rel="noopener">打开声明原文 ↗</a></div>`:''}
+        </div>
+      `).join('')}
+    </div>`;
+  document.getElementById('overlay').style.display = 'block';
+}
+
+function closeDialog(){
+  document.getElementById('overlay').style.display = 'none';
+}
+
+getToken().then(loadCases);
+</script>
+</body>
+</html>

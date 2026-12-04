@@ -41,3 +41,18 @@ class StatementTests(unittest.TestCase):
         findings[0]['hit']='false'
         with patch.object(judge,'_call_llm',return_value={'findings':findings}):
             self.assertFalse(judge.judge('声明')['available'])
+
+class CaseLibraryTests(unittest.TestCase):
+    def test_all_material_types_keep_provenance(self):
+        from app.statement.service import get_cases
+        from collections import Counter
+        cases=get_cases()
+        self.assertEqual(Counter(c['资料类型'] for c in cases),{'full':26,'excerpt':41,'no_statement':1,'report':59})
+        self.assertEqual(len({c['id'] for c in cases}),len(cases))
+        for c in cases:
+            self.assertTrue(c['全文'])
+            self.assertTrue(c['资料状态'])
+            if c['资料类型']=='report':
+                self.assertTrue(c['出处文件'])
+                self.assertEqual(c['亮点标签'],[])
+                self.assertEqual(c['原文URL'],'')

@@ -44,7 +44,7 @@ Page({
         const raw = (err && err.errMsg) || '';
         const url = (err && err.url) || '';
         // 把「打到哪个地址失败」也带出来：地址错和域名没白名单是两回事，
-        // 前者改配置，后者开调试——不看 URL 根本分不清。
+        // 前者改地址，后者配置平台服务器域名——不看 URL 根本分不清。
         const lines = [detail];
         if (url) lines.push('请求地址：' + url);
         if (raw) lines.push('原始错误：' + raw);
@@ -71,9 +71,14 @@ Page({
         wx.switchTab({ url: '/pages/tasks/tasks' });
       } else {
         this.setData({
-          error: '微信登录未成功。若服务端还没配 AppID / AppSecret，请改用下方访问密码登录。'
+          error: '未能取得微信登录凭证，请重试。'
         });
       }
+    }).catch((err) => {
+      this.setData({
+        loading: false,
+        error: (err && err.message) || '微信登录失败，请重试。'
+      });
     });
   },
 
