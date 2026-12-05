@@ -1,0 +1,691 @@
+{
+  "version": "2026-12-05",
+  "board_items": [
+    {
+      "channel": "university",
+      "entity": "北京大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/pku"
+      ],
+      "entry_urls": [
+        "https://news.pku.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.pku.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/xwzh/",
+        "/mtbd/",
+        "/jxky/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "清华大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/tsinghua"
+      ],
+      "entry_urls": [
+        "https://www.tsinghua.edu.cn/news/zxdt.htm"
+      ],
+      "allowed_domains": [
+        "www.tsinghua.edu.cn",
+        "tsinghua.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/info/",
+        "/publish/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "复旦大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/fudan"
+      ],
+      "entry_urls": [
+        "https://news.fudan.edu.cn/xxyw/list.htm",
+        "https://news.fudan.edu.cn/zhxw/list.htm"
+      ],
+      "allowed_domains": [
+        "news.fudan.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/page.htm"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "南京大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/nju"
+      ],
+      "entry_urls": [
+        "https://news.nju.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.nju.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "浙江大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/zju"
+      ],
+      "entry_urls": [
+        "http://www.news.zju.edu.cn/24345/list.htm"
+      ],
+      "allowed_domains": [
+        "www.news.zju.edu.cn",
+        "news.zju.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "中国科学技术大学",
+      "rss_urls": [
+        "http://www.ustc.edu.cn/system/resource/code/rss/rssfeedg.jsp?type=list&treeid=1175&viewid=249541&mode=10&dbname=vsb&owner=1585251974&ownername=zz&contentid=236926&number=20&httproot="
+      ],
+      "entry_urls": [
+        "https://news.ustc.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.ustc.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "哈尔滨工业大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/hit"
+      ],
+      "entry_urls": [
+        "https://news.hit.edu.cn/xxyw/list.htm"
+      ],
+      "allowed_domains": [
+        "news.hit.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "西安交通大学",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-c9/xjtu"
+      ],
+      "entry_urls": [
+        "https://news.xjtu.edu.cn/index/jrjd1.htm"
+      ],
+      "allowed_domains": [
+        "news.xjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "sjtu",
+      "entity": "上海交通大学",
+      "entry_urls": [
+        "https://news.sjtu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.sjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/jdyw/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 5
+    },
+    {
+      "channel": "science_edu",
+      "entity": "上海市科委",
+      "entry_urls": [
+        "https://stcsm.sh.gov.cn/"
+      ],
+      "allowed_domains": [
+        "stcsm.sh.gov.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "上海市教委",
+      "entry_urls": [
+        "https://edu.sh.gov.cn/"
+      ],
+      "allowed_domains": [
+        "edu.sh.gov.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "上海科普网",
+      "entry_urls": [
+        "https://www.shkp.org.cn/",
+        "https://www.shkepu.cn/"
+      ],
+      "allowed_domains": [
+        "www.shkp.org.cn",
+        "www.shkepu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "科技日报",
+      "entry_urls": [
+        "https://www.stdaily.com/"
+      ],
+      "allowed_domains": [
+        "www.stdaily.com",
+        "stdaily.com"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "机器之心",
+      "entry_urls": [
+        "https://www.jiqizhixin.com/articles"
+      ],
+      "allowed_domains": [
+        "www.jiqizhixin.com",
+        "jiqizhixin.com"
+      ],
+      "article_url_patterns": [
+        "/articles/"
+      ],
+      "provider_kind": "tech_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "量子位",
+      "rss_urls": [
+        "https://www.qbitai.com/feed"
+      ],
+      "allowed_domains": [
+        "www.qbitai.com",
+        "qbitai.com"
+      ],
+      "provider_kind": "tech_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "人民网教育",
+      "rss_urls": [
+        "http://www.people.com.cn/rss/edu.xml"
+      ],
+      "allowed_domains": [
+        "www.people.com.cn",
+        "people.com.cn"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "中国新闻网教育",
+      "rss_urls": [
+        "https://www.chinanews.com.cn/rss/edu.xml"
+      ],
+      "allowed_domains": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "光明网教育",
+      "entry_urls": [
+        "https://edu.gmw.cn/"
+      ],
+      "allowed_domains": [
+        "edu.gmw.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "央广网教育",
+      "entry_urls": [
+        "https://edu.cnr.cn/",
+        "https://www.cnr.cn/jy/"
+      ],
+      "allowed_domains": [
+        "edu.cnr.cn",
+        "www.cnr.cn",
+        "cnr.cn"
+      ],
+      "article_url_patterns": [
+        "/jy/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "science_edu",
+      "entity": "第一财经",
+      "rss_urls": [
+        "https://rsshub.chn.moe/yicai/latest",
+        "https://rsshub.chn.moe/yicai/news"
+      ],
+      "entry_urls": [
+        "https://www.yicai.com/news/"
+      ],
+      "allowed_domains": [
+        "www.yicai.com",
+        "yicai.com"
+      ],
+      "article_url_patterns": [
+        "/news/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "sjtu",
+      "entity": "新华社",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-media/xinhua?limit=80",
+        "http://www.xinhuanet.com/politics/news_politics.xml",
+        "http://www.xinhuanet.com/world/news_world.xml",
+        "http://www.xinhuanet.com/fortune/news_fortune.xml"
+      ],
+      "entry_urls": [
+        "https://www.news.cn/politics/",
+        "https://www.news.cn/world/"
+      ],
+      "allowed_domains": [
+        "www.xinhuanet.com",
+        "xinhuanet.com",
+        "www.news.cn",
+        "news.cn"
+      ],
+      "article_url_patterns": [
+        "/politics/",
+        "/world/",
+        "/silkroad/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "sjtu",
+      "entity": "人民日报",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-media/people?limit=60",
+        "http://www.people.com.cn/rss/politics.xml",
+        "http://www.people.com.cn/rss/edu.xml"
+      ],
+      "entry_urls": [
+        "http://world.people.com.cn/",
+        "http://finance.people.com.cn/"
+      ],
+      "allowed_domains": [
+        "www.people.com.cn",
+        "people.com.cn",
+        "world.people.com.cn",
+        "finance.people.com.cn"
+      ],
+      "article_url_patterns": [
+        "/n1/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "sjtu",
+      "entity": "中央广播电视总台",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-media/cctv?limit=80"
+      ],
+      "entry_urls": [
+        "https://news.cctv.com/",
+        "https://news.cctv.com/china/",
+        "https://news.cctv.com/society/"
+      ],
+      "allowed_domains": [
+        "news.cctv.com"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "sjtu",
+      "entity": "央广网",
+      "entry_urls": [
+        "https://www.cnr.cn/",
+        "https://www.cnr.cn/news/",
+        "https://www.cnr.cn/jy/"
+      ],
+      "allowed_domains": [
+        "www.cnr.cn",
+        "cnr.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "sjtu",
+      "entity": "光明日报",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-media/gmw?limit=80"
+      ],
+      "entry_urls": [
+        "https://www.gmw.cn/",
+        "https://news.gmw.cn/",
+        "https://politics.gmw.cn/"
+      ],
+      "allowed_domains": [
+        "www.gmw.cn",
+        "gmw.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "sjtu",
+      "entity": "中国新闻社",
+      "rss_urls": [
+        "http://127.0.0.1:1200/trendradar-media/chinanews?limit=90",
+        "https://www.chinanews.com.cn/rss/scroll-news.xml",
+        "https://www.chinanews.com.cn/rss/china.xml",
+        "https://www.chinanews.com.cn/rss/edu.xml"
+      ],
+      "allowed_domains": [
+        "www.chinanews.com.cn",
+        "chinanews.com.cn"
+      ],
+      "provider_kind": "authoritative_media"
+    },
+    {
+      "channel": "university",
+      "entity": "中国人民大学",
+      "entry_urls": [
+        "https://news.ruc.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.ruc.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "北京师范大学",
+      "entry_urls": [
+        "https://news.bnu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.bnu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "同济大学",
+      "entry_urls": [
+        "https://news.tongji.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.tongji.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "南开大学",
+      "entry_urls": [
+        "https://news.nankai.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.nankai.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "厦门大学",
+      "entry_urls": [
+        "https://news.xmu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.xmu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "山东大学",
+      "entry_urls": [
+        "https://www.view.sdu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "www.view.sdu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "四川大学",
+      "entry_urls": [
+        "https://news.scu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.scu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "电子科技大学",
+      "entry_urls": [
+        "https://news.uestc.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.uestc.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "大连理工大学",
+      "entry_urls": [
+        "https://news.dlut.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.dlut.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "东北大学",
+      "entry_urls": [
+        "https://neunews.neu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "neunews.neu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "university",
+      "entity": "华东理工大学",
+      "entry_urls": [
+        "https://news.ecust.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.ecust.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "sjtu",
+      "entity": "上海交通大学官网",
+      "entry_urls": [
+        "https://www.sjtu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "www.sjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "sjtu",
+      "entity": "上海交通大学新闻学术网",
+      "entry_urls": [
+        "https://news.sjtu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "news.sjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "sjtu",
+      "entity": "上海交通大学安泰经济与管理学院",
+      "entry_urls": [
+        "https://www.acem.sjtu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "www.acem.sjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "sjtu",
+      "entity": "上海交通大学机械与动力工程学院",
+      "entry_urls": [
+        "https://me.sjtu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "me.sjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    },
+    {
+      "channel": "sjtu",
+      "entity": "上海交通大学电子信息与电气工程学院",
+      "entry_urls": [
+        "https://www.seiee.sjtu.edu.cn/"
+      ],
+      "allowed_domains": [
+        "www.seiee.sjtu.edu.cn"
+      ],
+      "article_url_patterns": [
+        "/"
+      ],
+      "provider_kind": "official_site",
+      "max_results": 3
+    }
+  ],
+  "total_budget": 145
+}
