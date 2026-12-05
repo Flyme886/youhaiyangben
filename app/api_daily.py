@@ -1,4 +1,4 @@
-"""小程序日报成稿：仅使用用户提交的素材，不写入监测系统。"""
+"""小程序日报成稿：使用独立媒体采集素材，与 Excel 样本任务无关。"""
 import json
 import os
 import uuid
@@ -42,6 +42,21 @@ def generate_report(data):
     for key in ('sjtu','university','scienceEdu'):
         sources.extend(json.loads(materials[key]) if materials[key] else [])
     return assemble(data.date,sources,result)
+
+@router.post('/collect')
+def start_collection(principal: Principal = Depends(current_principal)):
+    from .daily.collector import call, public_job
+    return public_job(call('POST', '/api/media-reports/jobs'))
+
+@router.get('/collect/latest')
+def latest_collection(principal: Principal = Depends(current_principal)):
+    from .daily.collector import call, public_job
+    return public_job(call('GET', '/api/media-reports/jobs/latest'))
+
+@router.get('/collect/{job_id}')
+def collection_status(job_id: str, principal: Principal = Depends(current_principal)):
+    from .daily.collector import call, public_job, job_path
+    return public_job(call('GET', job_path(job_id)))
 
 @router.get('/materials')
 def materials(date: date, principal: Principal = Depends(current_principal)):

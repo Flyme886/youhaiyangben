@@ -31,6 +31,13 @@
       </view>
     </view>
 
+    <view class="glass collector">
+      <button class="btn-primary" bindtap="onCollect" loading="{{collecting}}" disabled="{{collecting || genLoading || downloading}}">{{collecting ? '正在采集网站素材' : '采集最新素材'}}</button>
+      <text>采集网站最新文章，按上方日期查看素材。</text>
+      <text wx:if="{{collectionMessage}}">{{collectionMessage}}</text>
+      <text class="collector-error" wx:if="{{collectionError}}">{{collectionError}}</text>
+    </view>
+
     <view class="glass counts">
       <view class="cell">
         <text class="num cnum {{counts.sjtu > 0 ? '' : 'cnum-zero'}}">{{counts.sjtu}}</text>
@@ -63,10 +70,7 @@
         <view class="i-doc-big" aria-hidden="true"></view>
       </view>
       <text class="empty-title">{{isToday ? '今天还没有素材' : '这天还没有素材'}}</text>
-      <view class="btn-primary cta" hover-class="press" bindtap="onGoGrab" aria-role="button">
-        <text>去样本抓取</text>
-        <view class="i-arrow-go" aria-hidden="true"></view>
-      </view>
+      <text class="empty-hint">点击上方「采集最新素材」获取网站文章。</text>
     </view>
 
     <block wx:else>
@@ -95,11 +99,11 @@
       </view>
 
       <view
-        class="btn-primary gen {{genLoading ? 'busy' : ''}}"
+        class="btn-primary gen {{genLoading || collecting ? 'busy' : ''}}"
         hover-class="press"
         bindtap="onGenerate"
         aria-role="button"
-      >{{genLoading ? '生成中…' : '生成日报'}}</view>
+      >{{collecting ? '等待采集完成' : (genLoading ? '生成中…' : '生成日报')}}</view>
     </block>
 
     <view wx:if="{{reportError}}" class="glass notice">

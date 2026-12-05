@@ -20,6 +20,7 @@ function getMaterials(date) {
   return request({
     url: '/daily-reports/materials',
     data: { date },
+    timeout: 65000,
     showError: false
   });
 }
@@ -46,4 +47,11 @@ function downloadReport(reportId) {
   });
 }
 
-module.exports = { downloadSubscriptionCode, getLatestSections, getShuiyuanRisks, getMaterials, generateDaily, downloadReport };
+function startCollection() {
+  return request({ url: '/daily-reports/collect', method: 'POST', timeout: 65000, showError: false });
+}
+function collectionStatus(id) {
+  return request({ url: '/daily-reports/collect/' + encodeURIComponent(id || 'latest'), timeout: 65000, showError: false });
+}
+
+module.exports = { startCollection, collectionStatus, downloadSubscriptionCode, getLatestSections, getShuiyuanRisks, getMaterials, generateDaily, downloadReport };
