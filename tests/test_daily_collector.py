@@ -105,9 +105,23 @@ class CollectorTests(unittest.TestCase):
             live = {'id': 1, 'title': 'fresh', 'content_text': 'fresh', 'url': 'https://example.org/one', 'published_at': '2026-12-05', 'report_channel': 'university'}
             def select(rows, channel, limit):
                 return [(r, {'reason': 'test'}) for r in rows[:limit]], {}
-            with patch.dict(os.environ, {'DAILY_SOURCE_DATABASE': str(path)}), patch.object(collector, 'collected_rows', return_value=[live]), patch('app.daily.sources.select_rows', side_effect=select):
+            with patch.dict(os.environ, {'DAILY_SOURCE_DATABASE': str(path)}), patch('app.daily.material_store.archived_rows', return_value=[live]), patch('app.daily.sources.select_rows', side_effect=select):
                 today = get_materials('2026-12-05')
                 history = get_materials('2026-10-01')
             self.assertEqual(len(today['items']), 1)
             self.assertEqual(today['items'][0]['text'], 'fresh')
             self.assertEqual(history['items'][0]['text'], 'historic')
+
+    def test_completed_collection_persists_once_and_history_is_offline(self):
+        import tempfile
+        from pathlib import Path
+        from app.daily.material_store import archive_collection, archived_rows
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {'DAILY_MATERIAL_DATABASE': str(Path(tmp) / 'materials.db')}):
+            row = {'id': 7, 'title': 'saved', 'url': 'https://example.org', 'published_at': '2026-12-04', 'report_channel': 'sjtu'}
+            with patch.object(collector, 'collected_rows', return_value=[row]) as fetch:
+                archive_collection({'jobId': 'job-1', 'status': 'completed'})
+                archive_collection({'jobId': 'job-1', 'status': 'completed'})
+                fetch.assert_called_once()
+            with patch.object(collector, 'collected_rows', side_effect=AssertionError('network must not be used')):
+                self.assertEqual(archived_rows('2026-12-04'), [row])
+                self.assertEqual(archived_rows('2026-12-03'), [])

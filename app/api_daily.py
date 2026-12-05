@@ -45,18 +45,18 @@ def generate_report(data):
 
 @router.post('/collect')
 def start_collection(principal: Principal = Depends(current_principal)):
-    from .daily.collector import call, public_job
-    return public_job(call('POST', '/api/media-reports/jobs'))
+    from .daily.collector import collection_job
+    return collection_job('POST', '/api/media-reports/jobs')
 
 @router.get('/collect/latest')
 def latest_collection(principal: Principal = Depends(current_principal)):
-    from .daily.collector import call, public_job
-    return public_job(call('GET', '/api/media-reports/jobs/latest'))
+    from .daily.collector import collection_job
+    return collection_job('GET', '/api/media-reports/jobs/latest')
 
 @router.get('/collect/{job_id}')
 def collection_status(job_id: str, principal: Principal = Depends(current_principal)):
-    from .daily.collector import call, public_job, job_path
-    return public_job(call('GET', job_path(job_id)))
+    from .daily.collector import collection_job, job_path
+    return collection_job('GET', job_path(job_id))
 
 @router.get('/materials')
 def materials(date: date, principal: Principal = Depends(current_principal)):
