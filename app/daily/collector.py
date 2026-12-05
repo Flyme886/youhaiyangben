@@ -76,3 +76,10 @@ def collected_rows():
                 raise HTTPException(502, '日报素材响应格式异常')
             rows.extend({**item, 'report_channel': channel} for item in result)
     return rows
+
+
+def collection_job(method, path):
+    from .material_store import archive_collection
+    result = public_job(call(method, path))
+    archive_collection(result)
+    return result

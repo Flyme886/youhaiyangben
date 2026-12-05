@@ -7,10 +7,8 @@ from .selection import select_rows, source_name, clean_title
 
 def get_materials(day, *, allow_url=None):
     path=os.getenv('DAILY_SOURCE_DATABASE','')
-    live_rows = []
-    if os.getenv('DAILY_COLLECTOR_URL'):
-        from .collector import collected_rows
-        live_rows = collected_rows()
+    from .material_store import archived_rows
+    live_rows = archived_rows(day)
     if not path or not Path(path).is_file():
         raise HTTPException(503,'网站素材库尚未接入')
     result={'date':str(day),'items':[], 'selectionStats':{}, 'selectionVersion':'2026-11-15-v2'}

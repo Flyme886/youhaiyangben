@@ -19,13 +19,18 @@ operator account and exist only in the server's mode-600 .env file.
 The bridge authenticates once per operation, sanitizes job responses, and never
 returns upstream errors, cookies or credentials to the mini program.
 
-Materials combine the existing read-only DAILY_SOURCE_DATABASE snapshot with
-live authenticated media-reports results. Live entries replace duplicate IDs;
-historical dates remain available from the snapshot. Existing date selection,
-relevance filtering, deduplication and 1/3/2 article limits remain unchanged.
-Upstream live reads are limited to the latest 500 records per channel within
-30 days; the existing snapshot supplies older records. If live access fails,
-the request reports an error rather than presenting stale data as refreshed.
+Materials are persisted on the server. Completed job status is returned only after
+its recent media rows have been archived transactionally in data/daily_materials.db
+(override with DAILY_MATERIAL_DATABASE). Job IDs prevent repeated imports.
+History and report generation read the original read-only snapshot plus this local
+archive; neither makes an upstream network request. The existing five-minute
+server snapshot sync continues independently, so collection data remains stored
+even if the mini program is closed before completion. No history data is deleted.
+
+Verified with upstream calls forced to fail: December 4 returned six materials in
+118.2 ms, December 5 returned five in 105.8 ms on the production server. These are
+backend material-read timings, not end-to-end phone latency. The phone still needs
+one HTTPS request to the mini program backend.
 
 ## Source configuration
 
@@ -59,7 +64,7 @@ busy, and the user can retry later. It does not mean that Excel scraping is runn
   Northeastern and Nankai. Generating this six-article report returned HTTP 200
   in 16.63 seconds; downloading its Word file returned HTTP 200 in 6.32 seconds.
 - Domain validation remains enabled.
-- 32 Python daily tests, 6 JS page-state tests and 87 existing wx API checks pass.
+- 33 Python daily tests, 6 JS page-state tests and 87 existing wx API checks pass.
 
 ## Operations and rollback
 
