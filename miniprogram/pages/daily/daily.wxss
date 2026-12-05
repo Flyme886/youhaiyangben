@@ -345,3 +345,24 @@ picker {
   line-height: 1.6;
   color: var(--ink-2);
 }
+
+/* 独立网站素材采集 */
+.collector {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  padding: 28rpx 30rpx;
+  border-radius: var(--r-card);
+  color: var(--ink-2);
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+.collector button {
+  width: 100%;
+  margin: 0;
+  border-radius: var(--r-btn);
+  font-size: 29rpx;
+}
+.collector button[disabled] { opacity: 0.65; }
+.collector-error { color: var(--danger); }
+.empty-hint { font-size: 25rpx; line-height: 1.6; color: var(--ink-3); }

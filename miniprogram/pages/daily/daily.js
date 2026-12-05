@@ -1,5 +1,5 @@
-const { getMaterials, generateDaily, downloadReport } = require('../../services/daily');
-const { shouldDisableBlur, switchTab } = require('../../utils/ui');
+const { getMaterials, generateDaily, downloadReport, startCollection, collectionStatus } = require('../../services/daily');
+const { shouldDisableBlur } = require('../../utils/ui');
 
 const CHANNELS = [
   { key: 'sjtu', label: '交大版' },
@@ -46,6 +46,9 @@ Page({
     genLoading: false,
     report: null,
     reportError: '',
+    collecting: false,
+    collectionMessage: '',
+    collectionError: '',
     downloading: false
   },
 
@@ -58,6 +61,9 @@ Page({
   },
 
   onShow() {
+    this._visible = true;
+    if (!this.data.collecting) this._collectId = '';
+    this.checkCollection();
     if (typeof this.getTabBar !== 'function') return;
     const tabBar = this.getTabBar();
     if (tabBar) tabBar.setData({ selected: 2 });
@@ -133,14 +139,70 @@ Page({
       });
   },
 
-  onGoGrab() {
-    switchTab('/pages/tasks/tasks', 0);
+  onHide() {
+    this._visible = false;
+    clearTimeout(this._collectTimer);
+  },
+
+  onUnload() {
+    this.onHide();
+  },
+
+  async onCollect() {
+    if (this.data.collecting || this.data.genLoading || this.data.downloading) return;
+    clearTimeout(this._collectTimer);
+    this._collectionVersion = (this._collectionVersion || 0) + 1;
+    this._collectId = '';
+    this.setData({ collecting: true, collectionError: '', collectionMessage: '正在启动采集…' });
+    try {
+      const job = await startCollection();
+      this._collectId = job.jobId;
+      this.updateCollection(job);
+    } catch (err) {
+      this.setData({ collecting: false, collectionMessage: '', collectionError: err.code === 404 ? '网站采集暂未开放，请联系管理员' : (err.message || '无法启动采集') });
+    }
+  },
+
+  async checkCollection() {
+    if (this._checkingCollection) return;
+    this._checkingCollection = true;
+    const version = this._collectionVersion || 0;
+    try {
+      const job = await collectionStatus(this._collectId);
+      if (version !== (this._collectionVersion || 0)) return;
+      this._collectId = job.jobId;
+      this.updateCollection(job);
+    } catch (err) {
+      if (version !== (this._collectionVersion || 0)) return;
+      if (this.data.collecting) {
+        if (err.code === 404) this._collectId = '';
+        this.setData({ collectionError: '进度暂时无法读取，正在重试；请勿重复启动采集' });
+        if (this._visible) this._collectTimer = setTimeout(() => this.checkCollection(), 5000);
+      } else if (err.code !== 404) {
+        this.setData({ collectionError: err.message || '采集服务暂不可用' });
+      }
+    } finally {
+      this._checkingCollection = false;
+    }
+  },
+
+  updateCollection(job) {
+    const active = ['queued', 'running'].includes(job.status);
+    const wasActive = this.data.collecting;
+    this.setData({ collecting: active, collectionMessage: job.message, collectionError: '' });
+    clearTimeout(this._collectTimer);
+    if (active && this._visible) this._collectTimer = setTimeout(() => this.checkCollection(), 3000);
+    if (job.status === 'failed') this.setData({ collectionError: job.message, collectionMessage: '' });
+    if (wasActive && job.status === 'completed') {
+      this.setData({ report: null });
+      this.loadMaterials();
+    }
   },
 
   /* ---------------- 生成与下载 ---------------- */
 
   onGenerate() {
-    if (this.data.genLoading || !this.data.hasData) return;
+    if (this.data.collecting || this.data.genLoading || !this.data.hasData) return;
     this.setData({ genLoading: true, reportError: '', report: null });
     wx.showLoading({ title: '生成中', mask: true });
 
