@@ -10,38 +10,85 @@
       </view>
     </view>
 
+    <view class="extra-btn" bindtap="onOpenAllRefs" aria-role="button">查看全部声明分析资料</view>
+
     <view class="glass editor">
-      <textarea
-        class="decl"
-        value="{{form.text}}"
-        placeholder="粘贴声明全文"
-        placeholder-class="ph"
-        maxlength="20000"
-        bindinput="onInput"
-        data-field="text"
-        disable-default-padding
-      ></textarea>
+      <textarea class="decl" value="{{rawInput}}" placeholder="粘贴声明、事件背景或补充材料；没有初稿也可以只描述事件" maxlength="20000" bindinput="onRawInput" disable-default-padding></textarea>
+      <view class="btn-primary detect {{intakeBusy || loading ? 'busy' : ''}}" bindtap="onPrepare" aria-role="button">{{intakeBusy ? '正在分析材料…' : (loading ? '正在检查相关问题…' : (analysisStarted ? '重新分析输入' : '开始分析'))}}</view>
+    </view>
 
-      <view class="extra-row">
-        <view class="extra-btn" hover-class="press" bindtap="onToggleExtra" aria-role="button">
-          <text class="plus-sign">{{extraOpen ? '−' : '+'}}</text>
-          <text>补充背景信息</text>
-        </view>
+    <view wx:if="{{analysisStarted}}" class="glass editor">
+      <view class="p-name">材料与正文</view>
+      <text>{{intakeMessage}}</text>
+      <view wx:if="{{extraOpen}}">
+        <textarea class="extra-input extra-area" value="{{form.text}}" placeholder="已有声明正文（可校正；没有初稿可留空）" maxlength="20000" bindinput="onInput" data-field="text" auto-height />
+        <textarea class="extra-input extra-area" value="{{form.context}}" placeholder="背景材料" maxlength="20000" bindinput="onInput" data-field="context" auto-height />
+        <textarea class="extra-input extra-area" value="{{form.questions}}" placeholder="诉求与关注问题" maxlength="3000" bindinput="onInput" data-field="questions" auto-height />
+        <text wx:if="{{unknowns}}">待核实：{{unknowns}}</text>
       </view>
+      <view class="extra-row">{{eventMessage}}</view>
+      <view wx:for="{{candidates}}" wx:key="id" class="glass-inner" bindtap="onSelectEvent" data-id="{{item.id}}">
+        <view>{{item.title}}</view><view>{{item.source_label}} · {{item.event_date}} · {{item.date_kind}}</view><view>{{item.summary}}</view><text>{{item.reason}}</text><view>时间依据：{{item.date_evidence}}</view>
+      </view>
+      <view wx:if="{{selectedEvent}}" class="glass-inner">
+        <view>已关联：{{selectedEvent.title}}</view><text>{{selectedEvent.notice}}</text>
+        <view wx:for="{{selectedEvent.sources}}" wx:key="url"><text>{{item.source}} · {{item.title}}</text><view bindtap="onCopyUrl" data-url="{{item.url}}">复制来源链接</view></view>
+      </view>
+      <view wx:if="{{candidates.length || selectedEvent}}" class="extra-btn" bindtap="onClearEvent">不关联事件，仅使用输入材料</view>
+      <view wx:if="{{workspaceMessage}}" class="extra-row">{{workspaceMessage}}</view>
+      <view wx:if="{{loading}}" class="extra-row">正在更新相关问题…</view>
+    </view>
 
-      <block wx:if="{{extraOpen}}">
-        <input class="extra-input" value="{{form.title}}" placeholder="标题" maxlength="200" bindinput="onInput" data-field="title" />
-        <textarea class="extra-input extra-area" value="{{form.context}}" placeholder="事件背景" maxlength="5000" bindinput="onInput" data-field="context" auto-height disable-default-padding></textarea>
-        <textarea class="extra-input extra-area" value="{{form.questions}}" placeholder="公众关注的问题" maxlength="3000" bindinput="onInput" data-field="questions" auto-height disable-default-padding></textarea>
-        <textarea class="extra-input extra-area" value="{{form.history}}" placeholder="此前的回应情况" maxlength="10000" bindinput="onInput" data-field="history" auto-height disable-default-padding></textarea>
-      </block>
+    <view wx:if="{{analysisStarted}}" class="glass editor">
+      <view class="p-name">事件分类与回应方向</view>
+      <view class="extra-btn" bindtap="onClassify">{{classificationBusy ? '正在分类…' : '根据当前材料重新分类'}}</view>
+      <text wx:if="{{classificationError}}">{{classificationError}}</text>
+      <view wx:if="{{classification}}">
+        <view wx:if="{{classification.primary}}">
+          <view>主分类：{{classification.primary.name}} {{classification.primary.subtype_name}}</view>
+          <view>{{classification.primary.reason}}</view>
+          <view>材料依据：{{classification.primary.evidence}}</view>
+          <view>模板支持：{{classification.primary.template_support_reason}}</view>
+        </view>
+        <view wx:else>信息不足，暂不确定主分类</view>
+        <view wx:for="{{classification.related}}" wx:key="code">关联分类：{{item.name}} · {{item.reason}}</view>
+        <view wx:for="{{classification.impacts}}" wx:key="tag">{{item.state === 'observed' ? '材料中的影响' : '潜在影响'}}：{{item.tag}} · {{item.evidence}}</view>
+        <view>事实阶段：{{classification.fact_stage_label}}</view>
+        <view>建议文稿：{{classification.doc_purpose || '待确认'}}</view>
+        <view wx:for="{{classification.questions}}" wx:key="*this">待补充：{{item}}</view>
+        <text>{{classification.notice}}</text>
+      </view>
+      <text wx:if="{{!classification && !classificationBusy && !classificationError}}">材料变更后，请重新分类。</text>
+    </view>
 
-      <view
-        class="btn-primary detect {{loading ? 'busy' : ''}}"
-        hover-class="press"
-        bindtap="onDetect"
-        aria-role="button"
-      >{{loading ? '研判中…' : (result ? '重新研判' : '开始研判')}}</view>
+    <view wx:if="{{templateMatches || templateError}}" class="glass editor">
+      <view class="p-name">大类基础模板与专题参考</view>
+      <text>{{templateMatches.message}}</text><text>{{templateError}}</text>
+      <view class="extra-btn" bindtap="onToggleSpecialized">{{specializedOpen ? '收起专题参考' : '展开专题参考（可选）'}}</view>
+      <view wx:for="{{templateMatches.candidates}}" wx:key="template_id" wx:if="{{item.kind === 'base_template' || specializedOpen}}" class="glass-inner template-card">
+        <view>{{item.kind === 'base_template' ? '推荐 · ' : '专题 · '}}{{item.name}}</view><view>{{item.match_reason}}</view><text>{{item.usage_note}}</text>
+        <view wx:for="{{item.applicable_when}}" wx:for-item="condition" wx:key="*this">适用：{{condition}}</view>
+        <view wx:for="{{item.not_applicable_when}}" wx:for-item="condition" wx:key="*this">不适用：{{condition}}</view>
+        <view class="extra-btn" data-id="{{item.template_id}}" bindtap="onGenerateTemplate">{{draftBusy ? '生成中…' : '按此结构生成可编辑模板'}}</view>
+      </view>
+      <view wx:if="{{specializedOpen}}" wx:for="{{templateMatches.modules}}" wx:key="template_id">段落参考：{{item.name}}（不能单独生成整篇）</view>
+    </view>
+    <view wx:if="{{draft}}" class="glass editor">
+      <view class="p-name">{{draft.template_name}}</view><text>{{draft.message}}</text>
+      <view wx:if="{{draftStale}}">材料或分类已变更，当前草稿已保留，请重新核对模板。</view>
+      <input class="draft-field" maxlength="200" value="{{draft.title}}" data-field="title" bindinput="onDraftInput" placeholder="标题" />
+      <view wx:for="{{draft.paragraphs}}" wx:key="id">
+        <view>{{item.name}} · {{item.necessity}}</view><text class="draft-hint">{{item.condition}}</text>
+        <view wx:if="{{item.necessity !== '必需'}}" class="extra-btn" data-index="{{index}}" bindtap="onToggleDraftParagraph">{{item.omitted ? '恢复此段' : '此段不适用，暂不使用'}}</view>
+        <textarea wx:if="{{!item.omitted}}" class="extra-input extra-area" value="{{item.text}}" data-index="{{index}}" bindinput="onDraftInput" maxlength="10000" auto-height />
+      </view>
+      <input class="draft-field" maxlength="200" value="{{draft.signature}}" data-field="signature" bindinput="onDraftInput" placeholder="填写发布单位" />
+      <input class="draft-field" maxlength="200" value="{{draft.date}}" data-field="date" bindinput="onDraftInput" placeholder="填写发布日期" />
+      <view class="draft-preview"><view class="p-name">正文预览</view><text selectable>{{draftPreview}}</text></view>
+      <view wx:for="{{draftIssues}}" wx:key="*this" class="draft-hint">{{item}}</view>
+      <view class="extra-btn" bindtap="onCopyWorkingDraft">复制工作草稿（含待补充项）</view>
+      <view class="extra-btn" bindtap="onCopyDraft">复制完整草稿</view>
+      <view class="btn-primary" bindtap="onReviewDraft">检查当前草稿</view>
     </view>
 
     <view wx:if="{{error}}" class="glass notice">
@@ -49,6 +96,7 @@
     </view>
 
     <view wx:if="{{result}}" class="glass result">
+      <view class="p-name">相关问题与修改建议</view>
       <view class="verdict-row">
         <view class="verdict-left">
           <text class="verdict {{result.verdictCls}}">{{result.verdictLabel}}</text>
@@ -133,8 +181,9 @@
         <view wx:for="{{refs}}" wx:key="id" class="case">
           <view class="case-meta">
             <text class="rv {{item.rvCls}}">反响 · {{item.reaction}}</text>
-            <text class="case-kind">{{item.kindLabel}}</text>
+            <text class="case-kind">{{item.groupLabel}} · {{item.kindLabel}}</text>
           </view>
+          <text wx:if="{{item.sourceFile}}" class="case-brief">资料出处：{{item.sourceFile}}</text>
           <text class="case-party">{{item.party}}</text>
           <text class="case-event">{{item.event}}</text>
           <text wx:if="{{item.brief}}" class="case-brief">{{item.brief}}</text>

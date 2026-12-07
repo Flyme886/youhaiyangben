@@ -539,3 +539,9 @@
 .case:first-child {
   border-top: 0;
 }
+
+/* Category templates and editable mobile draft. */
+.template-card { padding: 24rpx; margin-top: 20rpx; }
+.draft-field { margin: 24rpx 0; padding: 20rpx; min-height: 52rpx; border-radius: 16rpx; background: #f7f8fb; }
+.draft-hint { display: block; color: #737989; font-size: 24rpx; line-height: 1.6; margin: 12rpx 0; }
+.draft-preview { white-space: pre-wrap; overflow-wrap: break-word; padding: 24rpx; margin-top: 24rpx; background: #f7f8fb; border-radius: 20rpx; line-height: 1.8; }

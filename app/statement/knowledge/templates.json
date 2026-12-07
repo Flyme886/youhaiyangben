@@ -1,0 +1,6077 @@
+{
+  "meta": {
+    "knowledge_base": "statement_knowledge",
+    "built_for": "通报声明辅助编辑",
+    "source_file": "网路舆情书籍.md（《教育领域网络舆情管理案例选编（2024）》扫描件 OCR 转录，6939 行）",
+    "source_checked_against_pdf": false,
+    "built_at": "2026-12-06",
+    "method": "按书中八个一级分类分四段并行提取后合并；未联网补证。",
+    "evidence_levels": {
+      "source_explicit": "材料（OCR 转录）明确写出；仍未经原 PDF 核对",
+      "analyst_derived": "整理者归纳、推导或合并，材料没有逐字写",
+      "needs_review": "证据不足、材料内部矛盾，或依赖可疑 OCR 文本"
+    },
+    "counts": {
+      "templates": 25,
+      "paragraph_modules": 149,
+      "non_verbatim_examples_relabelled": 8
+    }
+  },
+  "selection_model": {
+    "basis": "analyst_derived",
+    "dimensions": [
+      {
+        "name": "事件类别",
+        "answers": "发生了什么",
+        "values": "taxonomy.categories[].code"
+      },
+      {
+        "name": "文稿用途",
+        "answers": "这份文稿要起什么作用",
+        "values": "taxonomy.controlled_vocab.doc_purposes"
+      },
+      {
+        "name": "事实阶段",
+        "answers": "已知多少、能确认哪些内容",
+        "values": "taxonomy.controlled_vocab.fact_stages"
+      },
+      {
+        "name": "回应重点",
+        "answers": "这次公众真正需要得到什么解释",
+        "values": "templates[].response_focus"
+      }
+    ],
+    "steps": [
+      "1. 先定事实阶段（F1–F5）。阶段不够的文稿用途不生成，例如 F2 不生成结果通报。",
+      "2. 在 templates 中按 event_categories 命中筛选，再按 doc_purposes 与 fact_stages 过滤。",
+      "3. 用 response_focus 与用户的公众核心追问比对，决定启用哪些“条件适用”段落。",
+      "4. 逐段核对 required_facts；缺失时按该段 missing_handling.strategy 处理，不替用户补事实。",
+      "5. 用 review_rules 中与该模板关联的规则做段落检查，给出修改建议，由用户选择采纳。"
+    ]
+  },
+  "global_constraints": {
+    "basis": "analyst_derived",
+    "must_not_infer": [
+      "不雅视频真伪",
+      "专业与就业前景之间的因果判断",
+      "临时措施",
+      "临时措施（未确认时）",
+      "举报人身份、动机",
+      "举报是否属实",
+      "事故原因和责任",
+      "任何责任认定",
+      "伤亡人数与死亡人数",
+      "伤亡学生身份",
+      "依据文件的名称和条款",
+      "信息发布时间的调整计划",
+      "公安机关是否立案或处理结果",
+      "公安等机关的处理结果",
+      "具体教育管理项目",
+      "危害的具体医学结论",
+      "后续安排的时间承诺",
+      "在校生、教师的安置安排",
+      "处分生效日期",
+      "处分种类",
+      "处分种类与最终处理结果",
+      "处分种类与责任认定",
+      "处分种类与轻重",
+      "处分结果",
+      "处理决定",
+      "处理结果与时限",
+      "处罚金额与对象",
+      "嫌疑人身份、动机、背景",
+      "学校对行为的认定",
+      "学校是否认错及认错的具体内容",
+      "学生“曾欺凌他人”等未经认定的情节",
+      "学生及家长态度",
+      "学生安排的落实情况",
+      "审核责任人的处理",
+      "家属意愿",
+      "家属是否认可结论",
+      "家长态度",
+      "家长是否满意",
+      "对“文科有用/无用”的定性",
+      "对受影响学生成绩、试卷的处理结果",
+      "对学生行为的定性（如“违规”“盲目跟风”“被利用”）",
+      "对账号运营者的处理",
+      "差错原因",
+      "当事人姓名及身份背景",
+      "当事人婚姻是非",
+      "当事人的心理或健康评估信息",
+      "当事人的态度",
+      "当事人的责任",
+      "恢复时间",
+      "悼念活动的安排",
+      "承诺“根治”“彻底解决”",
+      "报请事项的结果",
+      "指控是否属实",
+      "撤销专业的理由与论证",
+      "改造完成时间",
+      "改造经费",
+      "政策是否调整",
+      "政策生效时间和适用对象",
+      "政策细则（学籍、户籍、社保等具体年限要求）",
+      "教师行为是否违规",
+      "整改安排与时限",
+      "整改完成时间",
+      "整改措施",
+      "整改措施的具体内容与完成时间",
+      "整改的具体内容和完成时限",
+      "是否发生信息泄露",
+      "是否取得谅解",
+      "是否存在非法中介及其处理结果",
+      "是否对学生作出纪律处理",
+      "是否已报案",
+      "是否报案及其结果",
+      "是否有学生受伤",
+      "是否构成师德失范",
+      "是否致歉",
+      "未成年人的姓名、班级、身体状况等可识别信息",
+      "未批准的项目",
+      "本校是否存在该现象",
+      "核查结论",
+      "案件原因",
+      "检测数值与结论",
+      "死因",
+      "活动性质（是否违法、是否被别有用心势力利用）",
+      "涉事人员姓名（原文只写“汤某”）",
+      "涉事教师是否有错",
+      "涉事者姓名",
+      "涉事者的身份和在校时间",
+      "涉及学生的姓名或可识别信息",
+      "生效日期",
+      "管控范围、时段、依据（未公告不得写）",
+      "结果公布的具体时限",
+      "续报的具体时限",
+      "网传其他差错的核实结论",
+      "网传内容是否属实",
+      "网传标签词对应的定性（如“辱华”“侮辱先烈”）",
+      "致歉",
+      "致歉事由",
+      "致歉对象",
+      "致歉的前提事实",
+      "行为定性",
+      "视频是否经同意发布",
+      "警方结论",
+      "警方调查结论",
+      "调查组织的实际组成",
+      "调查结论",
+      "调查结论、原因和性质认定",
+      "调查结论和原因",
+      "调研数据",
+      "责任认定（含“系个人行为”“与学校无关”）",
+      "账号运营者身份",
+      "赔偿",
+      "赔偿或和解金额",
+      "跨省转入学生人数及是否属于“中考移民”",
+      "过错是否成立的结论性表述",
+      "通报的具体日期",
+      "造谣者身份",
+      "遇难者姓名全称",
+      "遇难者生平细节",
+      "问卷推送范围",
+      "问题原因的认定",
+      "问题发生的时间跨度"
+    ],
+    "user_must_fill": [
+      "落款",
+      "日期"
+    ],
+    "never_force_paragraphs": [
+      "致歉",
+      "问责",
+      "确定的时间承诺",
+      "赔偿或补偿数额"
+    ],
+    "rule": "段落只有在其“条件适用”的前提被用户确认满足时才生成；不得为了结构完整而补齐。",
+    "internal_measures_not_for_public": "书中的内部管控做法不得进入草稿，见 cases[].internal_only_measures。"
+  },
+  "category_support": [
+    {
+      "code": "C1",
+      "name": "意识形态类",
+      "template_support_level": "enough_for_template",
+      "reason": "本分片有两份情况通报的截图转录（CASE-02、CASE-03），两套对应的表述原则（“快报事实、慎报原因、重报态度、续报进展”；“快讲事实、重讲态度、慎讲原因、多讲措施”），以及倡议书和交通管制通告样本，足以支撑 F2–F3 阶段“情况说明/进展通报”和“风险提示/倡议”两类文稿的结构与段落模块。三个案例都没有最终处理结果，F4 的结果通报只能给占位结构，不能给表达示例。",
+      "subtype_support": [
+        {
+          "subtype_id": "C1-S1",
+          "name": "教育教学内容导向问题",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C1-S2",
+          "name": "师生言论引发的立场争议",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C1-S3",
+          "name": "学生群体性活动的涉稳风险",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C2",
+      "name": "涉教政策类",
+      "template_support_level": "case_reference_only",
+      "reason": "三个案例都没有完整的对外声明原文：CASE-05 只有一句问政平台回复和一句政策要点（通知名称在书中三处不一致）；CASE-06、CASE-07 书中明确没有记载学校署名发布的声明。可以提炼的只有段落结构（过渡表态、政策要点回应、核查说明）和来自专家点评的方向性建议，表达示例只能是占位风格，不能给可沿用的原文。",
+      "subtype_support": [
+        {
+          "subtype_id": "C2-S1",
+          "name": "招生考试资格与教育公平",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C2-S2",
+          "name": "专业设置调整公示被误读",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C2-S3",
+          "name": "学科价值话题讨论",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C3",
+      "name": "师德师风类",
+      "template_support_level": "enough_for_template",
+      "reason": "分类整体为 enough_for_template，但分子类差异明显：C3-S1（CASE-09、CASE-10）有首轮声明、进展通报、结果通报共5份文稿的 OCR 文本，结构完整，足以支撑模板；C3-S2（CASE-11）有声明与结果通报（结果通报中间文字缺失），可支撑阶段性声明模板并部分支撑结果通报；C3-S4（CASE-13）仅有1份完整《情况通报》，可作为段落结构参照，不足以单独成模板，属 case_reference_only 偏强；C3-S3（CASE-12）、C3-S5（CASE-14 仅1份情况说明、无结论）、C3-S6（CASE-15 无任何对外文稿）均无完整回应链，属 case_reference_only，相关模板中对应段落只能用占位表述。",
+      "subtype_support": [
+        {
+          "subtype_id": "C3-S1",
+          "name": "学生实名举报导师",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C3-S2",
+          "name": "教师被曝光对学生骚扰或发送不雅内容",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C3-S3",
+          "name": "教师涉治安/违法侵害行为",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C3-S4",
+          "name": "低学段教师不当管教或体罚未成年学生",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C3-S5",
+          "name": "教师私人生活/家庭纠纷被曝光",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C3-S6",
+          "name": "教学管理方式及教师自媒体行为争议",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C4",
+      "name": "校园管理类",
+      "template_support_level": "enough_for_template",
+      "reason": "本类有可读的情况说明与致歉整改文稿（CASE-18）、调查启动型通报（CASE-19）、管理通知片段（CASE-21），以及来源单位对整改安排、澄清思路、沟通要素的具体描述（CASE-17、CASE-20、CASE-23、CASE-29同类做法），足以支撑情况说明、致歉整改、进展通报、整改承诺说明、政策解释说明、纠错说明、悼念文稿的段落模块。限制：宿舍整改、政策解释、纠错说明、悼念文稿四类没有文稿原文，只能以结构参考和内容要素的形式提供（structure_only_references）；CASE-19第二次结果通报、CASE-22回应稿、CASE-23正式声明的原文缺失。",
+      "subtype_support": [
+        {
+          "subtype_id": "C4-S1",
+          "name": "办学与基建资源配置引发公平质疑",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S2",
+          "name": "学生激励或管理措施引发教育公平质疑",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S3",
+          "name": "教学与成绩管理失范",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S4",
+          "name": "后勤设施与住宿服务条件",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S5",
+          "name": "校园管理政策调整引发学生不满",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S6",
+          "name": "信息发布与文案差错",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S7",
+          "name": "安全管理制度执行与应急处置冲突",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C4-S8",
+          "name": "悼念类文稿引发的争议",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C5",
+      "name": "言行不端类",
+      "template_support_level": "enough_for_template",
+      "reason": "本类有结果通报文稿（CASE-26声明、CASE-27违纪情况通报，OCR可辨认结构）、身份澄清说明（CASE-29）、两份情况通报（CASE-30，截图乱码但正文说明了内容）以及来源单位归纳的回应三要素，足以支撑调查启动型进展通报、结果通报、身份关联澄清说明的段落模块。限制：所有截图OCR质量差，措辞不能直接作为范例；事实待查阶段的早期声明、隐私保护与停止网暴请求在书中没有独立文稿，相关模块为整理者依据来源单位启示（CASE-26不泄露隐私、CASE-31隐私保护与网暴）编写。",
+      "subtype_support": [
+        {
+          "subtype_id": "C5-S1",
+          "name": "学生暴力或冲突行为",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C5-S2",
+          "name": "学生品行争议影响招生录取",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C5-S3",
+          "name": "与学校关联人员的校外言行",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C5-S4",
+          "name": "教师言语失当",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C5-S5",
+          "name": "涉嫌违法的校园不当行为",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C6",
+      "name": "学生安全类",
+      "template_support_level": "enough_for_template",
+      "reason": "CASE-34 有省教育厅调查情况通报的截图 OCR 全文（调查方法、秒级时间线、逐项回应、处理决定、慰问与整改五部分清晰可辨）；CASE-35 有两次情况通报（第一次完整可读，第二次正文概述加乱码截图）；CASE-33 虽无原文，但有首发报道与警情通报的内容概述。足以提炼“伤亡事件首发通报”“学生死亡调查通报”“食品安全进展与结果通报”的段落模块。限制：CASE-33、CASE-36 没有通报原文；致歉段只有 CASE-35 第二次通报一处且 OCR 不可靠。",
+      "subtype_support": [
+        {
+          "subtype_id": "C6-S1",
+          "name": "恶性伤害致学生伤亡",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C6-S2",
+          "name": "学生突发疾病或非正常死亡",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C6-S3",
+          "name": "校园食品质量安全",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C6-S4",
+          "name": "危险游戏与不良嗜好风险",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C7",
+      "name": "谣言应对类",
+      "template_support_level": "enough_for_template",
+      "reason": "有条件地足够：CASE-38 的学校《情况通报》与公安《警情通报》各有书中逐字转录的核心段落（“经查实……网传信息不属实”“经查，涉及……的虚假信息系……编造”），足以提炼“澄清通报（须有核查依据）”的段落模块与核查结论句式。限制：CASE-39、CASE-40 没有书面声明原文，只有概述，“冒用官方名义的澄清声明”只能给出结构参考，没有可保留的原文。",
+      "subtype_support": [
+        {
+          "subtype_id": "C7-S1",
+          "name": "针对师生个人的造谣",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C7-S2",
+          "name": "冒用学校官方名义",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C7-S3",
+          "name": "针对领导干部或附属机构的谣言",
+          "template_ids": []
+        }
+      ]
+    },
+    {
+      "code": "C8",
+      "name": "现象剖析类",
+      "template_support_level": "case_reference_only",
+      "reason": "三篇分析（KI-42、KI-43、KI-44）的结构都是“总体情况—舆论观点（外部/内在因素）—工作启示”，没有任何学校的通报或声明原文；KI-42 表1的20起事件只有名称、年月、伤亡数和热度值，缺少处置与回应过程；KI-43、KI-44 的对象是群体现象而非单一事件的责任方，主要支持研究和预防。因此不生成具体事件通报模板。可用之处：①风险提示/倡议类文稿的背景段（现象描述、危害说明、媒体与舆论观点，须注明出处为该书整理）；②校园安全或食品安全专项排查通知的形势说明段；③具体事件通报中“同类风险提示”段落的现象依据；④检查规则中判断“文稿是否把外地或全国现象误写成本校事实”的参照。",
+      "subtype_support": [
+        {
+          "subtype_id": "C8-S1",
+          "name": "校园安全事件趋势分析",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C8-S2",
+          "name": "学生不当行为现象",
+          "template_ids": []
+        },
+        {
+          "subtype_id": "C8-S3",
+          "name": "不良兴趣爱好与游戏玩具现象",
+          "template_ids": []
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "template_id": "TPL-A-1",
+      "name": "不当内容/不当言论事件·调查启动期情况通报（F2）",
+      "kind": "template",
+      "basis": "结构来自 CASE-03（华侨大学）和 CASE-02（新都区）两份情况通报的截图转录（SRC-03-S1、SRC-02-S1）；段落取舍依据两套表述原则（SRC-02-P1、SRC-03-P1）。两份原文均为 screenshot_ocr，未核对原 PDF；两份原文都没有致歉段，致歉段是整理者按条件补充的结构。",
+      "event_categories": [
+        "C1",
+        "C3"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "进展通报"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "立场态度",
+        "调查安排",
+        "处置措施",
+        "后续承诺"
+      ],
+      "applicable_when": [
+        "本（或下属）单位人员发表不当言论，或本单位命制、选用的教育教学内容出现问题，已被网络曝光",
+        "单位已着手核查，调查结论尚未出来，需要先发一份情况说明或进展通报",
+        "署名主体是有权代表该单位的部门"
+      ],
+      "not_applicable_when": [
+        "已查明并有最终处理结论（F4），应改用结果通报结构（可叠加 TPL-A-2 的模块）",
+        "事实尚未核实到可以确认“发生过”的程度（F1），不宜以定性口吻发布",
+        "事件不涉及具体内容或言论（如交通管制、政策说明），应改用 TPL-A-3 或 TPL-A-4"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-A-1",
+          "name": "开头：说明关注到的情况",
+          "purpose": "用一句客观转述引出事件，并表明重视",
+          "necessity": "必需",
+          "necessity_reason": "两份原文均以此开头；没有这一句读者不知道回应的是什么",
+          "required_facts": [
+            "发现渠道（网络反映/媒体报道等）",
+            "涉事人员的身份表述（一般写到学院、岗位，不写姓名）",
+            "已确认的客观行为或问题所在"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "行为未确认时不能生成此段；至少需要用户确认“发生了什么”的客观描述"
+          },
+          "expression_examples": [
+            {
+              "text": "网络上反映我校信息科学与工程学院教师汤某在其所带班级的00群发表不当言论，我校高度重视，坚决反对该老师的错误言论。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-03-S1"
+            },
+            {
+              "text": "【待填：日期】，网络上反映【待填：主体及身份表述】【待填：已确认的客观行为】。我【校/单位】高度重视。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-A-2",
+          "name": "立场态度",
+          "purpose": "对已确认的行为或内容问题明确表态",
+          "necessity": "必需",
+          "necessity_reason": "对应“重报态度”“重讲态度”；态度只针对已确认的行为本身，不含定性",
+          "required_facts": [
+            "已公布的定性口径及认定主体"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "无认定口径时只写“坚决反对该错误言论/对相关问题高度重视”，不写具体定性词"
+          },
+          "expression_examples": [
+            {
+              "text": "坚决反对该老师的错误言论。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-03-S1"
+            },
+            {
+              "text": "我【单位】对【待填：已确认的行为】坚决反对。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-A-3",
+          "name": "已采取的措施",
+          "purpose": "写明已经执行的处置（成立调查组或专项工作组等）",
+          "necessity": "必需",
+          "necessity_reason": "对应“多讲措施”；两份原文都写了已成立的组织",
+          "required_facts": [
+            "已成立的工作组织名称",
+            "已实际执行且可公开的措施"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "没有已执行措施时不能编造；此时应提示用户先确认是否已启动调查"
+          },
+          "expression_examples": [
+            {
+              "text": "目前，学校已成立专项工作组，依法依规启动相应的追责问责程序，绝不姑息。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-03-S1"
+            },
+            {
+              "text": "目前已成立【待填：调查组/专项工作组名称】，并【待填：已实际执行且可公开的措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-A-4",
+          "name": "调查与处理安排",
+          "purpose": "说明调查安排和处理将依据调查结果进行",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：已成立调查组或已启动追责问责程序。尚未启动时不写，不得承诺具体时限",
+          "required_facts": [
+            "调查主体",
+            "处理所依据的规定（可概括）"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未启动调查或程序时删除本段"
+          },
+          "expression_examples": [
+            {
+              "text": "新都区己成立联合调查组进行全面调童",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-02-S1"
+            },
+            {
+              "text": "将根据调查结果，依规依纪对【待填：相关责任人员】进行处理。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-A-5",
+          "name": "人员先行处理",
+          "purpose": "写明对相关人员已执行的先行措施（停职、暂停工作等）",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：已对相关人员采取先行措施且已执行、可公开。先行措施不是最终处分；未执行不写",
+          "required_facts": [
+            "被处理人员的岗位表述",
+            "措施的准确名称与执行状态"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "措施未执行或名称未经用户确认时删除本段；不得写成“已处理”“已处分”"
+          },
+          "expression_examples": [
+            {
+              "text": "对相关教研员及区教科院脘长予以停职",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-02-S1"
+            },
+            {
+              "text": "已对【待填：岗位，一般不写姓名】【待填：已执行的先行措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-A-6",
+          "name": "原因说明",
+          "purpose": "说明问题产生的原因",
+          "necessity": "可选",
+          "necessity_reason": "对应“慎报原因”“慎讲原因”：原因未查清不写；查清后一般放在续报而不是首份通报",
+          "required_facts": [
+            "已经调查确认的原因",
+            "调查结论的公布口径"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "原因未经调查确认时删除本段"
+          },
+          "expression_examples": [
+            {
+              "text": "经调查，问题系【待填：已经调查确认的原因】所致。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-A-7",
+          "name": "结尾：感谢监督与续报承诺",
+          "purpose": "收尾，并在确有安排时说明将续报",
+          "necessity": "可选",
+          "necessity_reason": "感谢监督为常见收尾；续报承诺只在确有续报安排时保留，不写具体时限",
+          "required_facts": [
+            "是否有续报安排及渠道"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "无续报安排时只保留感谢句或整段删除"
+          },
+          "expression_examples": [
+            {
+              "text": "感谢社会备界对学校工作的关心和监备。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-03-S1"
+            },
+            {
+              "text": "感谢社会各界对学校工作的关心和监督。【待填：仅在确有续报安排时保留：我【单位】将根据调查进展及时续报】",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "module_id": "PM-A-8",
+          "name": "致歉",
+          "purpose": "对已核实的、由本单位造成的不良影响致歉",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：问题内容或言论经核实属实，对本单位学生或公众造成影响，且署名主体决定致歉。本分片两份首份通报原文均无致歉",
+          "required_facts": [
+            "致歉对象",
+            "署名主体的致歉决定"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "事实未核实或单位未决定致歉时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "对由此给【待填：受影响对象】带来的不良影响，我们深表歉意。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-03-S1",
+          "note": "“我校高度重视”“坚决反对该老师的错误言论”“目前，学校已成立专项工作组……绝不姑息”为通用句式；OCR“00群”“社会备界”“监备”应校正为“QQ群”“社会各界”“监督”。"
+        },
+        {
+          "source_id": "SRC-02-S1",
+          "note": "“成立联合调查组进行全面调查”“予以停职”“将根据调查结果……处理”为通用句式；OCR“剥试”“己成”“调童”“脘长”“井将根瑙调章”“产肃”需校正，校正后不再算原文引用。"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-02-P1",
+          "note": "“快报事实、慎报原因、重报态度、续报进展”，首回应直面焦点、实事求是"
+        },
+        {
+          "source_id": "SRC-03-P1",
+          "note": "“快讲事实、重讲态度、慎讲原因、多讲措施”；警惕“过度问责”或“迎合炒作”"
+        },
+        {
+          "source_id": "SRC-04-P2",
+          "note": "对外坚持以教师和学生为中心（专家观点）"
+        }
+      ],
+      "must_not_infer": [
+        "调查结论和原因",
+        "责任认定（含“系个人行为”“与学校无关”）",
+        "处分种类与最终处理结果",
+        "涉事人员姓名（原文只写“汤某”）",
+        "续报的具体时限",
+        "网传标签词对应的定性（如“辱华”“侮辱先烈”）"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-02-S1",
+        "SRC-02-P1",
+        "SRC-03-S1",
+        "SRC-03-P1",
+        "SRC-04-P2"
+      ],
+      "case_ids": [
+        "CASE-02",
+        "CASE-03"
+      ],
+      "related_rule_ids": [
+        "R-A-1",
+        "R-A-2",
+        "R-A-3",
+        "R-A-4"
+      ],
+      "gaps": [
+        "两份原文均为通报截图的 OCR 转录，未核对原 PDF。",
+        "CASE-03 主要做法称通报含“暂停涉事教师工作、责令检查”，通报转录中未见，PM-A-5 没有可沿用的原文。",
+        "两份原文都没有致歉段和原因段，PM-A-6、PM-A-8 只有占位结构。"
+      ]
+    },
+    {
+      "template_id": "TPL-A-2",
+      "name": "内容导向问题·调查结论与整改续报模块（F4/F5）",
+      "kind": "paragraph_module",
+      "basis": "本分片三个 C1 案例都没有提供最终调查结论或处理结果的通报原文。模块只有结构，依据是续报原则（SRC-02-P1）、线下成果线上转化（SRC-02-P2）和审核备案机制（SRC-02-P3）；表达示例全部为占位风格，没有可沿用的原文。",
+      "event_categories": [
+        "C1"
+      ],
+      "doc_purposes": [
+        "进展通报",
+        "结果通报"
+      ],
+      "fact_stages": [
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "问责处理",
+        "整改措施",
+        "致歉"
+      ],
+      "applicable_when": [
+        "调查结论或处理结果已由有权主体公布，需要续报",
+        "整改措施已经实施或已经确定，可以对外公布"
+      ],
+      "not_applicable_when": [
+        "调查仍在进行、没有结论（F2/F3），应使用 TPL-A-1",
+        "调查结论尚未公布，用户只掌握口头结论",
+        "处理决定涉及未成年人或不便公开的人员信息"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-A-9",
+          "name": "调查结论",
+          "purpose": "公布调查查明的经过、原因和性质认定",
+          "necessity": "必需",
+          "necessity_reason": "结果通报的核心；没有调查结论不得发布结果通报",
+          "required_facts": [
+            "调查主体",
+            "调查查明的经过与原因",
+            "对问题性质的认定口径"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无调查结论时不生成结果通报；若只有阶段性进展，改用 TPL-A-1 的调查安排段"
+          },
+          "expression_examples": [
+            {
+              "text": "经调查，【待填：调查主体名称】查明：【待填：已公布的调查结论，仅限已确认内容】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-A-10",
+          "name": "人员处理结果",
+          "purpose": "公布对相关责任人员已生效的处理决定",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：有权主体已作出处理决定且有可公布口径；处分种类、责任认定不能推测",
+          "required_facts": [
+            "被处理人员的岗位表述（一般不写姓名）",
+            "处理决定的种类和作出主体",
+            "所依据的规定"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "处理决定未作出或不宜公开时删除本段"
+          },
+          "expression_examples": [
+            {
+              "text": "依据【待填：规定名称】，已对【待填：岗位】作出【待填：已生效的处理决定】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-A-11",
+          "name": "整改措施",
+          "purpose": "公布已实施的整改",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：整改措施已实施或已确定可公布；对应“线下成果线上转化”",
+          "required_facts": [
+            "出问题的环节",
+            "已实施的具体整改做法",
+            "完成时间（如有）"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "整改尚未实施时删除本段，不写拟采取的空泛措施"
+          },
+          "expression_examples": [
+            {
+              "text": "已对【待填：环节，如命制、审核、备案】作出调整：【待填：已实施的整改措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-A-12",
+          "name": "致歉与补救",
+          "purpose": "对受影响对象致歉并说明补救措施",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：问题内容经核实对本单位学生造成影响，且署名主体决定致歉；补救措施须已实施",
+          "required_facts": [
+            "致歉对象",
+            "已实施的补救措施"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未决定致歉或无补救措施时删除本段"
+          },
+          "expression_examples": [
+            {
+              "text": "对【待填：受影响对象】造成的影响，我们深表歉意。【待填：已实施的补救措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-02-P1",
+          "note": "后续发布持续跟进、透明公开"
+        },
+        {
+          "source_id": "SRC-02-P2",
+          "note": "对线下采取的调查处理、整改落实等实质性举措，通过权威渠道向社会公布"
+        },
+        {
+          "source_id": "SRC-02-P3",
+          "note": "完善试卷命制、教材编审等环节的多层级审核与备案机制（可作为整改措施的类型提示，具体内容须由用户提供）"
+        }
+      ],
+      "must_not_infer": [
+        "调查结论、原因和性质认定",
+        "处分种类与责任认定",
+        "整改措施的具体内容与完成时间",
+        "是否致歉",
+        "对受影响学生成绩、试卷的处理结果"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-02",
+        "SRC-02-P1",
+        "SRC-02-P2",
+        "SRC-02-P3",
+        "SRC-03"
+      ],
+      "case_ids": [
+        "CASE-02",
+        "CASE-03"
+      ],
+      "related_rule_ids": [
+        "R-A-1",
+        "R-A-2",
+        "R-A-4"
+      ],
+      "gaps": [
+        "没有任何结果通报原文可供参照，全部示例为占位。",
+        "CASE-02 书中设“成绩发放”专班，但未说明对学生成绩、试卷的处置结果，PM-A-12 无法给出示例。"
+      ]
+    },
+    {
+      "template_id": "TPL-A-3",
+      "name": "群体性出行/聚集活动·风险提示与管控说明（F1–F2）",
+      "kind": "template",
+      "basis": "结构来自 CASE-01 的交通管制通告截图（SRC-01-S2，OCR 基本可读）和倡议类文稿的标题句（SRC-01-S3、SRC-01-P2）。《单车骑行开封倡议书》正文 OCR 不可读，倡议段只能给占位结构。样本的发布主体是交管、文旅等非教育主体，学校或教育部门使用时需替换署名与口径。",
+      "event_categories": [
+        "C1",
+        "C4",
+        "C6"
+      ],
+      "doc_purposes": [
+        "风险提示/倡议"
+      ],
+      "fact_stages": [
+        "F1",
+        "F2"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "处置措施",
+        "对公众的请求"
+      ],
+      "applicable_when": [
+        "学生集体出行、聚集等活动已出现安全风险或秩序问题",
+        "已决定采取或需要提示管控措施（交通管制、限流、预约等）",
+        "或尚无具体事件，但需要发布风险提示、倡议"
+      ],
+      "not_applicable_when": [
+        "已有人员伤亡等具体事故，应转入事件通报与伤亡信息发布（本分片无此材料）",
+        "需要对学生行为作纪律处理说明的（书中没有此类文稿）",
+        "管控措施的范围、时段尚未确定"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-A-16",
+          "name": "关心式开头",
+          "purpose": "以关心、建议的口吻开篇，避免禁止或指责",
+          "necessity": "可选",
+          "necessity_reason": "适用于面向学生的倡议；交通管制类通告可省略",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "无合适表达时直接进入事实段"
+          },
+          "expression_examples": [
+            {
+              "text": "青春要 passion，更要平安",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-01-P2"
+            },
+            {
+              "text": "同学们，【待填：对学生出行意愿表示理解的一句话】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-A-13",
+          "name": "现场情况与已采取措施",
+          "purpose": "写明已确认的现场情况和管控措施、范围、时段",
+          "necessity": "必需",
+          "necessity_reason": "通告原文的主体；没有具体措施内容则文稿没有信息量",
+          "required_facts": [
+            "已核实的现场情况",
+            "措施内容",
+            "起止时间",
+            "适用范围"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "现场情况或措施时段未确认时不能生成；不得推测管制范围"
+          },
+          "expression_examples": [
+            {
+              "text": "因郑开大道郑州段多处路面被共享单车等物品占用",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-01-S2"
+            },
+            {
+              "text": "因【待填：已确认的现场情况】，自【待填：起始时间】至【待填：结束时间】，对【待填：范围】采取【待填：已公告的管控措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-A-14",
+          "name": "依据",
+          "purpose": "写明采取措施的法规或校规依据",
+          "necessity": "可选",
+          "necessity_reason": "有明确依据时写明可减少争议；依据不明时不要编造",
+          "required_facts": [
+            "法规、校规名称及条款（由用户确认）"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "用户不能提供准确依据时删除本段，不用泛称代替"
+          },
+          "expression_examples": [
+            {
+              "text": "依据《中华人民共和国道路交通安全法》有关规定",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-01-S2"
+            },
+            {
+              "text": "依据【待填：法规或校规名称及条款，由用户确认】",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-A-15",
+          "name": "对公众的请求",
+          "purpose": "提出具体、可执行的请求，并请大家理解",
+          "necessity": "必需",
+          "necessity_reason": "对应“对公众的请求”；请求必须具体，不能只有“注意安全”",
+          "required_facts": [
+            "希望公众采取的具体做法"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "没有具体请求内容时提示用户补充，不自动生成笼统提示"
+          },
+          "expression_examples": [
+            {
+              "text": "因此带来不便，敬请大家理解。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-01-S2"
+            },
+            {
+              "text": "请【待填：具体请求，如错峰出行、选择其他交通方式】。因此带来的不便，敬请理解。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-A-17",
+          "name": "后续安排",
+          "purpose": "说明措施结束时间或后续信息发布安排",
+          "necessity": "可选",
+          "necessity_reason": "仅在已有明确恢复时间或后续安排时适用",
+          "required_facts": [
+            "已确定的恢复时间或调整安排"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无确定安排时删除本段，不写“另行通知”以外的推测"
+          },
+          "expression_examples": [
+            {
+              "text": "上述措施将于【待填：已确定的时间】结束，如有调整将另行公告。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-01-S2",
+          "note": "“因……占用，为尽快清理相关物品、确保道路通行安全”“因此带来不便，敬请大家理解”“特此通告”为通用句式；具体地点、法规、时段需替换。"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-01-S3",
+          "note": "媒体倡议报道拼图，仅标题可读"
+        },
+        {
+          "source_id": "SRC-01-P2",
+          "note": "避免“一刀切”粗暴管理方式引发对立情绪；用“青春要 passion，更要平安”开展主题教育"
+        }
+      ],
+      "must_not_infer": [
+        "管控范围、时段、依据（未公告不得写）",
+        "对学生行为的定性（如“违规”“盲目跟风”“被利用”）",
+        "是否对学生作出纪律处理",
+        "活动性质（是否违法、是否被别有用心势力利用）",
+        "恢复时间"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-01",
+        "SRC-01-S2",
+        "SRC-01-S3",
+        "SRC-01-P2",
+        "SRC-01-P1"
+      ],
+      "case_ids": [
+        "CASE-01"
+      ],
+      "related_rule_ids": [
+        "R-A-5",
+        "R-A-8"
+      ],
+      "gaps": [
+        "样本来自交管部门通告，不是教育部门或学校署名；书中没有教育部门的对外文稿。",
+        "两份倡议类文稿正文 OCR 不可读，PM-A-16 只有标题句可引。",
+        "书中没有针对具体事故的通报，不适用于已发生伤害的情形。"
+      ]
+    },
+    {
+      "template_id": "TPL-A-4",
+      "name": "招生考试资格等政策诉求·分阶段回应模块（F2→F4）",
+      "kind": "paragraph_module",
+      "basis": "依据 CASE-05 的两句引语（SRC-05-S1、SRC-05-S2）和主要做法（SRC-05-P1）。两份文稿都没有全文，1月16日通知的名称在书中三处不一致；模块只给结构，除两句原文外表达示例均为占位。",
+      "event_categories": [
+        "C2"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "进展通报"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "response_focus": [
+        "调查安排",
+        "已确认事实",
+        "处置措施",
+        "澄清说明"
+      ],
+      "applicable_when": [
+        "因招生、考试报名资格等政策问题引发家长或网民集中反映诉求",
+        "政策尚在研究，或刚刚出台需要对外说明"
+      ],
+      "not_applicable_when": [
+        "政策内容尚未确定且不宜对外公开",
+        "诉求对象是具体人员的违规行为（应由纪检或行政部门处理）",
+        "文稿是政策全文发布而非回应说明"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-A-18",
+          "name": "已受理、正在研究",
+          "purpose": "政策未定时的过渡性表态",
+          "necessity": "必需",
+          "necessity_reason": "F2 阶段唯一能写的内容；政策出台后应更新而不是继续使用",
+          "required_facts": [
+            "诉求要点（如实转述）"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "诉求未梳理清楚时只写“已关注到相关诉求”"
+          },
+          "expression_examples": [
+            {
+              "text": "在研究具体举措",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-05-S1"
+            },
+            {
+              "text": "我们已关注到【待填：诉求要点】，目前正在研究具体举措。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-A-19",
+          "name": "核查情况",
+          "purpose": "公布对网传指控的核查结论",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：核查已有结论且可公布；转入人数、是否属“中考移民”等不得推测",
+          "required_facts": [
+            "核查主体",
+            "核查数据与结论",
+            "可公布范围"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无核查结论时删除本段；不得用“基本属实”“部分属实”等模糊表述代替"
+          },
+          "expression_examples": [
+            {
+              "text": "经核查，【待填：核查得出的数据与事实】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-A-20",
+          "name": "政策要点与核心关切回应",
+          "purpose": "用政策原文直接回答“是否影响”的问题",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：政策已正式出台。政策类诉求的核心是“是否影响我的利益”，须用政策原文回应；政策未出台时本段不生成",
+          "required_facts": [
+            "政策名称",
+            "直接回应核心关切的要点原文"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "政策未出台时删除本段，只保留 PM-A-18"
+          },
+          "expression_examples": [
+            {
+              "text": "2024年市区省重点高中招生计划全部用于符合条件的本地生源，不影响本地考生录取的政策",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-05-S2"
+            },
+            {
+              "text": "【待填：政策名称】明确：【待填：政策要点原文】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-A-21",
+          "name": "政策查询渠道与适用范围",
+          "purpose": "告知全文获取渠道和适用范围",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：政策全文已公开发布且有明确渠道",
+          "required_facts": [
+            "适用范围",
+            "全文发布渠道或文号"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "渠道未确定时删除本段，不写推测的链接或电话"
+          },
+          "expression_examples": [
+            {
+              "text": "本政策适用于【待填：适用范围】，全文见【待填：发布渠道】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-A-22",
+          "name": "对不实信息处理的说明",
+          "purpose": "说明有关部门对已认定的不实、煽动性信息的处理",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：有权部门已认定并处置，且有可公布信息；当事方否认不等于信息不实",
+          "required_facts": [
+            "认定主体",
+            "已处置的情形"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无认定与处置依据时删除本段"
+          },
+          "expression_examples": [
+            {
+              "text": "对【待填：已认定并处置的情形】，有关部门已依法处理。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-05-S1",
+          "note": "“在研究具体举措”可作过渡表态"
+        },
+        {
+          "source_id": "SRC-05-S2",
+          "note": "“不影响本地考生录取的政策”句式可参照，具体政策内容须替换"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-05-P1",
+          "note": "分类建账、制发通知完善报名政策、扩大政策知晓面"
+        },
+        {
+          "source_id": "SRC-05-P5",
+          "note": "公安核查疑似非法中介线索、网信处置不实信息（对应 PM-A-19、PM-A-22 的信息来源）"
+        },
+        {
+          "source_id": "SRC-08-P1",
+          "note": "专家提示：本地生源政策只能解一时之急，措辞不宜表述为根治"
+        }
+      ],
+      "must_not_infer": [
+        "跨省转入学生人数及是否属于“中考移民”",
+        "是否存在非法中介及其处理结果",
+        "政策细则（学籍、户籍、社保等具体年限要求）",
+        "承诺“根治”“彻底解决”",
+        "政策生效时间和适用对象"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-05",
+        "SRC-05-S1",
+        "SRC-05-S2",
+        "SRC-05-P1",
+        "SRC-05-P2",
+        "SRC-05-P5",
+        "SRC-08-P1"
+      ],
+      "case_ids": [
+        "CASE-05"
+      ],
+      "related_rule_ids": [
+        "R-A-5",
+        "R-A-6"
+      ],
+      "gaps": [
+        "两份文稿都只有一句引语，没有全文。",
+        "通知名称在书中三处不一致，引用时须核对。",
+        "书中没有核查结论的公开说明，PM-A-19、PM-A-22 只有占位。"
+      ]
+    },
+    {
+      "template_id": "TPL-A-5",
+      "name": "专业调整公示/学科价值话题被误读·解读说明模块（F2–F3）",
+      "kind": "paragraph_module",
+      "basis": "CASE-06、CASE-07 书中没有学校署名发布的声明原文。结构依据 CASE-07 的核查结论（SRC-07-P1、SRC-07-P4）、CASE-06 的媒体解读做法（SRC-06-P1）和专家点评（SRC-08-P2、SRC-08-P3）。表达示例全部为占位风格，没有可沿用的原文。",
+      "event_categories": [
+        "C2"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "澄清纠错"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3"
+      ],
+      "response_focus": [
+        "澄清说明",
+        "已确认事实",
+        "立场态度"
+      ],
+      "applicable_when": [
+        "依规发布的公示、学术观点或致辞被网络标签化解读",
+        "核查已能说清内容来源与原始语境",
+        "经评估决定对外作事实说明"
+      ],
+      "not_applicable_when": [
+        "尚未完成核查、说不清来源与语境",
+        "只是观点讨论、没有具体失实信息，且评估后决定不发声",
+        "涉及正在制定、不宜公开的政策细节"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-A-23",
+          "name": "事实来源与语境说明",
+          "purpose": "讲清网络流传说法的出处和原始语境",
+          "necessity": "必需",
+          "necessity_reason": "此类误读多源于脱离语境，说明来源是文稿的核心信息",
+          "required_facts": [
+            "说法出处",
+            "原始语境（何时、何场合、对谁）",
+            "已核实的原意"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "核查未完成时不能生成该段"
+          },
+          "expression_examples": [
+            {
+              "text": "经核查，【待填：网络流传的说法】来源于【待填：原始出处与场合】，其本意是【待填：以已核实内容为限的说明】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-A-24",
+          "name": "调整的政策依据与主要理由",
+          "purpose": "说明专业设置等调整的依据和理由",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：文稿涉及专业设置等政策调整，且学校决定公开说明理由；理由须由学校提供",
+          "required_facts": [
+            "政策文件名称",
+            "学校提供的调整理由"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "用户不提供理由时删除本段，不得用“优化结构”等套话代填"
+          },
+          "expression_examples": [
+            {
+              "text": "本次调整依据【待填：政策文件名称】，主要基于【待填：学校提供的理由】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-A-25",
+          "name": "对在校生和考生影响的说明",
+          "purpose": "回应在校生前途和考生入学机会问题",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：已有确定的培养、安置安排；专家指出撤销专业涉及教师安置、在校生前途、考生入学机会",
+          "required_facts": [
+            "涉及专业的在校生培养安排",
+            "报考安排"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "安排未确定时删除本段，不作承诺"
+          },
+          "expression_examples": [
+            {
+              "text": "涉及专业的在校生培养安排为【待填：已确定的安排】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-A-26",
+          "name": "被误读信息的澄清",
+          "purpose": "指出具体误读并说明事实",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：存在可指明的误读且事实已核清；观点分歧不得写成谣言",
+          "required_facts": [
+            "具体的误读说法",
+            "已核实的对应事实"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无具体失实信息时删除本段，不泛泛称“网传不实”"
+          },
+          "expression_examples": [
+            {
+              "text": "网传【待填：说法】与事实不符，实际情况为【待填：已核实事实】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-A-27",
+          "name": "学科价值的正面说明",
+          "purpose": "借势阐释学科价值或学校建设举措",
+          "necessity": "可选",
+          "necessity_reason": "属于议题引导，不是对事件的必要回应；只在用户决定采用且有事实时保留",
+          "required_facts": [
+            "学校已有的建设举措与成果"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "无具体成果可写时删除本段，不发空泛议论"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：学校已有的学科建设举措与成果】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-A-28",
+          "name": "后续信息发布安排",
+          "purpose": "说明后续同类信息的发布安排",
+          "necessity": "可选",
+          "necessity_reason": "专家建议调整信息发布时间、集中发布；仅在已有确定安排时适用",
+          "required_facts": [
+            "已确定的信息发布安排"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无确定安排时删除本段"
+          },
+          "expression_examples": [
+            {
+              "text": "后续专业调整信息将【待填：已确定的发布安排】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-07-P1",
+          "note": "学校核查结论：访谈围绕致辞展开，属媒体策划传播，未涉及负面事件"
+        },
+        {
+          "source_id": "SRC-07-P4",
+          "note": "核查路径：联系所在单位、本人、媒体，了解采访背景与内容来源"
+        },
+        {
+          "source_id": "SRC-06-P1",
+          "note": "结合主管部门政策和学校调整情况作正面解读"
+        },
+        {
+          "source_id": "SRC-08-P3",
+          "note": "专家提示：不能停留于“扑灭舆情”，应因势利导"
+        }
+      ],
+      "must_not_infer": [
+        "撤销专业的理由与论证",
+        "在校生、教师的安置安排",
+        "专业与就业前景之间的因果判断",
+        "对“文科有用/无用”的定性",
+        "信息发布时间的调整计划"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-06",
+        "SRC-06-P1",
+        "SRC-06-P2",
+        "SRC-07",
+        "SRC-07-P1",
+        "SRC-07-P3",
+        "SRC-07-P4",
+        "SRC-07-P2",
+        "SRC-08-P2",
+        "SRC-08-P3"
+      ],
+      "case_ids": [
+        "CASE-06",
+        "CASE-07"
+      ],
+      "related_rule_ids": [
+        "R-A-5",
+        "R-A-7"
+      ],
+      "gaps": [
+        "两个案例都没有学校署名的对外文稿，全部示例为占位。",
+        "图2媒体解读文章截图 OCR 不可读，无法确认学校对外解读的具体表述。"
+      ]
+    },
+    {
+      "template_id": "TPL-B-1",
+      "name": "实名举报教师后的首次情况说明（已启动调查、结果待出）",
+      "kind": "template",
+      "basis": "依据 CASE-09《声明》（7月22日8时40分）、CASE-10 1月19日《情况通报》前半部分、CASE-10 1月16日官网回应概述（仅结构）整理。",
+      "event_categories": [
+        "C3"
+      ],
+      "doc_purposes": [
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3"
+      ],
+      "response_focus": [
+        "已关注并启动调查",
+        "临时措施",
+        "立场态度",
+        "结果公布安排"
+      ],
+      "applicable_when": [
+        "学生或网友对教师提出实名举报或公开举报，学校已关注并启动调查",
+        "尚未形成最终调查结论，或仅有基于已调查材料的初步判断",
+        "文稿由学校（或教育行政部门）以机构名义发布"
+      ],
+      "not_applicable_when": [
+        "调查已完成并已作出处理决定（应使用 TPL-B-2）",
+        "涉嫌违法线索由警方主导、校方事实未明（可参考 TPL-B-3）",
+        "事件仅为教师私人生活传闻（应参考 TPL-B-5）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-B-1",
+          "name": "信息来源与关注时间",
+          "purpose": "说明何时关注到何种举报信息，以“涉嫌”界定",
+          "necessity": "必需",
+          "necessity_reason": "书中所有首轮回应均以此开头，用于把网传/举报信息与学校认定区分开",
+          "required_facts": [
+            "关注到信息的日期",
+            "被举报人身份的指代方式",
+            "举报所指问题的类别"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "缺少关注日期或问题类别时向用户追问，不得由模型补写"
+          },
+          "expression_examples": [
+            {
+              "text": "7月21日晚，中国人民大学关注到网上失于我校数师王莱巢涉嫌师德失范行力的常發信息后，商度重视，第一时间成立工作维，连夜开关淵蛋核实。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-09-S1"
+            },
+            {
+              "text": "针对2024年1月16日网上关于我校教师黄某某学术不端等问题的举报信息，学校学术道德委员会成立调查组开展调查",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S1"
+            },
+            {
+              "text": "【待填：日期】，学校关注到网上关于我校教师【待填：某某】涉嫌【待填：举报所指问题类别】的举报信息，高度重视。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-B-2",
+          "name": "已采取的调查行动",
+          "purpose": "写明成立的调查组织与已开展的调查核实工作",
+          "necessity": "必需",
+          "necessity_reason": "首轮回应的核心事实是学校已实际启动调查",
+          "required_facts": [
+            "调查组织名称（工作专班/调查组）",
+            "成立时间",
+            "已开展的核实工作"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "若尚未成立任何调查组织，则本段无法成立，应提示用户先确认处置进展"
+          },
+          "expression_examples": [
+            {
+              "text": "学校学术道德委员会成立调查组开展调查",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S1"
+            },
+            {
+              "text": "学校已成立【待填：工作专班/调查组】，于【待填：日期】起开展调查核实。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-B-3",
+          "name": "基于已调查材料的初步认定（条件适用）",
+          "purpose": "在确有已调查材料支撑时，给出限定范围的初步判断",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在已有可核对的调查材料且用户确认初步认定内容时适用；F2 阶段通常不生成",
+          "required_facts": [
+            "已调查材料范围",
+            "初步认定的具体内容",
+            "认定主体"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "缺少初步认定内容时不得生成任何结论性表述"
+          },
+          "expression_examples": [
+            {
+              "text": "在已调查材料中发现所反映的实验图片、数据、结果等方面问题基本属实，初步认定存在学术不消行为。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S1"
+            },
+            {
+              "text": "经初步调查，在【待填：已调查材料范围】中发现【待填：经用户确认的初步认定内容】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-B-4",
+          "name": "对涉事教师的临时措施（条件适用）",
+          "purpose": "公布调查期间的临时措施及对学生的影响安排",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已采取临时措施时适用；临时措施不得写成处分",
+          "required_facts": [
+            "临时措施内容（停止工作/暂停工作等）",
+            "生效时间",
+            "学生培养或教学衔接安排"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未采取临时措施时不生成，不得为平息舆论而建议停职表述"
+          },
+          "expression_examples": [
+            {
+              "text": "学校决定即日起停止英菜某校内所有职务和工作，组建导师组全面负责该课题组研究生培养工作.",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S1"
+            },
+            {
+              "text": "学校决定自【待填：日期】起【待填：已实际采取的临时措施】，并【待填：已实际落实的教学/培养衔接安排】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-B-5",
+          "name": "立场态度",
+          "purpose": "表明学校对所涉问题类别的态度",
+          "necessity": "必需",
+          "necessity_reason": "书中各校首轮回应均含立场表述",
+          "required_facts": [
+            "问题类别（学术不端/师德失范等）"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "问题类别未定时只写“对师德失范行为零容忍”这一书中通用表述"
+          },
+          "expression_examples": [
+            {
+              "text": "学校坚持对学术不法和师德失范零容忍",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S1"
+            },
+            {
+              "text": "学校坚持对【待填：问题类别】零容忍。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-B-6",
+          "name": "后续调查与结果公布安排（条件适用）",
+          "purpose": "说明后续还将全面调查以及结果公布安排",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确有后续调查安排时适用；具体公布时间须用户确认可兑现",
+          "required_facts": [
+            "后续调查安排",
+            "是否承诺公布及公布时间口径"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "用户未确认公布时间口径时留空，不由模型给出“近日”“24小时内”等时限"
+          },
+          "expression_examples": [
+            {
+              "text": "将进一步对举报问题进行全面调查，根据聂终调查结论依规依纪处理.",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S1"
+            },
+            {
+              "text": "学校将于近日公布涯聋处理结果。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-09-S1"
+            },
+            {
+              "text": "学校将进一步对【待填：调查范围】进行全面调查，根据最终调查结论依规依纪处理。【待填：经用户确认的结果公布安排】",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-09-S1",
+          "note": "声明结构可保留；OCR 错字须以原 PDF 校正后方可引用"
+        },
+        {
+          "source_id": "SRC-10-S1",
+          "note": "通报前半部分（调查经过、初步认定、临时措施）结构可保留"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-10-P1",
+          "note": "1月16日官网回应仅有“启动调查程序”概述，只能参照结构"
+        },
+        {
+          "source_id": "SRC-14-S1",
+          "note": "另一份首轮情况通报的写法参照（事件性质说明句式）"
+        }
+      ],
+      "must_not_infer": [
+        "举报是否属实",
+        "涉事教师是否有错",
+        "举报人身份、动机",
+        "处分结果",
+        "结果公布的具体时限",
+        "调查组织的实际组成"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "调查组织名称",
+        "临时措施（如有）",
+        "结果公布安排"
+      ],
+      "source_ids": [
+        "SRC-09-S1",
+        "SRC-10-S1",
+        "SRC-10-P1",
+        "SRC-09-P3"
+      ],
+      "case_ids": [
+        "CASE-09",
+        "CASE-10"
+      ],
+      "related_rule_ids": [
+        "R-B-1",
+        "R-B-3",
+        "R-B-5",
+        "R-B-8"
+      ],
+      "gaps": [
+        "无完整可读的通报全文，原文引用均来自 OCR 截图；1月16日首次回应仅有概述。"
+      ]
+    },
+    {
+      "template_id": "TPL-B-2",
+      "name": "举报属实后的调查结论与处理结果通报",
+      "kind": "template",
+      "basis": "依据 CASE-09《情况通报》（7月22日19时04分）、CASE-10 2月6日通报（OCR 严重失真，仅取结构）、CASE-11《情况通报》（中间文字缺失）整理。",
+      "event_categories": [
+        "C3"
+      ],
+      "doc_purposes": [
+        "结果通报"
+      ],
+      "fact_stages": [
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "调查认定事实",
+        "处理决定",
+        "线索移送/司法衔接",
+        "当事人安排",
+        "整改"
+      ],
+      "applicable_when": [
+        "调查已完成，有权主体已作出认定与处理决定",
+        "文稿由作出处理决定的学校发布，或经其授权发布"
+      ],
+      "not_applicable_when": [
+        "调查仍在进行（使用 TPL-B-1 或 TPL-B-3）",
+        "仅有初步认定（PM-B-9 只能按进展通报处理）",
+        "处理决定由教育行政部门、警方等其他主体作出而学校未经授权代为发布"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-B-7",
+          "name": "调查经过",
+          "purpose": "回溯举报信息与调查过程",
+          "necessity": "必需",
+          "necessity_reason": "结果通报须交代结论来源",
+          "required_facts": [
+            "举报信息日期",
+            "调查组织与过程"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "调查过程缺失时向用户追问"
+          },
+          "expression_examples": [
+            {
+              "text": "计对7月21日晚网上关一中国人民大学教师正求米涉嫌师恋庆范行为的举报信总，学校高度堂视，第一时间成点专门工作进，连夜开展调查收实。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-09-S2"
+            },
+            {
+              "text": "针对【待填：日期】网上关于我校教师【待填：某某】涉嫌【待填：问题类别】的举报信息，学校成立【待填：调查组织】，开展了【待填：调查方式】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-B-8",
+          "name": "调查认定的事实",
+          "purpose": "写明经调查认定的结论",
+          "necessity": "必需",
+          "necessity_reason": "结果通报的核心；内容必须逐项来自认定主体的结论",
+          "required_facts": [
+            "调查结论原文",
+            "认定主体"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无认定结论时不得生成结果通报，应退回情况说明模板"
+          },
+          "expression_examples": [
+            {
+              "text": "经调走，举抵情况属实，玉菜菜严亚肖并教书育人的初心使參，严速池发宽纪校规和教沖职业道德。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-09-S2"
+            },
+            {
+              "text": "经调查，【待填：认定主体认定的结论】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-B-9",
+          "name": "处理决定",
+          "purpose": "逐项列出对涉事教师的处理决定",
+          "necessity": "必需",
+          "necessity_reason": "公众对结果通报的核心关切",
+          "required_facts": [
+            "各项处分决定原文",
+            "决定主体",
+            "依据的规定（如有）"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "处分内容不完整时逐项追问，不得套用书中案例的处分"
+          },
+          "expression_examples": [
+            {
+              "text": "经研究决定，撷销其副教授职称，取消其研究生指导教师资格，敬销其陕西师范大学教师岗位任职资格，解除聘用关系。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-11-S2"
+            },
+            {
+              "text": "经研究决定：【待填：决定主体作出的处理决定，逐项列出】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-B-10",
+          "name": "报请事项与线索移送（条件适用）",
+          "purpose": "写明报请上级部门处理的事项及向司法机关移送线索",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已报请或移送时适用；报请事项不得写成已完成",
+          "required_facts": [
+            "报请事项与受理部门",
+            "线索移送的对象"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无报请或移送事实时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "同时报请有关教育行政部门依法叛销其教师资格，并将问题线索依法反映给有关机关。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-11-S2"
+            },
+            {
+              "text": "同时报请【待填：受理部门】依法【待填：报请事项】，并将相关线索依法移送【待填：有关机关】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-B-11",
+          "name": "举报学生/课题组学生的后续安排（条件适用）",
+          "purpose": "回应公众对举报人及受影响学生学业、生活的关切",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已落实学生安排时适用",
+          "required_facts": [
+            "学生安排的实际结果（导师调整、津贴补发等）",
+            "涉及学生范围"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "用户未提供落实情况时追问；不得只写“将妥善安排”而无任何已落实事实"
+          },
+          "expression_examples": [
+            {
+              "text": "经生校组织师生观向选择，黄某某指导的15名在读研究生均已落实新导师，对部分研究生夕数的助玩津贴已补发到位。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S2"
+            },
+            {
+              "text": "【待填：已落实的学生安排结果，不披露学生身份】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-B-12",
+          "name": "致歉（条件适用）",
+          "purpose": "对管理责任或造成的影响表达歉意",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在认定主体确认学校（园方）负有管理责任，或用户明确确认需要致歉时适用；不得因舆情压力默认加入",
+          "required_facts": [
+            "致歉对象",
+            "致歉事由（经确认的管理责任）"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无经确认的致歉事由时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "对费某某严重学术不确等行为及由此遗成的恶劣社会影鸡，学校十分飛心，深表影意",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S2"
+            },
+            {
+              "text": "对【待填：经确认的事件及影响】，学校深表歉意。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-B-13",
+          "name": "立场重申与整改措施",
+          "purpose": "重申立场并写明已部署或已实施的整改",
+          "necessity": "可选",
+          "necessity_reason": "书中各结果通报均有，但整改内容须为实际措施",
+          "required_facts": [
+            "已部署的整改措施"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "整改措施未提供时只保留立场句，整改句留空"
+          },
+          "expression_examples": [
+            {
+              "text": "学校将以此为鉴，全面深化师德师风建设，坚决筑牢师德师风防线，持之以恒营造良好育人环境.",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-11-S2"
+            },
+            {
+              "text": "学校将以此为鉴，【待填：已实际部署的整改措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "module_id": "PM-B-14",
+          "name": "结尾致谢（可选）",
+          "purpose": "感谢社会关注",
+          "necessity": "可选",
+          "necessity_reason": "仅 CASE-10 的通报出现，非必需",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "用户未要求时留空"
+          },
+          "expression_examples": [
+            {
+              "text": "感谢社会各果的关心！",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-10-S2"
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-09-S2",
+          "note": "结果通报结构完整可保留；处分措辞须核对"
+        },
+        {
+          "source_id": "SRC-11-S2",
+          "note": "处理决定与报请事项的句式可保留；调查经过部分缺失"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-10-S2",
+          "note": "分领域列明认定事实的结构可参照，文字 OCR 严重失真不可引用"
+        }
+      ],
+      "must_not_infer": [
+        "调查结论",
+        "处分种类与轻重",
+        "报请事项的结果",
+        "学生安排的落实情况",
+        "致歉事由",
+        "整改措施",
+        "赔偿",
+        "警方结论"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "调查结论",
+        "处理决定各项",
+        "报请/移送事项",
+        "学生安排",
+        "整改措施"
+      ],
+      "source_ids": [
+        "SRC-09-S2",
+        "SRC-10-S2",
+        "SRC-11-S2",
+        "SRC-09-S4"
+      ],
+      "case_ids": [
+        "CASE-09",
+        "CASE-10",
+        "CASE-11"
+      ],
+      "related_rule_ids": [
+        "R-B-1",
+        "R-B-3",
+        "R-B-4",
+        "R-B-6",
+        "R-B-7"
+      ],
+      "gaps": [
+        "CASE-10 最终通报 OCR 严重失真；CASE-11 结果通报调查经过缺失；无一份结果通报有经核对的可读全文。"
+      ]
+    },
+    {
+      "template_id": "TPL-B-3",
+      "name": "事实未明或取证困难时的阶段性声明（含警方介入表述）",
+      "kind": "template",
+      "basis": "依据 CASE-11《声明》（7月24日晚）、CASE-09《声明》、CASE-12 处置事实（无对外文稿，仅结构）整理。",
+      "event_categories": [
+        "C3"
+      ],
+      "doc_purposes": [
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F1",
+        "F2"
+      ],
+      "response_focus": [
+        "调查已启动",
+        "司法衔接",
+        "临时措施",
+        "条件式处理承诺"
+      ],
+      "applicable_when": [
+        "教师被曝光的行为涉嫌违法，或发生在较久之前、取证困难，事实尚未查清",
+        "学校已报案或警方已介入",
+        "仅有网传信息、截图，无实名举报材料或证据尚待核实"
+      ],
+      "not_applicable_when": [
+        "调查已完成（使用 TPL-B-2）",
+        "警方尚未介入且用户无法确认是否已报案（PM-B-16 不生成）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-B-15",
+          "name": "信息来源与调查启动",
+          "purpose": "说明关注到涉嫌师德失范的信息并已成立专班核实",
+          "necessity": "必需",
+          "necessity_reason": "声明的事实起点",
+          "required_facts": [
+            "信息出现日期",
+            "所指行为发生时间",
+            "涉嫌问题的类别"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "所指行为发生时间不明时只写“涉嫌”"
+          },
+          "expression_examples": [
+            {
+              "text": "学校高度重视，第一时间成立工作专班进行调益核实。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-11-S1"
+            },
+            {
+              "text": "针对网上关于我校教师【待填：某某】【待填：行为发生时间，如已知】涉嫌【待填：问题类别】的信息，学校高度重视，第一时间成立【待填：专班】进行核实。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-B-16",
+          "name": "司法衔接表述（条件适用）",
+          "purpose": "写明已向公安机关报案或警方已介入",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已报案或警方确已介入并（必要时）经警方确认时适用",
+          "required_facts": [
+            "是否已报案",
+            "警方是否已介入",
+            "表述口径是否与警方通报一致"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无法确认报案或警方介入情况时不生成；不得替警方表述调查结论"
+          },
+          "expression_examples": [
+            {
+              "text": "方已介入满蠢。调壶期问，暂停该教师的一场工作.",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-11-S1"
+            },
+            {
+              "text": "目前，【待填：已向公安机关报案/警方已介入，经用户确认的口径】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-B-17",
+          "name": "临时措施（条件适用）",
+          "purpose": "写明调查期间对涉事教师采取的临时措施",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已采取时适用",
+          "required_facts": [
+            "临时措施内容",
+            "生效时间"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未采取时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "调查期间，【待填：已实际采取的临时措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-B-18",
+          "name": "立场与条件式处理承诺",
+          "purpose": "表明立场并说明“一经查实从严处理、结果将公布”",
+          "necessity": "必需",
+          "necessity_reason": "事实未明时的标准收尾",
+          "required_facts": [
+            "结果公布安排口径"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "公布时间口径未确认时只写“将及时公布”而不写具体时点"
+          },
+          "expression_examples": [
+            {
+              "text": "学校高度垂视师德师风建说，坚持对师德失范行为 “零容忍，有关情况一经在实，从严处理，绝不姑息。调查处理结果将及时向社会公布。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-11-S1"
+            },
+            {
+              "text": "学校坚持对【待填：问题类别】零容忍，有关情况一经查实，从严处理，绝不姑息。调查处理结果将【待填：经确认的公布安排】向社会公布。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-11-S1",
+          "note": "阶段性声明的完整结构可保留；OCR 两句需校正"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-12-P3",
+          "note": "CASE-12 中学校仅撰写未发布情况说明，其处置顺序（排查、通报驻校民警、上报、处理决定）只可作结构参照"
+        }
+      ],
+      "must_not_infer": [
+        "指控是否属实",
+        "警方调查结论",
+        "是否已报案",
+        "临时措施",
+        "处理结果与时限"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "报案/警方介入口径",
+        "临时措施",
+        "公布安排"
+      ],
+      "source_ids": [
+        "SRC-11-S1",
+        "SRC-09-S1",
+        "SRC-11-P1",
+        "SRC-12-P3"
+      ],
+      "case_ids": [
+        "CASE-11",
+        "CASE-09",
+        "CASE-12"
+      ],
+      "related_rule_ids": [
+        "R-B-1",
+        "R-B-4",
+        "R-B-5",
+        "R-B-6",
+        "R-B-8"
+      ],
+      "gaps": [
+        "CASE-12 无对外声明原文；CASE-11 声明 OCR 可疑。"
+      ]
+    },
+    {
+      "template_id": "TPL-B-4",
+      "name": "涉未成年学生/举报人隐私的保护性表述（段落模块组）",
+      "kind": "paragraph_module",
+      "basis": "依据 CASE-13《情况通报》的写法、CASE-09/CASE-11 通报中的指代方式、CASE-13/CASE-15 风险分析中关于未成年人信息泄露的论述整理。",
+      "event_categories": [
+        "C3"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "进展通报",
+        "结果通报"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "response_focus": [
+        "当事人指代",
+        "客观陈述经过",
+        "隐私保护请求"
+      ],
+      "applicable_when": [
+        "事件涉及未成年学生、举报人或受害学生",
+        "文稿需叙述事件经过或提及当事人"
+      ],
+      "not_applicable_when": [
+        "当事人为成年教师且不涉及学生",
+        "文稿不提及任何当事人（模块自然不生成）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-B-19",
+          "name": "事件经过的客观陈述",
+          "purpose": "按时间、行为、后果陈述经调查认定的事实",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在已有调查认定的事实时适用；措辞须与认定结论一致",
+          "required_facts": [
+            "经认定的事件经过",
+            "认定主体"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无认定事实时改为“正在调查核实”"
+          },
+          "expression_examples": [
+            {
+              "text": "11月5日，西青区精武实验幼儿园幼儿张某某拍打班内一名听力障碍幼儿，教师刘某某出于較育目的，让班内其他幼儿先后对张某某进行推搡、拍打，造成不良影响。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-13-S1"
+            },
+            {
+              "text": "【待填：日期】，【待填：经认定的事件经过，仅使用认定主体确认的事实】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-B-20",
+          "name": "当事人指代规则",
+          "purpose": "统一以“某某”或身份称谓指代学生与教师",
+          "necessity": "必需",
+          "necessity_reason": "书中通报均以“王某某”“黄某某”“张某某”“一高校在读学生”指代",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "始终适用，不依赖额外信息"
+          },
+          "expression_examples": [
+            {
+              "text": "针对一高校在读学生举报其导师涉嫌违法”情况",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-09-S4"
+            },
+            {
+              "text": "【待填：学生某某/举报人/当事学生】【待填：教师某某】",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-B-21",
+          "name": "对公众的保护隐私请求（条件适用）",
+          "purpose": "请求公众不传播涉及未成年人的影像与个人信息",
+          "necessity": "条件适用",
+          "necessity_reason": "书中各通报均无此段；仅当出现未成年人信息被传播、人肉搜索等情况且发布主体同意时适用，表述为整理者编写",
+          "required_facts": [
+            "是否存在未成年人信息被传播的情况",
+            "发布主体是否愿意发出请求"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "书中无原文可引，不默认生成"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：发布主体】恳请公众不传播、不议论涉及未成年人的影像和个人信息，【待填：经确认的保护措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-13-S1",
+          "note": "事件经过陈述句式与当事人指代可保留；“出于教育目的”的动机表述使用前须确认"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-13-P2",
+          "note": "未成年人个人信息泄露与“舆论暴力式”二次伤害的风险分析，是 PM-B-21 的依据"
+        },
+        {
+          "source_id": "SRC-15-P2",
+          "note": "未打码视频致学生身份暴露、家长遭人肉搜索的风险分析"
+        }
+      ],
+      "must_not_infer": [
+        "未成年人的姓名、班级、身体状况等可识别信息",
+        "学生“曾欺凌他人”等未经认定的情节",
+        "家长态度"
+      ],
+      "user_must_fill": [
+        "当事人指代方式",
+        "经认定的事实",
+        "是否发出隐私保护请求"
+      ],
+      "source_ids": [
+        "SRC-13-S1",
+        "SRC-09-S4",
+        "SRC-13-P2",
+        "SRC-15-P2"
+      ],
+      "case_ids": [
+        "CASE-13",
+        "CASE-09",
+        "CASE-15"
+      ],
+      "related_rule_ids": [
+        "R-B-3",
+        "R-B-9",
+        "R-B-10"
+      ],
+      "gaps": [
+        "书中通报均无隐私保护请求段，PM-B-21 为整理者编写，无原文支撑。"
+      ]
+    },
+    {
+      "template_id": "TPL-B-5",
+      "name": "教师私人生活/家庭纠纷被曝光时的边界说明",
+      "kind": "template",
+      "basis": "依据 CASE-14《情况通报》（10月28日16时31分）整理，仅一份文稿。",
+      "event_categories": [
+        "C3"
+      ],
+      "doc_purposes": [
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F2"
+      ],
+      "response_focus": [
+        "界定调查范围",
+        "说明事件性质",
+        "不对私生活作认定"
+      ],
+      "applicable_when": [
+        "网传信息指向教师私人生活、婚姻或家庭纠纷",
+        "学校已启动调查但无结论"
+      ],
+      "not_applicable_when": [
+        "网传内容涉及师生关系且已有调查结论",
+        "有权主体已认定网传信息为谣言（应转入澄清纠错类文稿）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-B-22",
+          "name": "关注信息与专班调查",
+          "purpose": "说明学校关注到“涉嫌师德失范行为”的信息并已开展调查",
+          "necessity": "必需",
+          "necessity_reason": "本书唯一案例通报的首段",
+          "required_facts": [
+            "信息出现日期",
+            "专班成立情况"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "未成立专班时改写为实际已采取的行动"
+          },
+          "expression_examples": [
+            {
+              "text": "针对网上关于我校教师刘某某涉嫌师德失范行为的信息，学校高度重视，第一时间成立工作专班",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-14-S1"
+            },
+            {
+              "text": "针对网上关于我校教师【待填：某某】涉嫌师德失范行为的信息，学校高度重视，第一时间【待填：已实际采取的调查行动】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-B-23",
+          "name": "事件性质说明（条件适用）",
+          "purpose": "说明事件源于何种纠纷及当事人已采取的法律途径",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在事件性质已核实且用户确认可对外说明时适用",
+          "required_facts": [
+            "事件性质的核实依据",
+            "当事人是否已报案"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "性质未核实或当事人不同意披露时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "此事件源自刘某某夫妻离婚纠纷，目前刘共某已向公安机关扬案。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-14-S1"
+            },
+            {
+              "text": "经了解，此事件源自【待填：经核实的事件性质】，目前【待填：当事人已采取的法律途径，经确认】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-B-24",
+          "name": "立场",
+          "purpose": "表明学校对师德失范行为的态度",
+          "necessity": "必需",
+          "necessity_reason": "原通报必有段落",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "固定表述"
+          },
+          "expression_examples": [
+            {
+              "text": "学校一贯重视师德师风建设，对师德失范行为坚决“零容忍”。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-B-25",
+          "name": "不作认定的边界表述（条件适用）",
+          "purpose": "说明学校不对网传私生活内容作认定，请以有权机关结论为准",
+          "necessity": "条件适用",
+          "necessity_reason": "书中无原文；仅在发布主体确认需明确边界且已有有权机关受理时适用，表述为整理者编写",
+          "required_facts": [
+            "是否有有权机关受理",
+            "发布主体是否采用此表述"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无原文支撑，不默认生成"
+          },
+          "expression_examples": [
+            {
+              "text": "相关网传信息【待填：经确认的受理机关】正在依法处理，学校不作认定，以有权机关结论为准。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-14-S1",
+          "note": "整份通报结构可保留；OCR 错字需校正"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-14-P4",
+          "note": "“在不涉及隐私与机密的前提下”回应公众关切的原则"
+        }
+      ],
+      "must_not_infer": [
+        "网传内容是否属实",
+        "是否构成师德失范",
+        "当事人婚姻是非",
+        "调查结论",
+        "不雅视频真伪"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "调查行动",
+        "事件性质说明",
+        "是否采用边界表述"
+      ],
+      "source_ids": [
+        "SRC-14-S1",
+        "SRC-14-P2",
+        "SRC-14-P4"
+      ],
+      "case_ids": [
+        "CASE-14"
+      ],
+      "related_rule_ids": [
+        "R-B-3",
+        "R-B-5",
+        "R-B-10"
+      ],
+      "gaps": [
+        "仅一份情况说明、无调查结论与第二份通报；PM-B-24、PM-B-25 为整理者编写。"
+      ]
+    },
+    {
+      "template_id": "TPL-B-6",
+      "name": "教学管理方式及教师网络发布学生影像争议的说明",
+      "kind": "template",
+      "basis": "CASE-15 书中无任何对外文稿，本模板仅依据其主要做法与工作启示（纠正不当行为、家长工作、规范教师网络行为、向家长说明教学管理细节）推导结构，所有表达示例均为整理者编写。",
+      "event_categories": [
+        "C3"
+      ],
+      "doc_purposes": [
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3"
+      ],
+      "response_focus": [
+        "已核实事实",
+        "学生保护",
+        "纠正与整改",
+        "家校沟通"
+      ],
+      "applicable_when": [
+        "教师教学管理方式或教师自行发布的含学生影像内容引发争议",
+        "无具体举报人、争议主要在舆论场"
+      ],
+      "not_applicable_when": [
+        "事件已查清并作出处理、需发布结果通报（可在 TPL-B-2 结构中补充说明）",
+        "教师行为涉嫌违法且警方主导"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-B-26",
+          "name": "已核实的事实",
+          "purpose": "说明对教师行为、视频发布情况的核实结果",
+          "necessity": "必需",
+          "necessity_reason": "说明的事实基础",
+          "required_facts": [
+            "核实到的教师行为",
+            "学生影像发布情况（是否打码、是否经同意）"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "无核实结果时只写“正在核实”"
+          },
+          "expression_examples": [
+            {
+              "text": "经核实，【待填：已核实的教师行为及影像发布情况】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-B-27",
+          "name": "纠正与处理措施（条件适用）",
+          "purpose": "写明已采取的纠正或处理措施",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已采取时适用",
+          "required_facts": [
+            "已采取的纠正/处理措施"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未采取时不生成，不得建议处分"
+          },
+          "expression_examples": [
+            {
+              "text": "目前已【待填：已实际采取的纠正或处理措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-B-28",
+          "name": "学生与家庭保护及沟通情况（条件适用）",
+          "purpose": "说明对涉事学生及家庭的保护和沟通",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在确已开展且家长同意对外说明时适用",
+          "required_facts": [
+            "已开展的学生与家庭沟通",
+            "家长是否同意披露"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "家长未同意披露时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已与涉事学生家长沟通，【待填：经家长同意对外说明的情况】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-B-29",
+          "name": "教学管理方式的说明（条件适用）",
+          "purpose": "就教学管理方式的必要性、适用范围向公众说明",
+          "necessity": "条件适用",
+          "necessity_reason": "依据书中“向家长充分说明”的启示引申；仅在发布主体确认可说明时适用",
+          "required_facts": [
+            "教学管理措施的目的、依据、适用范围"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无依据时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "关于【待填：教学管理措施】，其目的是【待填：经确认的说明】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-B-30",
+          "name": "整改措施（条件适用）",
+          "purpose": "写明规范教师教学行为与网络行为的措施",
+          "necessity": "条件适用",
+          "necessity_reason": "仅在已部署时适用",
+          "required_facts": [
+            "已部署的整改措施"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "未提供时留空"
+          },
+          "expression_examples": [
+            {
+              "text": "学校将举一反三，【待填：已实际部署的整改措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-15-P3",
+          "note": "处置顺序：专班、家长与学生工作、上门沟通纠正、规范教师网络行为"
+        },
+        {
+          "source_id": "SRC-15-P4",
+          "note": "“向家长充分说明教学管理核心细节”的启示"
+        }
+      ],
+      "must_not_infer": [
+        "教师行为是否违规",
+        "学生及家长态度",
+        "处理决定",
+        "是否取得谅解",
+        "视频是否经同意发布"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "核实事实",
+        "处理措施",
+        "家校沟通情况",
+        "整改措施"
+      ],
+      "source_ids": [
+        "SRC-15-P3",
+        "SRC-15-P4",
+        "SRC-15-P2"
+      ],
+      "case_ids": [
+        "CASE-15"
+      ],
+      "related_rule_ids": [
+        "R-B-1",
+        "R-B-3",
+        "R-B-9",
+        "R-B-10"
+      ],
+      "gaps": [
+        "CASE-15 无对外文稿，整份模板无原文支撑，属 case_reference_only。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-1",
+      "name": "管理措施引发质疑后的情况说明（含致歉整改）",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C4"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "致歉整改"
+      ],
+      "fact_stages": [
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "整改措施",
+        "致歉"
+      ],
+      "applicable_when": [
+        "学校自主设立的措施被公众或学生质疑，且学校已核实措施的实际情况",
+        "学校已决定取消或调整该措施，或已确认无需调整但需要澄清被误读之处",
+        "文稿用于对外说明措施的初衷、范围和处理结果"
+      ],
+      "not_applicable_when": [
+        "措施涉及的事实尚未核清（改用TPL-C-2）",
+        "争议涉及学生或教职工的个人行为（改用TPL-C-3或TPL-C-4）",
+        "事件涉及人身伤害或安全事故"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-1",
+          "name": "事项与态度开篇",
+          "purpose": "说明因何事项发文并表明态度",
+          "necessity": "必需",
+          "necessity_reason": "任何情况说明都需要交代事项来源和发文立场",
+          "required_facts": [
+            "引发关注的网传信息或报道",
+            "发文主体对该事项的态度"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "事项来源未知时保留占位，不替用户虚构网传内容"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期】，网传【待填：被反映的事项】引发关注。学校/单位对此【待填：态度表述】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-2",
+          "name": "已确认事实与做法说明",
+          "purpose": "说明措施的设立时间、对象、范围和初衷，直接回答被误读之处",
+          "necessity": "必需",
+          "necessity_reason": "核心质疑需要由事实回答，不能只表态",
+          "required_facts": [
+            "措施的设立时间",
+            "适用对象和范围",
+            "是否为长期制度或一次性安排",
+            "设立的初衷"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "缺少措施的实际范围时不生成该段，向用户追问"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期】，为【待填：初衷】，学校对【待填：适用对象】设置了【待填：措施名称】。该措施【待填：长期安排或临时安排的说明】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-3",
+          "name": "致歉",
+          "purpose": "对做法不周及其影响表示歉意",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当学校自身确认做法确有不周并决定纠正时使用；做法无需调整、争议源于误读时不适用",
+          "required_facts": [
+            "学校自认的问题所在",
+            "致歉的对象"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未确认学校是否认错时不生成致歉段落，并提示用户确认"
+          },
+          "expression_examples": [
+            {
+              "text": "此事反映出学校在【待填：已确认的不足】方面还存在差距，对由此带来的不良影响认识不足，我们深感歉疚。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-18-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-4",
+          "name": "已完成的整改",
+          "purpose": "说明已经取消或调整的内容",
+          "necessity": "必需",
+          "necessity_reason": "本案类型中整改是回应的核心，来源单位称针对性举措缓解了不满",
+          "required_facts": [
+            "已取消或调整的具体内容",
+            "完成时间"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "整改尚未完成时不写完成时间，改用PM-C-6说明计划"
+          },
+          "expression_examples": [
+            {
+              "text": "现已【待填：已完成的整改措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-5",
+          "name": "原则表态",
+          "purpose": "说明今后坚持的工作原则",
+          "necessity": "可选",
+          "necessity_reason": "用于收束，不涉及新事实",
+          "required_facts": [
+            "学校希望强调的工作原则"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "不编造具体承诺，只保留原则性表述"
+          },
+          "expression_examples": [
+            {
+              "text": "我们将引以为戒，坚持【待填：原则】，关心关爱每一位学生健康成长。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-6",
+          "name": "后续整改安排",
+          "purpose": "说明仍在推进的整改及时间节点",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当存在已批准、可公开的后续安排时使用",
+          "required_facts": [
+            "后续安排的内容",
+            "经批准的时间节点"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "没有经确认的时间节点时只写安排内容，不写日期"
+          },
+          "expression_examples": [
+            {
+              "text": "下一步，学校将【待填：已批准的后续安排】，计划于【待填：经确认的时间节点】前完成。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-C-7",
+          "name": "接受监督",
+          "purpose": "感谢关心并表示接受监督",
+          "necessity": "可选",
+          "necessity_reason": "本书案例的常见结尾，不涉及事实",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "可直接使用通用表述"
+          },
+          "expression_examples": [
+            {
+              "text": "我们感谢社会各界的关心和帮助，诚恳接受各方监督。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-18-S1",
+          "note": "情况说明的段落顺序：事项与歉疚、初衷与范围、反思、已整改取消、原则表态、接受监督。截图OCR错字多，仅参考结构。"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-18-P3",
+          "note": "官方信息要直击要害，同步推进线下整改并透明展示，形成响应—整改—反馈闭环。"
+        },
+        {
+          "source_id": "SRC-17-P2",
+          "note": "整改安排写明具体内容、时间和告知方式的做法（无原文）。"
+        }
+      ],
+      "must_not_infer": [
+        "学校是否认错及认错的具体内容",
+        "致歉对象",
+        "整改完成时间",
+        "后续安排的时间承诺",
+        "涉及学生的姓名或可识别信息"
+      ],
+      "user_must_fill": [
+        "引发关注的事项",
+        "发文主体名称",
+        "措施的实际范围",
+        "已完成的整改",
+        "致歉内容（如适用）",
+        "后续安排（如适用）",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-18-S1",
+        "SRC-18-P3",
+        "SRC-17-P2",
+        "SRC-17-P3"
+      ],
+      "case_ids": [
+        "CASE-18",
+        "CASE-17"
+      ],
+      "related_rule_ids": [
+        "R-C-7",
+        "R-C-8",
+        "R-C-9",
+        "R-C-5"
+      ],
+      "gaps": [
+        "致歉段落的措辞来自OCR失真的截图，需对照原PDF后才能作为范例。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-2",
+      "name": "调查启动型进展通报（事实待查）",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C4",
+        "C5"
+      ],
+      "doc_purposes": [
+        "进展通报",
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "response_focus": [
+        "立场态度",
+        "调查安排"
+      ],
+      "applicable_when": [
+        "网上出现涉及学校或其师生、关联人员的信息，学校尚未完成核查",
+        "学校已成立调查组或专班，需要表明态度并说明后续会通报",
+        "需要说明工作安排而不对结果作预判"
+      ],
+      "not_applicable_when": [
+        "调查结论已经作出（改用TPL-C-3）",
+        "学校尚未启动任何核查动作（通报中不能写已成立专班）",
+        "文稿目的是悼念（改用TPL-C-8）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-8",
+          "name": "信息出现情况",
+          "purpose": "说明何时出现了什么信息",
+          "necessity": "必需",
+          "necessity_reason": "通报的起点，只陈述信息出现的事实",
+          "required_facts": [
+            "信息出现或被发现的日期",
+            "信息的概括描述（不复述未经核实的内容）"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "保留占位，不替用户概括网传内容"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期】，网络出现关于【待填：信息主题】的有关信息。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-9",
+          "name": "已采取的核查动作",
+          "purpose": "说明已成立的调查机制",
+          "necessity": "必需",
+          "necessity_reason": "这一段是事实待查阶段唯一可以确认的实质内容",
+          "required_facts": [
+            "是否成立专班或调查组及其组成",
+            "是否向上级报告、是否配合公安机关"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "用户未确认已成立调查机制时追问，不得自动写入"
+          },
+          "expression_examples": [
+            {
+              "text": "学校高度重视，第一时间成立工作专班，全面深入开展调查核实。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-19-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-10",
+          "name": "临时性措施",
+          "purpose": "说明对涉事人员采取的临时措施",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当已对涉事人员采取暂停工作等措施并经用户确认时使用",
+          "required_facts": [
+            "临时措施的种类",
+            "作出时间"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有已实施的临时措施时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已暂停涉事人员的【待填：已实施的临时措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-11",
+          "name": "调查原则与后续通报",
+          "purpose": "表明不回避的态度并说明将依据结果处理",
+          "necessity": "必需",
+          "necessity_reason": "来源单位通报的固定组成；不承诺具体日期",
+          "required_facts": [
+            "后续通报的安排（如已确定）"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "通报时间未确定时只写将根据调查结果进一步通报，不写日期"
+          },
+          "expression_examples": [
+            {
+              "text": "针对反映问题，学校将本着不回避、不遮掩的态度，依据调查结果严肃处理，相关情况将另行通报。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-12",
+          "name": "对未核实信息的提示",
+          "purpose": "提醒公众以官方通报为准",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当存在明显不实的网传信息且有核查依据时使用",
+          "required_facts": [
+            "已被核实为不实的具体说法"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无法确认网传信息不实时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "经核实，【待填：已核实不实的说法】与事实不符。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-13",
+          "name": "接受监督",
+          "purpose": "感谢监督",
+          "necessity": "可选",
+          "necessity_reason": "常见结尾",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "可直接使用通用表述"
+          },
+          "expression_examples": [
+            {
+              "text": "真诚感谢社会各界的监督。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-19-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-19-S1",
+          "note": "首次情况通报全文（OCR可读）：信息出现、成立专班、不回避不遮掩、依据结果追责、感谢监督。"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-30-S1",
+          "note": "第一次情况通报的内容要点：确认事实、暂停涉事教师工作、根据调查结果进一步处理（截图乱码，仅参考要点）。"
+        },
+        {
+          "source_id": "SRC-28-P3",
+          "note": "对事实未清的事件，应先明确工作进展，不预判结果。"
+        }
+      ],
+      "must_not_infer": [
+        "调查结论",
+        "当事人的责任",
+        "处分种类",
+        "通报的具体日期",
+        "临时措施（未确认时）"
+      ],
+      "user_must_fill": [
+        "信息出现日期和主题",
+        "已采取的核查动作",
+        "临时措施（如适用）",
+        "后续通报安排",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-19-S1",
+        "SRC-30-S1",
+        "SRC-28-P3",
+        "SRC-26-P2"
+      ],
+      "case_ids": [
+        "CASE-19",
+        "CASE-30",
+        "CASE-28"
+      ],
+      "related_rule_ids": [
+        "R-C-1",
+        "R-C-4",
+        "R-C-2",
+        "R-C-5"
+      ],
+      "gaps": [
+        "来源单位的启示指出当事人在首次通报后自行对媒体发声导致二次升温；统一内部口径属于内部措施，不在本模板中体现。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-3",
+      "name": "学生或教职工个人行为的调查结论与处理结果通报",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C5",
+        "C3",
+        "C4"
+      ],
+      "doc_purposes": [
+        "结果通报"
+      ],
+      "fact_stages": [
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "问责处理",
+        "立场态度"
+      ],
+      "applicable_when": [
+        "调查已经完成，处理决定已经作出并完成告知程序",
+        "需要对外公布对个人行为的认定结果和处理决定",
+        "通报以学校或相关部门名义发布"
+      ],
+      "not_applicable_when": [
+        "调查尚未完成（改用TPL-C-2）",
+        "处理决定尚未作出或尚未告知当事人",
+        "行为性质尚未被有权主体认定，文稿却需要对其定性"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-14",
+          "name": "结论开篇",
+          "purpose": "交代行为发生的时间、场合和人员范围",
+          "necessity": "必需",
+          "necessity_reason": "结果通报需要先给出已认定的事实框架",
+          "required_facts": [
+            "行为发生的日期和场合",
+            "行为人在校身份的概括表述（不写姓名）"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "保留占位，不补写行为细节"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期】，我校【待填：身份范围】学生【待填：已认定的行为概括】。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-27-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-15",
+          "name": "已查明的行为",
+          "purpose": "写明调查认定的行为，限于已认定的事实",
+          "necessity": "必需",
+          "necessity_reason": "认定事实是处分的前提；描述应克制并脱敏",
+          "required_facts": [
+            "调查认定的行为内容",
+            "调查主体"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "没有调查结论时不生成该段"
+          },
+          "expression_examples": [
+            {
+              "text": "经调查，【待填：调查认定的行为】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-16",
+          "name": "依据与处理决定",
+          "purpose": "写明处分依据、处分种类和程序状态",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当处理决定已作出并告知本人时使用；须与程序进度一致",
+          "required_facts": [
+            "处分所依据的规定名称",
+            "处分种类",
+            "是否已告知本人",
+            "公安等机关的处理结果（如有且可引用）"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "处分未作出时不生成，也不写拟处分内容"
+          },
+          "expression_examples": [
+            {
+              "text": "根据【待填：规定名称】，经研究决定，给予其【待填：处分种类】处分，并依规取消相关表彰、奖励及其他权益的申请资格。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-27-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-17",
+          "name": "对不实信息的澄清",
+          "purpose": "针对网传不实情节作澄清",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当有核查依据且用户确认时使用",
+          "required_facts": [
+            "已核实不实的网传说法",
+            "核实方式"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有核实依据时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "经核查，不存在网传【待填：已核实不实的说法】的情况。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-18",
+          "name": "对当事人的教育与关怀",
+          "purpose": "说明对当事人的教育引导和后续关注",
+          "necessity": "可选",
+          "necessity_reason": "来源单位强调教育引导与人文关怀；不披露隐私细节",
+          "required_facts": [
+            "已开展的教育或关怀措施（概括）"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "没有已实施措施时不写"
+          },
+          "expression_examples": [
+            {
+              "text": "学校将持续做好对当事人的教育引导和关心帮助。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-19",
+          "name": "立场与警示",
+          "purpose": "表明学校对同类行为的原则立场",
+          "necessity": "可选",
+          "necessity_reason": "面向师生公众的原则表态，不针对个案作超出认定的道德定性",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "只保留原则性表述"
+          },
+          "expression_examples": [
+            {
+              "text": "学校将始终坚持【待填：原则】，依据事实对违反校规校纪的行为严肃处理。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-C-20",
+          "name": "隐私保护与停止传播请求",
+          "purpose": "请求公众不传播当事人个人信息、不进行网络暴力",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当出现当事人隐私被曝光或遭受网暴的情况时使用",
+          "required_facts": [
+            "是否存在隐私曝光或网暴情况"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "不存在相关情况时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "我们呼吁社会各界尊重和保护当事人及其家人的个人隐私，不传播未经核实的信息，不对相关人员施加网络暴力。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-27-S1",
+          "note": "违纪情况通报的段落顺序：概括事实、认定依据、处分决定及附带后果、警示语；全程不点名。"
+        },
+        {
+          "source_id": "SRC-26-S2",
+          "note": "声明结构：行为定性、慰问教师并配合调查、公安处理结果、依校纪作出处分（已告知本人）、原则表态。OCR失真，仅参考结构。"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-30-S2",
+          "note": "第二次情况通报：补充原因并澄清网传不实情节（截图乱码，仅参考要点）。"
+        },
+        {
+          "source_id": "SRC-26-P2",
+          "note": "在完成处分告知程序后再发布声明；就事论事，不泄露个人隐私。"
+        }
+      ],
+      "must_not_infer": [
+        "处分种类",
+        "公安等机关的处理结果",
+        "行为定性",
+        "处分生效日期",
+        "当事人姓名及身份背景",
+        "当事人的心理或健康评估信息"
+      ],
+      "user_must_fill": [
+        "行为发生的时间和场合",
+        "调查认定的行为",
+        "处分依据和种类",
+        "是否已告知本人",
+        "需澄清的网传信息（如适用）",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-27-S1",
+        "SRC-26-S2",
+        "SRC-30-S2",
+        "SRC-26-P2"
+      ],
+      "case_ids": [
+        "CASE-27",
+        "CASE-26",
+        "CASE-30"
+      ],
+      "related_rule_ids": [
+        "R-C-1",
+        "R-C-3",
+        "R-C-4",
+        "R-C-5",
+        "R-C-6"
+      ],
+      "gaps": [
+        "CASE-26和CASE-30的文稿截图OCR严重失真，表达示例仅取CASE-27通报中可辨认的结构。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-4",
+      "name": "涉事者与学校关系的身份澄清说明",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C5"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "澄清纠错"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "response_focus": [
+        "澄清说明",
+        "已确认事实",
+        "立场态度"
+      ],
+      "applicable_when": [
+        "网传涉事者身份与学校有关联，学校已核实其实际身份",
+        "需要在不否认关联的前提下说明其当前状态",
+        "涉事行为发生在校外或与学校教学管理无直接关系"
+      ],
+      "not_applicable_when": [
+        "学校尚未核实涉事者身份",
+        "涉事者是在校学生且行为发生在校内（应结合TPL-C-2、TPL-C-3）",
+        "文稿目的是否认任何关联以撇清责任"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-21",
+          "name": "关注确认",
+          "purpose": "说明学校关注到网传反映的情况",
+          "necessity": "必需",
+          "necessity_reason": "来源单位说明的开头，使用“网传反映”而不直接认定行为",
+          "required_facts": [
+            "网传信息的概括"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "保留占位"
+          },
+          "expression_examples": [
+            {
+              "text": "我们关注到网传反映【待填：网传事项】的情况。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-29-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-22",
+          "name": "核查动作",
+          "purpose": "说明学校第一时间进行了核查",
+          "necessity": "必需",
+          "necessity_reason": "澄清的可信度来自核查",
+          "required_facts": [
+            "核查方式和完成情况"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "未实际核查时不写已核查"
+          },
+          "expression_examples": [
+            {
+              "text": "学院第一时间进行了核查。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-29-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-23",
+          "name": "身份界定",
+          "purpose": "准确说明涉事者与学校的关系及起止时间",
+          "necessity": "必需",
+          "necessity_reason": "来源单位归纳的回应三要素之一",
+          "required_facts": [
+            "涉事者的身份类型（在校生、结业生、毕业生等）",
+            "在校起止时间",
+            "当前状态"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "身份或起止时间未确认时追问，不得推测"
+          },
+          "expression_examples": [
+            {
+              "text": "其中一名涉事人员于【待填：起止年份】在我院【待填：培养项目】学习，目前已【待填：结业/毕业离校等状态】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-24",
+          "name": "不回避关联与责任态度",
+          "purpose": "表明学校不否定与其曾经的培养关系，将加强教育引导",
+          "necessity": "必需",
+          "necessity_reason": "来源单位明确要求避免撇清关系的措辞",
+          "required_facts": [
+            "学校拟强化的教育管理举措（已确定）"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "只写加强教育引导的原则，不编造具体项目"
+          },
+          "expression_examples": [
+            {
+              "text": "学院将进一步加强学生的教育和引导。",
+              "origin": "原文改写(整理者参考所引原文改写或加入占位，非逐字)",
+              "source_id": "SRC-29-S1",
+              "origin_note": "与所引 OCR 原文不完全逐字一致，不得作为原文引用使用"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-25",
+          "name": "价值表态",
+          "purpose": "对失德行为表明态度",
+          "necessity": "可选",
+          "necessity_reason": "来源单位提到今后可增加谴责失德行为的表态；前提是行为已有公认的事实基础",
+          "required_facts": [
+            "学校是否决定就此表态"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "用户未确认时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "我们倡导每一位与学校有关联的人员【待填：学校希望强调的价值】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-26",
+          "name": "对网传身份信息的澄清",
+          "purpose": "逐一说明与事实不符的网传身份说法",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当有核查依据时使用",
+          "required_facts": [
+            "已核实不实的身份说法"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无核实依据时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "网传涉事人员“【待填：已核实不实的说法】”与事实不符。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-C-27",
+          "name": "隐私保护请求",
+          "purpose": "请求不传播当事人及无关人员个人信息",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当出现隐私曝光或网暴时使用",
+          "required_facts": [
+            "是否存在隐私曝光情况"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "不存在时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "请公众不传播当事人个人信息，避免对相关人员造成二次伤害。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-29-S1",
+          "note": "情况说明全文很短：关注确认、第一时间核查、身份及起止时间、加强教育引导。OCR失真，仅参考结构。"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-29-P2",
+          "note": "回应三要素：明确身份（预科结业生、非在校）、不否定与学校的关系、展现责任态度；避免撇清关系的措辞。"
+        },
+        {
+          "source_id": "SRC-26-S1",
+          "note": "关联高校对录取传闻的回应方式：说明当前所处环节和依据的规定（书中转述）。"
+        }
+      ],
+      "must_not_infer": [
+        "涉事者的身份和在校时间",
+        "学校对行为的认定",
+        "具体教育管理项目",
+        "涉事者姓名"
+      ],
+      "user_must_fill": [
+        "网传事项",
+        "核查完成情况",
+        "涉事者身份和在校起止时间",
+        "需澄清的网传身份说法（如适用）",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-29-S1",
+        "SRC-29-P2",
+        "SRC-26-S1",
+        "SRC-29-P3"
+      ],
+      "case_ids": [
+        "CASE-29",
+        "CASE-26"
+      ],
+      "related_rule_ids": [
+        "R-C-3",
+        "R-C-2",
+        "R-C-6",
+        "R-C-5"
+      ],
+      "gaps": [
+        "说明截图OCR失真，表达示例中的原文引用需对照原PDF。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-5",
+      "name": "设施与服务整改说明（住宿、后勤条件问题）",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C4"
+      ],
+      "doc_purposes": [
+        "致歉整改",
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "整改措施",
+        "后续承诺",
+        "已确认事实"
+      ],
+      "applicable_when": [
+        "学生集中反映宿舍、食堂等硬件或服务条件问题",
+        "学校已实施部分改善并可能有后续计划",
+        "说明面向学生或公众发布"
+      ],
+      "not_applicable_when": [
+        "问题原因尚未查明（先使用TPL-C-2）",
+        "学校尚未采取任何改善措施",
+        "问题涉及人身安全伤害（按学生安全类规则处理）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-28",
+          "name": "问题确认",
+          "purpose": "确认学生反映的问题并表明重视",
+          "necessity": "必需",
+          "necessity_reason": "先承认问题，再谈措施",
+          "required_facts": [
+            "学生集中反映的问题"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "保留占位"
+          },
+          "expression_examples": [
+            {
+              "text": "近期，我们注意到同学们对【待填：设施或服务问题】的反映，学校对此高度重视。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-29",
+          "name": "已完成的改善",
+          "purpose": "列出已完成的维修和改善项目",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当已有完成的改善项目时使用",
+          "required_facts": [
+            "已完成的维修项目清单"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有已完成项目时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "目前，学校已完成【待填：已完成的维修改善项目】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-30",
+          "name": "整改计划与时间节点",
+          "purpose": "说明后续改造计划和时间",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当计划和时间已经学校批准时使用",
+          "required_facts": [
+            "改造计划内容",
+            "经批准的时间节点"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "时间未经批准时只写计划不写日期"
+          },
+          "expression_examples": [
+            {
+              "text": "学校计划于【待填：经批准的时间节点】完成【待填：改造计划】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-31",
+          "name": "进度告知与参与渠道",
+          "purpose": "说明如何向学生告知进度、如何收集意见",
+          "necessity": "可选",
+          "necessity_reason": "来源单位强调保障学生知情权和参与",
+          "required_facts": [
+            "进度告知方式",
+            "意见反馈渠道"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "没有既定渠道时不编造"
+          },
+          "expression_examples": [
+            {
+              "text": "学校将通过【待填：告知渠道】及时向同学们公布改造计划和进度。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-32",
+          "name": "安全隐患排查说明",
+          "purpose": "说明对消防、用电等隐患的排查情况",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当确已开展排查并经确认时使用",
+          "required_facts": [
+            "排查范围和结果"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未开展排查时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已对【待填：排查范围】完成安全排查，【待填：排查结果】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-17-P2",
+          "note": "做法：明确维修响应时限、动工时间和全覆盖目标，并把改造计划和进度告知学生（无文稿原文）。"
+        },
+        {
+          "source_id": "SRC-20-P2",
+          "note": "做法：对搬迁学生解释现实困难和正在采取的改进步骤，列出暑期修缮项目（无文稿原文）。"
+        },
+        {
+          "source_id": "SRC-20-P3",
+          "note": "学生代表参与改造方案讨论、施工监督和验收；一站式报修与直通渠道。"
+        }
+      ],
+      "must_not_infer": [
+        "改造完成时间",
+        "改造经费",
+        "未批准的项目",
+        "问题原因的认定"
+      ],
+      "user_must_fill": [
+        "学生反映的问题",
+        "已完成的改善",
+        "经批准的改造计划和时间节点",
+        "进度告知渠道",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-17-P2",
+        "SRC-17-P3",
+        "SRC-20-P2",
+        "SRC-20-P3"
+      ],
+      "case_ids": [
+        "CASE-17",
+        "CASE-20"
+      ],
+      "related_rule_ids": [
+        "R-C-8",
+        "R-C-9"
+      ],
+      "gaps": [
+        "本类没有对外声明原文，全部段落模块为整理者依据来源单位记载的做法编写，只有结构参考。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-6",
+      "name": "校园管理政策或规定调整的解释说明",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C4"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "澄清纠错"
+      ],
+      "fact_stages": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "澄清说明",
+        "已确认事实"
+      ],
+      "applicable_when": [
+        "学校出台或调整管理规定，师生质疑其必要性、依据或执行节奏",
+        "学校需要解释政策的依据、调研过程和执行安排"
+      ],
+      "not_applicable_when": [
+        "学校尚未确定政策内容或执行时间",
+        "文稿目的是宣布新的管理规定本身（那是管理通知，不是回应）",
+        "事件涉及个人行为（改用TPL-C-3、TPL-C-4）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-33",
+          "name": "政策依据",
+          "purpose": "说明制定规定所依据的上级文件和规定",
+          "necessity": "必需",
+          "necessity_reason": "书中风险分析指出学生质疑政策依据是否适用校园",
+          "required_facts": [
+            "依据文件的准确名称",
+            "适用说明"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "依据文件名称必须由用户提供并核对，不得推测"
+          },
+          "expression_examples": [
+            {
+              "text": "本次管理调整依据【待填：经核对的文件名称及条款】制定。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-34",
+          "name": "调研与意见征求过程",
+          "purpose": "说明政策制定前的调研和意见征集",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当确已开展时使用",
+          "required_facts": [
+            "调研范围",
+            "意见征求形式"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未开展时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "政策制定前，学校通过【待填：调研或意见征求形式】了解了【待填：参与范围】的意见。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-35",
+          "name": "执行安排与过渡期",
+          "purpose": "写明生效日期和过渡安排",
+          "necessity": "必需",
+          "necessity_reason": "学生对政策节奏的质疑需要用具体安排回答",
+          "required_facts": [
+            "生效日期",
+            "过渡期安排"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "生效日期未确定时追问"
+          },
+          "expression_examples": [
+            {
+              "text": "本规定自【待填：生效日期】起执行。在此之前，【待填：过渡期安排】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-36",
+          "name": "配套保障与替代方案",
+          "purpose": "说明为受影响师生提供的配套措施",
+          "necessity": "必需",
+          "necessity_reason": "来源单位的做法是通过配套措施推动政策落地",
+          "required_facts": [
+            "已提供的配套措施"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "没有配套措施时如实说明，不编造"
+          },
+          "expression_examples": [
+            {
+              "text": "为方便师生，学校已【待填：已提供的配套措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-37",
+          "name": "意见反馈渠道",
+          "purpose": "告知师生可以通过哪些渠道继续反映意见",
+          "necessity": "必需",
+          "necessity_reason": "来源单位强调常态化沟通渠道",
+          "required_facts": [
+            "反馈渠道名称"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "渠道名称需用户确认"
+          },
+          "expression_examples": [
+            {
+              "text": "师生可通过【待填：反馈渠道】继续提出意见和建议，学校将及时研究回应。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-38",
+          "name": "政策调整说明",
+          "purpose": "说明经评估后对政策作出的调整",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当政策确已调整时使用",
+          "required_facts": [
+            "调整的内容",
+            "调整后的执行时间"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "政策未调整时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "在充分听取意见的基础上，学校决定【待填：已确定的调整内容】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-21-S1",
+          "note": "管理通知中写明办牌时间和禁行起始日期的写法（仅为通知片段）。"
+        },
+        {
+          "source_id": "SRC-21-P2",
+          "note": "政策发布后多部门通过多种渠道解读政策、出台配套办理政策的做法（无回应原文）。"
+        },
+        {
+          "source_id": "SRC-21-P3",
+          "note": "涉及学生核心利益的决策应提前公示调研数据等关键信息、公开修订动态。"
+        },
+        {
+          "source_id": "SRC-25-P1",
+          "note": "专家提示：原本惯例而为的管理操作也有舆情风险，国际对比易激化矛盾。"
+        }
+      ],
+      "must_not_infer": [
+        "依据文件的名称和条款",
+        "生效日期",
+        "政策是否调整",
+        "调研数据"
+      ],
+      "user_must_fill": [
+        "规定的名称和内容",
+        "依据文件",
+        "生效日期和过渡安排",
+        "配套措施",
+        "反馈渠道",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-21-S1",
+        "SRC-21-P2",
+        "SRC-21-P3",
+        "SRC-25-P1"
+      ],
+      "case_ids": [
+        "CASE-21",
+        "CASE-17"
+      ],
+      "related_rule_ids": [
+        "R-C-9",
+        "R-C-8",
+        "R-C-1"
+      ],
+      "gaps": [
+        "本类没有回应文稿原文，仅有管理通知片段和来源单位概述，段落模块为整理者编写。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-7",
+      "name": "文案与信息发布差错的纠错说明",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C4"
+      ],
+      "doc_purposes": [
+        "澄清纠错",
+        "情况说明"
+      ],
+      "fact_stages": [
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "整改措施",
+        "澄清说明"
+      ],
+      "applicable_when": [
+        "学校发布的标语、通知、公示等出现错字或内容错误",
+        "差错已更正或撤除",
+        "需要说明差错原因和审核环节的整改"
+      ],
+      "not_applicable_when": [
+        "差错尚未核实（先核实再发文）",
+        "差错内容涉及需保密的信息"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-39",
+          "name": "差错确认",
+          "purpose": "写明哪份材料、错在何处、正确内容是什么",
+          "necessity": "必需",
+          "necessity_reason": "纠错说明首先要把正确内容讲清楚",
+          "required_facts": [
+            "材料名称",
+            "错误内容",
+            "正确内容"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "正确内容必须由用户确认"
+          },
+          "expression_examples": [
+            {
+              "text": "经核实，学校【待填：材料名称】中【待填：错误内容】有误，正确内容应为“【待填：正确内容】”。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-40",
+          "name": "更正与撤除情况",
+          "purpose": "说明何时发现、何时撤除和更换",
+          "necessity": "必需",
+          "necessity_reason": "书中两起差错的处置都是发现后当日撤除更换",
+          "required_facts": [
+            "发现时间",
+            "撤除和更换的完成时间"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "保留占位"
+          },
+          "expression_examples": [
+            {
+              "text": "工作人员于【待填：时间】发现后，已于【待填：时间】撤除相关内容并完成更换。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-41",
+          "name": "致歉",
+          "purpose": "对差错造成的影响致歉",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当学校决定致歉时使用",
+          "required_facts": [
+            "是否致歉"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "用户未确认时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "对由此造成的影响，我们深表歉意。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-42",
+          "name": "原因说明",
+          "purpose": "说明差错产生的审核环节原因",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当原因已查明时使用",
+          "required_facts": [
+            "已查明的原因"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "原因未查明时追问，不推测"
+          },
+          "expression_examples": [
+            {
+              "text": "经核查，此次差错系【待填：已查明的原因】所致。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-43",
+          "name": "审核流程整改",
+          "purpose": "说明对审核流程的整改措施",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当整改措施已确定时使用",
+          "required_facts": [
+            "已确定的审核整改措施"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "没有已确定的措施时不编造"
+          },
+          "expression_examples": [
+            {
+              "text": "学校将严格执行【待填：审核制度】，对【待填：排查范围】进行全面排查。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-44",
+          "name": "对网传其他差错的澄清",
+          "purpose": "说明对网传其他差错图片的核实结果",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当已逐一核实并经用户确认时使用",
+          "required_facts": [
+            "网传其他差错的核实结果",
+            "核实主体"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未核实或无法确认核实情况时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "对于网传的【待填：其他疑似差错】，经逐一核实，【待填：核实结果】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-22",
+          "note": "两起差错的处置过程：发现时间、撤除和更换时间；网传疑似错字图片经核实为不实（核实主体未写明）。"
+        },
+        {
+          "source_id": "SRC-22-P3",
+          "note": "严格执行“三审三校”，明确师生反映问题的渠道。"
+        },
+        {
+          "source_id": "SRC-18-S1",
+          "note": "“现已整改取消”这类已完成整改的简短写法。"
+        }
+      ],
+      "must_not_infer": [
+        "差错原因",
+        "审核责任人的处理",
+        "网传其他差错的核实结论",
+        "致歉"
+      ],
+      "user_must_fill": [
+        "出错的材料及正确内容",
+        "发现和更正时间",
+        "差错原因（如已查明）",
+        "审核整改措施（如已确定）",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-22",
+        "SRC-22-P1",
+        "SRC-22-P3",
+        "SRC-18-S1"
+      ],
+      "case_ids": [
+        "CASE-22",
+        "CASE-18"
+      ],
+      "related_rule_ids": [
+        "R-C-6",
+        "R-C-8",
+        "R-C-7"
+      ],
+      "gaps": [
+        "书中没有纠错说明的原文；来源单位记载曾草拟回应稿但未说明是否发布。"
+      ]
+    },
+    {
+      "template_id": "TPL-C-8",
+      "name": "悼念慰问文稿（学生遇难讣告）",
+      "kind": "template",
+      "basis": "analyst_derived",
+      "event_categories": [
+        "C4",
+        "C6"
+      ],
+      "doc_purposes": [
+        "悼念慰问"
+      ],
+      "fact_stages": [
+        "F4"
+      ],
+      "response_focus": [
+        "悼念慰问"
+      ],
+      "applicable_when": [
+        "学校学生遭遇不幸，学校决定发布讣告或悼念声明",
+        "已确认可以披露的信息范围（一般需家属同意）"
+      ],
+      "not_applicable_when": [
+        "遇难者的身份或家属意愿尚未确认",
+        "事故责任尚未认定，而文稿需要涉及事故原因或责任",
+        "文稿目的是通报事故处置进展（应另发进展通报）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-C-45",
+          "name": "标题与基本信息",
+          "purpose": "标题和经确认可披露的基本信息",
+          "necessity": "必需",
+          "necessity_reason": "基本信息决定披露范围，必须经确认",
+          "required_facts": [
+            "可披露的逝者信息范围",
+            "家属意愿"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "未确认家属意愿时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：经确认的标题】",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-C-46",
+          "name": "逝者身份与生平表述",
+          "purpose": "概括逝者身份，表述克制",
+          "necessity": "必需",
+          "necessity_reason": "来源单位记载网民质疑讣告强调荣誉有过度美化之嫌",
+          "required_facts": [
+            "逝者身份的准确表述",
+            "可使用的评价性表述"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "评价性表述须由用户提供"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：身份表述】，不幸【待填：经确认的事故表述】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-C-47",
+          "name": "哀悼与慰问",
+          "purpose": "表达哀悼并向家属慰问",
+          "necessity": "必需",
+          "necessity_reason": "悼念文稿的核心",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "使用通用哀悼表述"
+          },
+          "expression_examples": [
+            {
+              "text": "我们沉痛悼念【待填：称谓】，并向其亲属致以深切慰问。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-C-48",
+          "name": "学校的后续关怀",
+          "purpose": "说明对家属和同学的关怀举措",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当措施已实施时使用",
+          "required_facts": [
+            "已实施的关怀措施"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有已实施措施时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已安排专人【待填：已实施的关怀措施】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-C-49",
+          "name": "隐私与采访边界请求",
+          "purpose": "请求媒体和公众尊重家属隐私",
+          "necessity": "条件适用",
+          "necessity_reason": "仅当存在媒体聚焦或家属被打扰风险时使用",
+          "required_facts": [
+            "是否存在相关情况"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "不存在时不生成"
+          },
+          "expression_examples": [
+            {
+              "text": "恳请媒体和公众尊重家属的意愿和隐私，给予家属安宁。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-C-50",
+          "name": "不涉及事故认定的说明",
+          "purpose": "说明文稿不涉及事故原因和责任",
+          "necessity": "可选",
+          "necessity_reason": "来源单位记载舆论焦点曾转向事故责任追究",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "不写任何事故原因或责任内容"
+          },
+          "expression_examples": [
+            {
+              "text": "事故原因以有关方面的调查结论为准。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-24-S1",
+          "note": "讣告仅有标题“沉痛悼念”和“尊师重教，踏实勤勉”片段；无正文可参考。"
+        },
+        {
+          "source_id": "SRC-24-P1",
+          "note": "网民对讣告的三类质疑：披露时机、区别对待、过度美化。"
+        },
+        {
+          "source_id": "SRC-24-P3",
+          "note": "发布前预判“区别对待”“程序合规”“实质整改”等质疑并优化内容；向上级报告共同研判。"
+        }
+      ],
+      "must_not_infer": [
+        "事故原因和责任",
+        "遇难者姓名全称",
+        "家属意愿",
+        "悼念活动的安排",
+        "遇难者生平细节"
+      ],
+      "user_must_fill": [
+        "逝者可披露的信息",
+        "家属意愿",
+        "哀悼表述",
+        "已实施的关怀措施（如适用）",
+        "落款",
+        "日期"
+      ],
+      "source_ids": [
+        "SRC-24-S1",
+        "SRC-24-P1",
+        "SRC-24-P3"
+      ],
+      "case_ids": [
+        "CASE-24"
+      ],
+      "related_rule_ids": [
+        "R-C-10",
+        "R-C-5"
+      ],
+      "gaps": [
+        "书中没有讣告正文，全部段落模块为整理者依据风险分析和工作启示编写；发布前应经上级部门共同研判（来源单位建议）。"
+      ]
+    },
+    {
+      "template_id": "TPL-D-1",
+      "name": "校园恶性伤害/学生伤亡事件的首发权威通报",
+      "kind": "template",
+      "basis": "依据 CASE-33 首发报道与警情通报的内容概述（SRC-33-S1、SRC-33-S2、SRC-33-P3）及 CASE-34 通报中的慰问句归纳；无通报原文，属结构参考。",
+      "event_categories": [
+        "C6"
+      ],
+      "doc_purposes": [
+        "情况说明",
+        "进展通报"
+      ],
+      "fact_stages": [
+        "F1",
+        "F2"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "处置措施",
+        "调查安排",
+        "悼念慰问",
+        "对公众的请求"
+      ],
+      "applicable_when": [
+        "校园内或与学校直接相关的伤害事件已造成学生伤亡",
+        "时间、地点、事件性质、伤亡初步情况已由现场处置方确认",
+        "发布主体为公安机关，或经公安机关确认可以发布的学校、教育行政部门",
+        "嫌疑人已被控制或案件已在侦办"
+      ],
+      "not_applicable_when": [
+        "伤亡数字尚未核实（只能写“正在核实”）",
+        "学校未经确认擅自发布案件细节、嫌疑人身份或动机（案件信息由公安机关发布）",
+        "已进入调查结论阶段（改用 TPL-D-2）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-D-1-1",
+          "name": "事件基本事实",
+          "purpose": "告知时间、地点、事件性质与截至某一时刻的伤亡情况",
+          "necessity": "必需",
+          "necessity_reason": "首发阶段公众最关心发生了什么、伤亡如何",
+          "required_facts": [
+            "发生时间",
+            "地点",
+            "事件性质",
+            "截至某一时点的伤亡情况"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "缺少伤亡数字时不能生成该段的具体数字，可暂写“伤亡情况正在核实”"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期时间】，【待填：地点】发生一起【待填：经确认的事件性质】，致【待填：截至×时的伤亡情况】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-33-S1"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-D-1-2",
+          "name": "嫌疑人控制与案件办理情况",
+          "purpose": "回应“行凶者是谁、是否被抓”的关切",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：嫌疑人确已被控制，且发布主体有权发布案件信息",
+          "required_facts": [
+            "嫌疑人是否已被控制",
+            "案件办理阶段"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "嫌疑人未归案或无权发布时不写"
+          },
+          "expression_examples": [
+            {
+              "text": "犯罪嫌疑人已被【待填：控制/抓获】，案件正在进一步侦办中。",
+              "origin": "整理者编写",
+              "source_id": "SRC-33-S2"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-D-1-3",
+          "name": "伤员救治与现场处置",
+          "purpose": "说明已实施的救助措施",
+          "necessity": "必需",
+          "necessity_reason": "有人员受伤时必须交代救治情况",
+          "required_facts": [
+            "送医情况",
+            "已实施的救治措施"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "未确认救治情况时不得编写"
+          },
+          "expression_examples": [
+            {
+              "text": "受伤人员已送【待填：医院】救治，【待填：已实施的救治措施】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-33-P2"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-D-1-4",
+          "name": "立场态度与慰问",
+          "purpose": "表达对伤亡学生和家属的态度",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：已有人员受伤或遇难；慰问不等于承认责任，也不等于致歉",
+          "required_facts": [
+            "伤亡情况"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "无伤亡时不写"
+          },
+          "expression_examples": [
+            {
+              "text": "省教育厅对该同学的去世表示惋惜，对其家属表示慰问。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-D-1-5",
+          "name": "对公众的请求",
+          "purpose": "请公众不传播血腥画面和未经核实的信息",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：网上已出现血腥画面或明显不实信息，且发布主体决定提出请求；书中只有管控做法的记载，没有可引用的原文",
+          "required_facts": [
+            "网上传播情况"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "由用户决定是否加入"
+          },
+          "expression_examples": [
+            {
+              "text": "请广大网民【待填：发布主体确定提出的请求，如不传播现场画面、不转发未经核实的信息】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-D-1-6",
+          "name": "后续信息发布安排",
+          "purpose": "说明后续由谁、在什么情况下发布进展",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：发布主体已确定后续发布安排；不得承诺具体时限",
+          "required_facts": [
+            "后续发布主体"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "未确定时不写"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：后续发布主体】将根据【待填：案件办理/调查进展】及时通报情况。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-33-S1",
+          "note": "首发报道的标题与时间点"
+        },
+        {
+          "source_id": "SRC-33-S2",
+          "note": "警情通报的两项内容：嫌疑人已被控制、案件正在侦办"
+        },
+        {
+          "source_id": "SRC-33-P3",
+          "note": "四小时内首发、随后一小时内发警情通报的时间安排"
+        }
+      ],
+      "must_not_infer": [
+        "伤亡人数与死亡人数",
+        "嫌疑人身份、动机、背景",
+        "案件原因",
+        "伤亡学生身份",
+        "任何责任认定"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "伤亡数字及其统计时点",
+        "发布主体是否有权发布案件信息"
+      ],
+      "source_ids": [
+        "SRC-33",
+        "SRC-33-S1",
+        "SRC-33-S2",
+        "SRC-33-P3",
+        "SRC-34-S1"
+      ],
+      "case_ids": [
+        "CASE-33",
+        "CASE-34"
+      ],
+      "related_rule_ids": [
+        "R-D-3",
+        "R-D-4",
+        "R-D-6",
+        "R-D-8",
+        "R-D-10"
+      ],
+      "gaps": [
+        "书中没有首发通报原文，模块划分为整理者归纳"
+      ]
+    },
+    {
+      "template_id": "TPL-D-2",
+      "name": "学生非正常死亡事件调查情况通报",
+      "kind": "template",
+      "basis": "依据 CASE-34 吉林省教育厅《关于白城医学高等专科学校一学生死亡调查情况的通报》截图 OCR（SRC-34-S1）提炼。",
+      "event_categories": [
+        "C6"
+      ],
+      "doc_purposes": [
+        "结果通报"
+      ],
+      "fact_stages": [
+        "F3",
+        "F4"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "澄清说明",
+        "问责处理",
+        "处置措施",
+        "悼念慰问",
+        "整改措施"
+      ],
+      "applicable_when": [
+        "学生在校死亡，家属或网民对校方施救、管理责任提出质疑",
+        "已由教育行政部门或学校组织调查组完成核查，有可披露的证据类型与时间线",
+        "需要对网传焦点问题逐项给出核查结论"
+      ],
+      "not_applicable_when": [
+        "调查尚未开始或没有结论（只能用 TPL-D-1 写已确认事实与调查安排）",
+        "死因未经医疗机构或警方确认",
+        "没有逐项核查依据却想写“网传信息不实”"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-D-2-1",
+          "name": "调查缘起与调查组组成",
+          "purpose": "说明为何调查、由谁调查",
+          "necessity": "必需",
+          "necessity_reason": "核查主体是结论可信度的前提",
+          "required_facts": [
+            "网传信息概况",
+            "调查组组成单位"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "没有调查组信息不能生成结论段"
+          },
+          "expression_examples": [
+            {
+              "text": "省教育厅联合相关部门\n成立专门调查组，对网民关注热点问题展开深入调查。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-D-2-2",
+          "name": "调查方法",
+          "purpose": "写明调取了哪些证据、询问了哪些人",
+          "necessity": "必需",
+          "necessity_reason": "书中通报以证据类型支撑时间线",
+          "required_facts": [
+            "调取的材料",
+            "谈话取证对象"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "未知核查方式时只能写“正在进行调查”，不得写结论"
+          },
+          "expression_examples": [
+            {
+              "text": "经调取事发现场监控录像、医院接诊记录和急诊病历，与相关师生谈活取证\n核实，确认事发经过",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-D-2-3",
+          "name": "事发时间线",
+          "purpose": "以证据对应的精确时间点还原经过",
+          "necessity": "必需",
+          "necessity_reason": "时间线是回应“是否及时施救”等质疑的核心",
+          "required_facts": [
+            "各时间点及对应证据",
+            "急救启动时间",
+            "送医与死亡时间"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有证据支撑的时间点不得编写"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期】【待填：时分秒】，【待填：经监控等证据确认的行为】；【待填：日期时间】，经抢救无效死亡。",
+              "origin": "整理者编写",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-D-2-4",
+          "name": "网传焦点逐项核查结论",
+          "purpose": "对每个网传热点给出事实与依据",
+          "necessity": "必需",
+          "necessity_reason": "通报的目的就是回应网民关注的热点问题",
+          "required_facts": [
+            "网传说法清单",
+            "每项的核查方式与结论"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "某一项没有核查依据时不写该项结论"
+          },
+          "expression_examples": [
+            {
+              "text": "关于网传“【待填：网传说法】”。经【待填：核查方式】，【待填：核查结论及所依据的材料】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-D-2-5",
+          "name": "不利于本方的事实",
+          "purpose": "如实披露调查发现的本校人员不当行为",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：调查认定本校人员确有不当行为且已决定处理；隐瞒会削弱通报可信度",
+          "required_facts": [
+            "调查认定的事实"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有认定结论时不得编写"
+          },
+          "expression_examples": [
+            {
+              "text": "4.赵某某存在给宋某送鱼的情况。赵某某清明节放假返校后到宋菜家附近，战\n其送了1条鲶鱼和数条鲫鱼，表示是从家里带给老师的。宋某收下。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-D-2-6",
+          "name": "处理决定",
+          "purpose": "公布已作出的处理及依据",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：处理决定已作出并有制度依据；调查中不得预告处分",
+          "required_facts": [
+            "处理对象",
+            "处理内容",
+            "依据",
+            "作出决定的主体"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "处理未作出时写“将依规依纪处理”也需用户确认有此决定"
+          },
+          "expression_examples": [
+            {
+              "text": "根据调查结果，白城医学高等专科学校决定：依据《教师资格条例》等有关\n规定，撤销宋某教师资格，调离辅导员岗位。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-D-2-7",
+          "name": "慰问或致歉",
+          "purpose": "表达对逝者和家属的态度",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：慰问在有遇难者时适用；致歉只在调查认定存在应当承担责任的事实时适用，两者不能混用",
+          "required_facts": [
+            "是否存在已认定的责任事实"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "未认定责任时只能用慰问表述，不得生成致歉"
+          },
+          "expression_examples": [
+            {
+              "text": "省教育厅对该同学的去世表示惋惜，对其家属表示慰问。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "module_id": "PM-D-2-8",
+          "name": "整改方向",
+          "purpose": "说明下一步改进",
+          "necessity": "可选",
+          "necessity_reason": "有已确定的整改措施时才写",
+          "required_facts": [
+            "已确定的整改措施"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "不得编造整改计划"
+          },
+          "expression_examples": [
+            {
+              "text": "下步，将进一步加\n强师德师风建设，规范教师行为，全面提高教师队伍素质，",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-34-S1"
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-34-S1",
+          "note": "调查方法句、时间线写法、逐项编号结构、处理决定句、慰问句可保留；引用前核对 OCR 错字（谈活、急教、宋菜、贵成等）"
+        }
+      ],
+      "structure_only_references": [],
+      "must_not_infer": [
+        "死因",
+        "过错是否成立的结论性表述",
+        "处分种类",
+        "赔偿或和解金额",
+        "家属是否认可结论",
+        "整改的具体内容和完成时限"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "调查组组成",
+        "每项核查结论的证据",
+        "处理决定是否已作出"
+      ],
+      "source_ids": [
+        "SRC-34-S1",
+        "SRC-34-P2",
+        "SRC-37-P2"
+      ],
+      "case_ids": [
+        "CASE-34"
+      ],
+      "related_rule_ids": [
+        "R-D-3",
+        "R-D-5",
+        "R-D-6",
+        "R-D-7",
+        "R-D-10"
+      ],
+      "gaps": [
+        "只有一例原文，且为截图 OCR；通报未对“索要”“恶意针对”逐项下结论，模块 PM-D-2-4 的写法为整理者归纳"
+      ]
+    },
+    {
+      "template_id": "TPL-D-3",
+      "name": "校园食品安全事件的进展通报与结果通报、致歉整改",
+      "kind": "template",
+      "basis": "依据 CASE-35 两次《情况通报》（SRC-35-S1、SRC-35-S2、SRC-35-P3）及来源单位的工作启示（SRC-35-P4）提炼；第二次通报截图乱码，结果与致歉段只有结构参考。",
+      "event_categories": [
+        "C6"
+      ],
+      "doc_purposes": [
+        "进展通报",
+        "结果通报",
+        "致歉整改"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "调查安排",
+        "处置措施",
+        "问责处理",
+        "致歉",
+        "整改措施",
+        "澄清说明"
+      ],
+      "applicable_when": [
+        "学校食堂或供餐食材出现质量安全问题，已有人反映或媒体报道",
+        "监管部门已到场核查（进展通报），或联合调查组已得出结论（结果通报）",
+        "发布主体为市场监管、教育体育部门或联合调查组；学校通报只写本校已实施的事项"
+      ],
+      "not_applicable_when": [
+        "尚未到场核查就写“食材合格/不合格”的结论",
+        "检测结果未出却写检测数值",
+        "未认定问题就先行致歉或先行处分"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-D-3-1",
+          "name": "接报与到场",
+          "purpose": "写明何时接到反映、哪些部门到场",
+          "necessity": "必需",
+          "necessity_reason": "体现响应时间",
+          "required_facts": [
+            "接到反映的时间",
+            "到场部门"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "时间不清时不得编写"
+          },
+          "expression_examples": [
+            {
+              "text": "10月16日12830分许，在接到官浪区k丰\n学校食堂猪肉有异味问题反映后，官浪区市场监\n督管理局、官波区教育体育局立即赶赴现场。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-35-S1"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-D-3-2",
+          "name": "初步核查所见",
+          "purpose": "只写现场可直接确认的情况",
+          "necessity": "必需",
+          "necessity_reason": "进展阶段只能给感官、现场层面的判断",
+          "required_facts": [
+            "现场核查所见"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未到场核查不写"
+          },
+          "expression_examples": [
+            {
+              "text": "经\n初步调查，现场待加工猪肉感官气味异常",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-35-S1"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-D-3-3",
+          "name": "已采取的措施",
+          "purpose": "查封、检测、溯源、立案、停餐",
+          "necessity": "必需",
+          "necessity_reason": "公众关心孩子现在吃的是否安全、问题是否被控制",
+          "required_facts": [
+            "已实施的措施"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未实施的措施不得写"
+          },
+          "expression_examples": [
+            {
+              "text": "执法\n人员对食堂食材进行查封，并组织开展检測，说\n源工作。目前，已对涉事学校、企业立案调查，\n学校食堂已停止供餐。",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-35-S1"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-D-3-4",
+          "name": "学生健康监测与家长沟通",
+          "purpose": "回应健康影响与沟通安排",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：相关措施确已实施或已确定，须由用户确认；书中家长见面会发生在前、来源单位评价其应对不当",
+          "required_facts": [
+            "健康监测安排",
+            "沟通活动的实际时间与形式"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "不得写“已与家长充分沟通”等未发生的表述"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已【待填：已开展的健康监测/体检安排】，并于【待填：时间】以【待填：形式】与家长沟通。",
+              "origin": "整理者编写",
+              "source_id": "SRC-35-P1"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-D-3-5",
+          "name": "调查结果",
+          "purpose": "公布联合调查组查明的事实",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：调查结论已出（F4）",
+          "required_facts": [
+            "调查组组成",
+            "食材来源与检测结论",
+            "承包与采购链条核查结果"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "调查未结束不写结论"
+          },
+          "expression_examples": [
+            {
+              "text": "经【待填：联合调查组组成部门】调查，查明【待填：食材来源、检测结果等已确认事实】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-35-S2"
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-D-3-6",
+          "name": "处理与问责",
+          "purpose": "公布对学校、企业、相关人员的处理",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：处理决定已作出并有法律依据",
+          "required_facts": [
+            "处理对象",
+            "处理内容",
+            "法律依据"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "不得预告处罚"
+          },
+          "expression_examples": [
+            {
+              "text": "对【待填：对象】作出【待填：已作出的处理决定及依据】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-35-S2"
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "module_id": "PM-D-3-7",
+          "name": "致歉",
+          "purpose": "对已认定的问题致歉",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：调查已认定存在问题，且发布主体是有权致歉的责任主体；致歉写在调查结果之后",
+          "required_facts": [
+            "已认定的问题",
+            "致歉对象"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "问题未认定时不写"
+          },
+          "expression_examples": [
+            {
+              "text": "对【待填：已认定的问题】给【待填：学生、家长】带来的影响，我们深表歉意。",
+              "origin": "整理者编写",
+              "source_id": "SRC-35-S2"
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "module_id": "PM-D-3-8",
+          "name": "整改与接受监督",
+          "purpose": "说明专项排查与长效机制，感谢监督",
+          "necessity": "可选",
+          "necessity_reason": "有已部署的整改时才写",
+          "required_facts": [
+            "已部署的整改措施"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": "不得编造"
+          },
+          "expression_examples": [
+            {
+              "text": "将在【待填：范围】开展【待填：专项排查整治】，并建立【待填：工作机制】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-35"
+            }
+          ]
+        },
+        {
+          "order": 9,
+          "module_id": "PM-D-3-9",
+          "name": "对网传不实信息的澄清",
+          "purpose": "回应传播中的不实信息",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：有核查依据；写法见 TPL-D-4",
+          "required_facts": [
+            "每条网传说法的核查结论"
+          ],
+          "missing_handling": {
+            "strategy": "保留性表述",
+            "note": "没有核查依据时只写“正在核查”，不写“不实”"
+          },
+          "expression_examples": [
+            {
+              "text": "关于网传“【待填：网传说法】”，经【待填：核查主体与方式】，【待填：核查结论】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-35-P1"
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-35-S1",
+          "note": "第一次通报全文可读（含 OCR 错字），进展段可直接参考"
+        },
+        {
+          "source_id": "SRC-35-S2",
+          "note": "第二次通报仅结构参考，文字不可引用"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-35-P4",
+          "note": "来源单位：快速调查核实、针对核心问题具体回应、果断措施"
+        }
+      ],
+      "must_not_infer": [
+        "检测数值与结论",
+        "处罚金额与对象",
+        "问题发生的时间跨度",
+        "致歉的前提事实",
+        "家长是否满意"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "发布主体",
+        "检测结果是否已出",
+        "处理决定是否已作出"
+      ],
+      "source_ids": [
+        "SRC-35",
+        "SRC-35-S1",
+        "SRC-35-S2",
+        "SRC-35-P1",
+        "SRC-35-P3",
+        "SRC-35-P4"
+      ],
+      "case_ids": [
+        "CASE-35"
+      ],
+      "related_rule_ids": [
+        "R-D-2",
+        "R-D-5",
+        "R-D-6",
+        "R-D-7",
+        "R-D-8"
+      ],
+      "gaps": [
+        "第二次通报原文 OCR 严重乱码，结果、问责、致歉段没有可引用的原文"
+      ]
+    },
+    {
+      "template_id": "TPL-D-4",
+      "name": "针对不实信息的澄清通报（须有核查依据）",
+      "kind": "template",
+      "basis": "依据 CASE-38 学校《情况通报》与公安《警情通报》的文字转录（SRC-38-S3、SRC-38-S4）及截图（SRC-38-S1、SRC-38-S2）提炼。",
+      "event_categories": [
+        "C7"
+      ],
+      "doc_purposes": [
+        "澄清纠错"
+      ],
+      "fact_stages": [
+        "F3",
+        "F4"
+      ],
+      "response_focus": [
+        "澄清说明",
+        "调查安排",
+        "已确认事实",
+        "对公众的请求",
+        "立场态度"
+      ],
+      "applicable_when": [
+        "针对学校或师生个人的不实信息已在网上传播",
+        "学校已完成核查并有逐项结论，或公安机关已受理、立案、发布通报",
+        "被造谣对象或其所在单位同意公开澄清"
+      ],
+      "not_applicable_when": [
+        "只有当事方否认、没有核查过程或结论（不得称“谣言”“不实”）",
+        "公安尚未通报却想写“公安机关查明”",
+        "指控尚在调查、没有结论（只能写“已报案/正在核查”）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-D-4-1",
+          "name": "缘起与态度",
+          "purpose": "概括网传信息（不复述细节），表明重视并启动核查",
+          "necessity": "必需",
+          "necessity_reason": "交代澄清的对象和缘由",
+          "required_facts": [
+            "网传信息的概括",
+            "启动核查的事实"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "网传信息概括由用户提供，避免复述谣言细节"
+          },
+          "expression_examples": [
+            {
+              "text": "近日，网络上出现关于【待填：对象】的【待填：网传信息概括】。学校高度重视，第一时间成立工作专班开展核查。",
+              "origin": "整理者编写",
+              "source_id": "SRC-38"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-D-4-2",
+          "name": "核查主体与方式",
+          "purpose": "写明谁核查、核查了什么",
+          "necessity": "必需",
+          "necessity_reason": "结论必须有核查主体与依据支撑，当事方否认不等于谣言",
+          "required_facts": [
+            "核查主体",
+            "核查方式与材料"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "没有核查方式时只能写“经学校核查”，并提示用户补充"
+          },
+          "expression_examples": [
+            {
+              "text": "经【待填：核查主体】通过【待填：调取的材料、比对记录、访谈等核查方式】核查，",
+              "origin": "整理者编写",
+              "source_id": "SRC-38-S3"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-D-4-3",
+          "name": "逐项核查结论",
+          "purpose": "对每条网传说法给出结论",
+          "necessity": "必需",
+          "necessity_reason": "澄清的核心",
+          "required_facts": [
+            "网传说法清单",
+            "每项的结论"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "没有依据的说法不写结论，列入待核实"
+          },
+          "expression_examples": [
+            {
+              "text": "经查实，李某某同学的录取过程符合规定，\n学术成果真实有效，所获荣誉和被推荐为毕业生代表程序符合规范要\n求，其指导教师不存在师德师风问题，网传信息不属实",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-38-S3"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-D-4-4",
+          "name": "报案与公安机关处理情况",
+          "purpose": "说明报案、立案或公安机关通报的内容",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：确已报案且公安机关已受理、立案或通报；内容以公安机关通报为准",
+          "required_facts": [
+            "报案情况",
+            "公安机关处理阶段",
+            "警情通报原文"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未报案或公安未通报时不写"
+          },
+          "expression_examples": [
+            {
+              "text": "经查，涉及李某某\n的虚假信息系王某（男，23岁）为博取关注，编造事实发布于网络，\n之后被大量转发评论",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-38-S4"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-D-4-5",
+          "name": "对公众的请求",
+          "purpose": "提醒不造谣、不传谣",
+          "necessity": "可选",
+          "necessity_reason": "由发布主体决定是否加入；书中可辨的原文来自公安警情通报截图，OCR 可疑",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "營方提醒：互联网不是法外之地，「大网民应当自觉注制\n谣言信息，共同营造清歸网维空间",
+              "origin": "原文引用(OCR)",
+              "source_id": "SRC-38-S2"
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-D-4-6",
+          "name": "感谢关心",
+          "purpose": "收尾",
+          "necessity": "可选",
+          "necessity_reason": "语气需要，非事实内容",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "感谢社会各界长期以来的关心支持。",
+              "origin": "整理者编写",
+              "source_id": "SRC-38-S1"
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [
+        {
+          "source_id": "SRC-38-S3",
+          "note": "学校通报的核查结论句，可保留结构"
+        },
+        {
+          "source_id": "SRC-38-S4",
+          "note": "公安通报的事实认定句"
+        }
+      ],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-38-S1",
+          "note": "学校通报截图乱码，仅见结构"
+        },
+        {
+          "source_id": "SRC-38-S2",
+          "note": "公安通报截图，落款单位与日期可辨"
+        },
+        {
+          "source_id": "SRC-40-S1",
+          "note": "由医院宣传、纪检与校宣传部向媒体回应的方式"
+        }
+      ],
+      "must_not_infer": [
+        "核查结论",
+        "造谣者身份",
+        "公安机关是否立案或处理结果",
+        "处分结果",
+        "当事人的态度"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "核查主体与方式",
+        "每条网传说法的结论",
+        "公安是否已通报"
+      ],
+      "source_ids": [
+        "SRC-38",
+        "SRC-38-S1",
+        "SRC-38-S2",
+        "SRC-38-S3",
+        "SRC-38-S4",
+        "SRC-40-S1"
+      ],
+      "case_ids": [
+        "CASE-38",
+        "CASE-40"
+      ],
+      "related_rule_ids": [
+        "R-D-1",
+        "R-D-2",
+        "R-D-7",
+        "R-D-9",
+        "R-D-10"
+      ],
+      "gaps": [
+        "学校通报截图中核查依据部分不可读，书中未记载学校核查所用的证据"
+      ]
+    },
+    {
+      "template_id": "TPL-D-5",
+      "name": "针对冒用官方名义的澄清声明",
+      "kind": "template",
+      "basis": "依据 CASE-39 的核查过程记载（SRC-39、SRC-39-P2）、网传回应（SRC-39-S1）与整改（SRC-39-P3）归纳；书中没有书面声明原文，纯属结构参考。",
+      "event_categories": [
+        "C7"
+      ],
+      "doc_purposes": [
+        "澄清纠错",
+        "风险提示/倡议"
+      ],
+      "fact_stages": [
+        "F2",
+        "F3"
+      ],
+      "response_focus": [
+        "澄清说明",
+        "处置措施",
+        "风险提示"
+      ],
+      "applicable_when": [
+        "非学校主体以学校名义发布信息、开展调研或活动",
+        "学校已核查账号主体、发起主体或授权记录"
+      ],
+      "not_applicable_when": [
+        "尚未核查就断言“冒用”",
+        "实际为学校所属单位未经授权自行发布（属于内部管理问题，须如实说明）"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-D-5-1",
+          "name": "说明非官方发布",
+          "purpose": "明确该信息未经学校授权",
+          "necessity": "必需",
+          "necessity_reason": "声明的核心",
+          "required_facts": [
+            "账号名",
+            "信息或问卷名称",
+            "发布时间",
+            "是否获得授权"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "授权情况未经核查不得写"
+          },
+          "expression_examples": [
+            {
+              "text": "【待填：日期】，账号“【待填：账号名】”发布的《【待填：标题】》未经我校授权，非我校官方发布。",
+              "origin": "整理者编写",
+              "source_id": "SRC-39"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-D-5-2",
+          "name": "核查依据",
+          "purpose": "写明学校核查了什么",
+          "necessity": "必需",
+          "necessity_reason": "只有核查过程才能把“当事方否认”变成有依据的澄清",
+          "required_facts": [
+            "核查内容与方式"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "无核查记录时只能表述为学校声明"
+          },
+          "expression_examples": [
+            {
+              "text": "经学校核查【待填：账号所属主体、调研发起主体、授权记录等核查内容】，确认【待填：核查结论】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-39-P2"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-D-5-3",
+          "name": "风险提示",
+          "purpose": "提醒师生、家长不要参与并保护个人信息",
+          "necessity": "必需",
+          "necessity_reason": "冒用名义的信息往往涉及隐私收集",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "请广大师生、家长提高警惕，不要填写或转发相关内容，注意保护个人信息。",
+              "origin": "整理者编写",
+              "source_id": "SRC-39-P1"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-D-5-4",
+          "name": "已采取的措施",
+          "purpose": "说明报案、商请平台处置等",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：措施已实施且由用户确认；内部管控手段（限流控评、网评员）不在此列",
+          "required_facts": [
+            "已实施事项"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未实施不写"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已【待填：向公安机关报案、商请平台处置等已实施事项】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-39"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-D-5-5",
+          "name": "整改",
+          "purpose": "说明对校内非官方账号的排查与管理",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：排查整改已开展；舆论焦点会从“事件本身”转向“监管责任”，仅有澄清不够",
+          "required_facts": [
+            "已开展的排查整改"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未开展不写"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已对校内各类非官方账号开展排查，【待填：已开展的管理措施】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-39-P3"
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-D-5-6",
+          "name": "官方信息渠道",
+          "purpose": "告知以哪些渠道发布的信息为准",
+          "necessity": "可选",
+          "necessity_reason": "有助于防止再次被冒用",
+          "required_facts": [
+            "官方渠道"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "学校信息以【待填：官方渠道】发布为准。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-39-S1",
+          "note": "书中唯一记载的对外回应：说明调研“非官方行为”"
+        },
+        {
+          "source_id": "SRC-39-P2",
+          "note": "核查方式：线上核查账号与发起主体，线下走访，交叉验证"
+        },
+        {
+          "source_id": "SRC-39-P3",
+          "note": "非官方账号排查与备案管理"
+        }
+      ],
+      "must_not_infer": [
+        "账号运营者身份",
+        "是否报案及其结果",
+        "问卷推送范围",
+        "是否发生信息泄露",
+        "对账号运营者的处理"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "账号名与信息名称",
+        "核查内容",
+        "已实施措施"
+      ],
+      "source_ids": [
+        "SRC-39",
+        "SRC-39-S1",
+        "SRC-39-P1",
+        "SRC-39-P2",
+        "SRC-39-P3",
+        "SRC-39-P4"
+      ],
+      "case_ids": [
+        "CASE-39"
+      ],
+      "related_rule_ids": [
+        "R-D-1",
+        "R-D-2",
+        "R-D-7",
+        "R-D-8"
+      ],
+      "gaps": [
+        "没有书面声明原文"
+      ]
+    },
+    {
+      "template_id": "TPL-D-6",
+      "name": "风险提示/倡议类文稿（校园流行危险游戏、不良兴趣爱好）",
+      "kind": "template",
+      "basis": "依据 KI-44、KI-42 的现象描述、CASE-36 工作人员回应的内容（SRC-36-S1）与 KI-45 的疏导观点归纳；C8 在本分片为 case_reference_only，本模板不是事件通报。",
+      "event_categories": [
+        "C8",
+        "C6"
+      ],
+      "doc_purposes": [
+        "风险提示/倡议"
+      ],
+      "fact_stages": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "response_focus": [
+        "已确认事实",
+        "处置措施",
+        "对公众的请求",
+        "求助/联系方式",
+        "后续承诺"
+      ],
+      "applicable_when": [
+        "面向家长、学生提示某类危险游戏、玩具或行为的风险",
+        "文稿背景可引用全国或他地的现象与数据，本校情况另有核查依据或明确说明“暂未发现”"
+      ],
+      "not_applicable_when": [
+        "本校已发生具体伤亡事件、需要回应处置情况（改用 TPL-D-1 或 TPL-D-2）",
+        "把外地或全国现象写成本校事实"
+      ],
+      "paragraphs": [
+        {
+          "order": 1,
+          "module_id": "PM-D-6-1",
+          "name": "背景与现象",
+          "purpose": "说明现象及其来源，区分全国情况与本校情况",
+          "necessity": "必需",
+          "necessity_reason": "背景段",
+          "required_facts": [
+            "现象描述与来源",
+            "本校核查情况"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "本校情况未经核查时只能写现象背景，不得写本校情况"
+          },
+          "expression_examples": [
+            {
+              "text": "近期，【待填：地区/平台】出现【待填：现象描述及来源】。经排查，我校【待填：经核查的本校情况；未发现时写明核查范围】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-44-P1"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "module_id": "PM-D-6-2",
+          "name": "危害说明",
+          "purpose": "说明风险",
+          "necessity": "必需",
+          "necessity_reason": "提示的核心",
+          "required_facts": [
+            "有依据的危害说明"
+          ],
+          "missing_handling": {
+            "strategy": "追问",
+            "note": "不得夸大或编造危害"
+          },
+          "expression_examples": [
+            {
+              "text": "该游戏通过【待填：机制】，可能造成【待填：有依据的危害】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-36-P1"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "module_id": "PM-D-6-3",
+          "name": "本校已开展的工作",
+          "purpose": "说明排查与教育措施",
+          "necessity": "条件适用",
+          "necessity_reason": "条件：措施已实施并由用户确认",
+          "required_facts": [
+            "已开展的措施"
+          ],
+          "missing_handling": {
+            "strategy": "暂不生成该段",
+            "note": "未实施不写"
+          },
+          "expression_examples": [
+            {
+              "text": "学校已要求【待填：范围】开展排查，目前【待填：排查结果】，并部署加强【待填：生命安全教育等】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-36-S1"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "module_id": "PM-D-6-4",
+          "name": "给家长和学生的建议",
+          "purpose": "可操作的提醒",
+          "necessity": "必需",
+          "necessity_reason": "倡议类文稿的落点",
+          "required_facts": [],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "请家长【待填：具体建议，如关注孩子动向、发现情况及时告知学校】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-44-P4"
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "module_id": "PM-D-6-5",
+          "name": "求助/联系方式",
+          "purpose": "提供反映渠道",
+          "necessity": "可选",
+          "necessity_reason": "有确定的联系渠道时才写",
+          "required_facts": [
+            "联系部门与方式"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "如有相关情况，请联系【待填：部门、联系方式】。",
+              "origin": "整理者编写",
+              "source_id": null
+            }
+          ]
+        },
+        {
+          "order": 6,
+          "module_id": "PM-D-6-6",
+          "name": "结尾：疏导与替代活动",
+          "purpose": "从“堵”转向疏导",
+          "necessity": "可选",
+          "necessity_reason": "有已确定的安排时才写；属专家观点的方向",
+          "required_facts": [
+            "已确定的活动安排"
+          ],
+          "missing_handling": {
+            "strategy": "留空",
+            "note": ""
+          },
+          "expression_examples": [
+            {
+              "text": "学校将【待填：已确定的替代性活动安排】。",
+              "origin": "整理者编写",
+              "source_id": "SRC-45-P2"
+            }
+          ]
+        }
+      ],
+      "retainable_originals": [],
+      "structure_only_references": [
+        {
+          "source_id": "SRC-44-P1",
+          "note": "各类游戏的现象描述与媒体观点"
+        },
+        {
+          "source_id": "SRC-42-P4",
+          "note": "校园安全教育与预案的一般要求"
+        }
+      ],
+      "must_not_infer": [
+        "本校是否存在该现象",
+        "是否有学生受伤",
+        "危害的具体医学结论",
+        "整改安排与时限"
+      ],
+      "user_must_fill": [
+        "落款",
+        "日期",
+        "本校核查情况",
+        "已开展措施",
+        "联系方式"
+      ],
+      "source_ids": [
+        "SRC-36-S1",
+        "SRC-36-P1",
+        "SRC-42-P4",
+        "SRC-44-P1",
+        "SRC-44-P4",
+        "SRC-45-P2"
+      ],
+      "case_ids": [
+        "CASE-36"
+      ],
+      "related_rule_ids": [
+        "R-D-2",
+        "R-D-8",
+        "R-D-10"
+      ],
+      "gaps": [
+        "C8 为 case_reference_only；书中无此类文稿原文，模块均为整理者编写"
+      ]
+    }
+  ]
+}
