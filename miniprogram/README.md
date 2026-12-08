@@ -98,7 +98,7 @@ miniprogram/
 | `deploy/nginx-harmful-sample.conf` | `/api/wx/` 最长前缀转发（压过既有 `/api/`） |
 | `tests/test_api_wx.py` | 82 项集成断言（鉴权、归属隔离、分页、路径穿越） |
 
-完整部署步骤、环境变量清单、逐条验证命令见 **`docs/小程序后端接口-server-patch.md`**。
+当前任务接口与权限见 `docs/references/微信任务接口参考.md`；启动与验收见 `docs/接手开发须知.md`。
 
 ⚠️ **只跑小程序端不够。** 后端 `.env` 必须配好 `WX_APP_ID`、`WX_APP_SECRET`、
 `WX_TOKEN_SECRET` 三项（见根目录 `.env.example` 的「微信小程序」段）。

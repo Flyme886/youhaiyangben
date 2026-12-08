@@ -1,5 +1,7 @@
 # Daily collection integration — 2026-12-05
 
+> 历史发布证据（2026-12-08归档）。仅用于追溯当时实现与验证，不作为当前操作指南；当前入口见[功能架构总览](../功能架构总览.md)。
+
 Implemented on local branch zys and deployed to the existing production backend.
 Mini program source remains local; no WeChat release or GitHub push was performed.
 
