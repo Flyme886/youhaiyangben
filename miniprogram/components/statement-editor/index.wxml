@@ -1,0 +1,45 @@
+<view class="workspace">
+  <view class="intro"><text class="eyebrow">{{category_name ? category_name + ' · 声明编辑' : '声明编辑'}}</text><text class="subtitle">{{started ? guide : '描述事件或粘贴草稿，从这里开始。'}}</text></view>
+  <view class="paper">
+    <view class="paper-head"><text>{{started ? '声明正文' : '事件描述 / 声明草稿'}}</text><text class="muted">{{text.length}} / 20000</text></view>
+    <textarea class="document" value="{{text}}" bindinput="onText" bindblur="onTextBlur" maxlength="20000" auto-height="{{true}}" placeholder="写清发生了什么、涉及谁、希望回应什么。已有声明也可以直接粘贴。" placeholder-class="placeholder" focus="{{focus}}" selection-start="{{selectionStart}}" selection-end="{{selectionEnd}}" disable-default-padding />
+    <view wx:if="{{!text}}" class="example" bindtap="demo">用虚构案例体验</view>
+    <view wx:if="{{nextSlot}}" class="fill-box"><text class="fill-label">填写正文中的「{{nextSlot.label}}」</text><view class="fill-row"><input value="{{fillValue}}" bindinput="onFillValue" placeholder="输入已确认的信息" maxlength="1000"/><button class="small" bindtap="fill">填入</button></view><text class="muted">也可以直接修改上面的正文。</text></view>
+  </view>
+  <view wx:if="{{started && remembered.length}}" class="remembered"><text class="memory-title">已记住的信息</text><view wx:for="{{remembered}}" wx:key="label" class="memory-line"><text class="memory-label">{{item.label}}</text><text class="memory-value">{{item.value}}</text></view></view>
+  <view wx:if="{{started}}" class="supplement"><text class="section-title">补充事实或新进展</text><textarea value="{{supplement}}" bindinput="onSupplement" auto-height="{{true}}" maxlength="5000" placeholder="{{followup_hint}}" placeholder-class="placeholder" disable-default-padding /></view>
+  <view wx:if="{{candidates.length}}" class="event-link" bindtap="showEvent">找到可能相关的事件 · 核对线索 →</view>
+  <view wx:if="{{selected}}" class="event-link"><text>已关联：{{selected.title}}</text><text bindtap="clearEvent">取消关联</text></view>
+  <button class="primary" bindtap="run" disabled="{{busy || !text}}" loading="{{busy}}">{{busy ? (started ? '后台核对中' : '正在整理') : (started ? '检查正文' : '整理成声明')}}</button>
+  <text wx:if="{{message}}" class="status">{{message}}</text><text wx:if="{{error}}" class="error">{{error}}</text>
+  <view wx:if="{{active}}" class="suggestion">
+    <view class="suggestion-head"><text class="section-title">{{active.title}}</text><text class="muted">{{issueIndex + 1}} / {{issues.length}}</text></view>
+    <text class="reason">{{active.reason}}</text><button class="quiet case-button" bindtap="openRefs" data-rule="{{active.rule_id}}">查看相关案例</button>
+    <view wx:if="{{active.before}}" class="quote" bindtap="locate"><text class="caption">正文位置 · 点击定位</text><text>{{active.before}}</text></view>
+    <view wx:if="{{active.kind !== 'question'}}" class="replacement"><text class="caption">{{active.kind === 'insert_after' ? '在此处之后补充' : '建议改为'}}</text><text>{{active.after || '删除这句话'}}</text></view>
+    <text wx:if="{{active.question}}" class="reason">{{active.question}}</text>
+    <view class="actions"><button wx:if="{{active.kind !== 'question'}}" class="small" bindtap="apply">{{active.kind === 'insert_after' ? '加入这一段' : (active.after ? '只修改此处' : '删除此句')}}</button><button class="quiet" bindtap="next">暂不处理</button></view>
+  </view>
+  <text wx:if="{{demoMode}}" class="demo-note">虚构体验 · 不计入声明历史</text><text wx:elif="{{saveState}}" class="save-state">{{saveState}}</text>
+  <view wx:if="{{started}}" class="footer"><button class="footer-link" bindtap="copy">复制正文</button><button wx:if="{{canUndo}}" class="footer-link" bindtap="undo">撤销修改</button><button class="footer-link" bindtap="reset">新建声明</button></view>
+  <view wx:if="{{!started}}" class="history">
+    <view class="suggestion-head"><text class="section-title">最近编辑的声明</text><button class="case-link" bindtap="loadHistory">刷新</button></view>
+    <text class="muted">最后编辑后保留30天，到期自动清理。</text>
+    <text wx:if="{{historyError}}" class="error">{{historyError}}</text>
+    <text wx:elif="{{!history.length}}" class="status">暂无声明历史，开始写作后会自动保存。</text>
+    <button wx:for="{{history}}" wx:key="id" class="history-item" data-id="{{item.id}}" bindtap="openHistory"><text>{{item.title}}</text><text class="muted">{{item.dateLabel}}</text></button>
+  </view>
+  <button class="case-link library" bindtap="openRefs">查看声明案例库</button>
+  <view wx:if="{{refsOpen}}" class="mask" bindtap="closeRefs"><view class="event-sheet" catchtap="noop">
+    <view class="suggestion-head"><text class="section-title">{{refsTitle}}</text><button class="quiet" bindtap="closeRefs">关闭</button></view>
+    <scroll-view scroll-y class="refs-body"><text wx:if="{{refError}}" class="error">{{refError}}</text><text wx:elif="{{!refs.length}}" class="status">暂无对应案例。</text>
+      <view wx:for="{{refs}}" wx:key="title"><text class="section-title">{{item.title}}</text>
+        <view wx:for="{{item.items}}" wx:for-item="ref" wx:key="id" class="case-card"><text class="section-title">{{ref.subject}} · {{ref.event}}</text><text class="muted">{{ref.contentLabel}} · 资料评价：{{ref.rating}}</text><text class="reason">{{ref.matchReason}}</text><text class="case-full" selectable>{{ref.fullText}}</text>
+          <view wx:for="{{ref.evidence}}" wx:for-item="ev" wx:key="point"><text class="reason">{{ev.source}}：{{ev.point}}</text></view>
+          <button wx:if="{{ref.url}}" class="case-link" data-url="{{ref.url}}" bindtap="copyUrl">复制原文链接</button>
+        </view>
+      </view>
+    </scroll-view>
+  </view></view>
+  <view wx:if="{{pendingEvent}}" class="mask" bindtap="dismissEvent"><view class="event-sheet" catchtap="noop"><text class="section-title">是这件事吗？</text><text class="reason">{{pendingEvent.title}}</text><scroll-view scroll-y class="event-body"><text>{{pendingEvent.summary}}</text></scroll-view><text class="muted">关联后仅作为核对线索，不会自动改动正文。</text><view class="actions"><button class="small" bindtap="useEvent">关联并核对</button><button class="quiet" bindtap="skipEvent">不是这件事</button></view></view></view>
+</view>

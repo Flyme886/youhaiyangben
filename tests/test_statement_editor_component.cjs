@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+let spec;global.Component=x=>spec=x;global.wx={getStorageSync:()=>null,setStorageSync(){},removeStorageSync(){}};
+require('../miniprogram/components/statement-editor/index');
+const p={data:JSON.parse(JSON.stringify(spec.data)),setData(x){Object.assign(this.data,x);}};Object.assign(p,spec.methods);p.persist=()=>{};p.scheduleReview=()=>{};
+p.data.started=true;p.data.text='标题\n错误句\n另一问题\n落款';p._editBase=p.data.text;p._reviewText=p.data.text;
+const a={id:'a',kind:'replace',before:'错误句',after:'正确句'},b={id:'b',kind:'replace',before:'另一问题',after:'另一正确句'};
+p.showIssues([a,b]);p.apply();assert.equal(p.data.text,'标题\n正确句\n另一问题\n落款');assert.equal(p.data.active.id,'b');p.undo();assert.equal(p.data.text,'标题\n错误句\n另一问题\n落款');assert.equal(p.data.issues.length,2);
+p.changed('标题\n12月8日校门开放\n落款');p.commitManual();assert(p.data.manual_edits.at(-1).after.includes('12月8日'));p.apply();assert(p.data.text.includes('12月8日'));
+p.data.text='关于【事项】';p._editBase=p.data.text;p.refreshSlots();p.data.fillValue='校门开放';p.fill();assert.equal(p.data.text,'关于校门开放');assert(p.data.manual_edits.at(-1).after.includes('校门开放'));
+console.log('continuous suggestions / undo / manual provenance / fill passed');
+p.updateMemory([{label:'当前进展',value:'临时关闭',quote:'临时关闭'}]);
+p.updateMemory([{label:'当前进展',value:'已恢复开放',quote:'已恢复开放'}]);
+assert.equal(p.data.remembered[0].value,'已恢复开放');assert.equal(p.data.memory[0].status,'superseded');
+p.showIssues([{id:'stable',before:'校门',kind:'question'}]);p.next();
+p.showIssues([{id:'stable',before:'校门',kind:'question'}]);assert.equal(p.data.active,null);
+console.log('compact memory / source history / dismissed issue retention passed');
