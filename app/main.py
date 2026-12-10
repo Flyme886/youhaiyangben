@@ -18,6 +18,7 @@ from .api_statement import router as statement_router
 from .api_wx import on_startup as wx_on_startup
 from .api_wx import router as wx_router
 from .config import BASE_DIR, settings
+from .wechat_auth import issue_token
 from .daily.subscriptions import ensure_schema as ensure_daily_subscription_schema
 from .db import create_task, get_task, init_db, list_recoverable_tasks, list_tasks, parse_summary, update_task
 from .task_runner import cancel_task, enqueue_task
@@ -82,6 +83,23 @@ def tasks_page(request: Request):
     require_login(request)
     tasks = list_tasks()
     return templates.TemplateResponse("tasks.html", {"request": request, "tasks": tasks})
+
+
+# ============ 声明检测（网页入口） ============
+
+
+@app.get("/statement")
+def statement_page(request: Request):
+    require_login(request)
+    return FileResponse(BASE_DIR / "app" / "static" / "statement.html")
+
+
+@app.get("/statement/token")
+def statement_token(request: Request):
+    """网页端登录后，签发一个 admin Bearer token，供前端调用 /api/wx/statements/*。"""
+    require_login(request)
+    token, ttl = issue_token("", source="password")
+    return JSONResponse({"token": token, "expires_in": ttl})
 
 
 @app.get("/tasks/new")

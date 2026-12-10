@@ -382,6 +382,9 @@ def read_records(
             return ""
         return as_text(row[pos])
 
+    def cell_raw(row: tuple[Any, ...], pos: int) -> str:
+        return as_text(row[pos]) if pos < len(row) else ""
+
     for offset, row in enumerate(rows, start=2):
         if row is None or all(is_blank(as_text(v)) for v in row):
             continue
@@ -403,12 +406,17 @@ def read_records(
         if is_blank(link):
             logs.append(RowLog(offset, "", "skipped_missing_link", "", "", "", "", "missing link"))
             continue
-        if link in seen:
-            logs.append(RowLog(offset, link, "duplicate", "", seen[link], "", "", "duplicate link"))
+        # 评论类样本：同一视频/帖子下的不同评论共用一个链接，各自是独立样本，
+        # 去重键要带上评论正文；其余类型仍按链接去重。
+        dedupe_key = link
+        if "文章类型" in raw_index and cell_raw(row, raw_index["文章类型"]) == "评论":
+            dedupe_key = link + "\n" + " ".join(cell(row, "标题/微博内容").split())
+        if dedupe_key in seen:
+            logs.append(RowLog(offset, link, "duplicate", "", seen[dedupe_key], "", "", "duplicate link"))
             continue
 
         item_id = len(records) + 1
-        seen[link] = item_id
+        seen[dedupe_key] = item_id
         preferred_author = cell(row, "转发/评论作者")
         fallback_author = cell(row, "原文作者")
         author = preferred_author if not is_blank(preferred_author) else fallback_author

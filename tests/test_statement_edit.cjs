@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {applyEdit,slots}=require('../miniprogram/utils/statement-edit');
+assert.equal(applyEdit('标题\n原句\n落款',{kind:'replace',before:'原句',after:'新句$&'}),'标题\n新句$&\n落款');
+assert.equal(applyEdit('首段\n落款',{kind:'insert_after',before:'首段',after:'新增'}),'首段\n\n新增\n落款');
+assert.throws(()=>applyEdit('重复重复',{before:'重复',after:'修改'}));
+assert.throws(()=>applyEdit('已手动改写',{before:'原句',after:'新句'}));
+assert.deepEqual(slots('关于【事项】\n【日期】').map(x=>x.label),['事项','日期']);
+console.log('targeted editing checks passed');
+const {remainingIssues,manualChange}=require('../miniprogram/utils/statement-edit');
+const applied={id:'a',kind:'replace',before:'旧段',after:'新段'};
+assert.deepEqual(remainingIssues([applied,{id:'b',kind:'insert_after',before:'旧段',after:'补充'},{id:'c',kind:'replace',before:'失效',after:'x'}],applied,'新段').map(x=>[x.id,x.before]),[['b','新段']]);
+assert.equal(manualChange('标题\n【时间】开放\n落款','标题\n12月8日开放\n落款').after,'12月8日开放');

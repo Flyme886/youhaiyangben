@@ -1,0 +1,2941 @@
+{
+  "date": "2026-11-16",
+  "scope": "127条本地资料初审；重点公开核验，非全部外链已核验",
+  "counts": {
+    "待补证": 61,
+    "可推荐（限定用途）": 4,
+    "仅研究": 62
+  },
+  "records": [
+    {
+      "id": "RUC-2024-WANG-01",
+      "subject": "中国人民大学",
+      "event": "教师王贵元性骚扰女博士生被实名举报",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "已打开所附澎湃页面：是通报报道，未见库内声称的举报人感谢文字；需另补对应采访或本人回应来源。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_28153675",
+        "https://zhishifenzi.blog.caixin.com/archives/276685",
+        "https://news.sciencenet.cn/htmlnews/2024/7/527051.shtm"
+      ],
+      "originalTags": [
+        "事实要素缺失（时间地点人物经过不全）",
+        "官腔套话"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "BUPT-2024-ZHENG-01",
+      "subject": "北京邮电大学",
+      "event": "15名研究生联名举报导师郑某师德失范",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://www.zhihu.com/question/652527661",
+        "https://www.zhihu.com/question/652527843",
+        "https://finance.sina.com.cn/tech/roll/2024-04-12/doc-inarqawu8032781.shtml"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "偷换概念",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）",
+        "处理过轻/不对称",
+        "没有后续时间表",
+        "官腔套话"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "SNNU-2024-WANG-01",
+      "subject": "陕西师范大学",
+      "event": "校友实名曝光副教授王某某性骚扰",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://news.sciencenet.cn/htmlnews/2024/7/527102.shtm",
+        "https://news.sciencenet.cn/htmlnews/2024/7/527102.shtm"
+      ],
+      "originalTags": [
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "SNNU-2024-WANG-02",
+      "subject": "陕西师范大学",
+      "event": "校友实名曝光副教授王某某性骚扰",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "处理力度和报道转载不足以证明声明反响好；泛论高校治理的评论需核是否评价本次通报。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://edu.people.com.cn/n1/2024/0726/c367001-40286173.html",
+        "https://news.sciencenet.cn/htmlnews/2024/7/527051.shtm"
+      ],
+      "originalTags": [
+        "事实要素缺失（时间地点人物经过不全）",
+        "避重就轻/答非所问",
+        "官腔套话"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "WHU-2023-LIB-01",
+      "subject": "武汉大学",
+      "event": "武汉大学图书馆性骚扰指控事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "记过处分被质疑不当与处理过轻并非同一评价方向；需重核标签，司法结果不替代文案评价。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://zh.wikipedia.org/zh-hans/武汉大学图书馆争议事件",
+        "https://opinion.caixin.com/2025-08-03/102348253.html",
+        "https://finance.sina.com.cn/wm/2025-07-31/doc-infikkxp2689922.shtml"
+      ],
+      "originalTags": [
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）",
+        "格式不规范（无落款/无日期/无公章/标题不当）",
+        "处理过轻/不对称",
+        "措辞冷漠无共情"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "WHU-2025-LIB-02",
+      "subject": "武汉大学",
+      "event": "武汉大学图书馆性骚扰指控事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://www.sohu.com/a/923853626_121333745",
+        "http://www.news.cn/local/20250801/8a1e08de62a948f5b55d1c86d69f9f9a/c.html"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "只有结论无依据",
+        "没有后续时间表",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "WHU-2025-LIB-03",
+      "subject": "武汉大学",
+      "event": "武汉大学图书馆性骚扰指控事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_31636040",
+        "https://m.163.com/dy/article/K9T7SCOF0536E91Z.html",
+        "https://www.zhihu.com/question/1952672653140799732"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "处理过轻/不对称",
+        "与此前说法矛盾"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "HZAU-2024-HUANG-01",
+      "subject": "华中农业大学（动物科学技术学院、动物医学院）",
+      "event": "11名研究生125页实名联名举报导师黄飞若学术造假",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://www.guancha.cn/internation/2024_01_17_722495.shtml",
+        "https://finance.sina.cn/2024-01-19/detail-inaczzqf8108059.d.html"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "事实要素缺失（时间地点人物经过不全）",
+        "没有后续时间表",
+        "官腔套话",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "HZAU-2024-HUANG-02",
+      "subject": "华中农业大学",
+      "event": "11名研究生125页实名联名举报导师黄飞若学术造假",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://news.qq.com/rain/a/20240119A03O8A00",
+        "https://finance.sina.cn/2024-01-19/detail-inaczzqf8108059.d.html"
+      ],
+      "originalTags": [
+        "没有后续时间表",
+        "事实要素缺失（时间地点人物经过不全）",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "HZAU-2024-HUANG-03",
+      "subject": "华中农业大学",
+      "event": "11名研究生125页实名联名举报导师黄飞若学术造假",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "可推荐（限定用途）",
+      "verification": "外部来源已核读；仅限下述命题",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "http://opinion.people.com.cn/n1/2024/0206/c436867-40174527.html",
+        "https://www.nbd.com.cn/articles/2024-02-06/3239273.html",
+        "https://finance.sina.com.cn/jjxw/2024-10-15/doc-incsrcxv4517189.shtml"
+      ],
+      "originalTags": [],
+      "verifiedSources": [
+        "https://opinion.people.com.cn/n1/2024/0206/c436867-40174527.html",
+        "https://www.nbd.com.cn/articles/2024-02-06/3239273.html"
+      ],
+      "recommendationScope": "正面参照：逐项公布调查事实、处理措施及学生安置；不代表后续治理问题全部解决。",
+      "reaction": "人民网评论明确肯定校方调查处置，并记录举报学生的积极回应。",
+      "problem": "本轮核查未确认具体文案缺陷；不得表述为完全无问题。",
+      "correction": "推荐原文来源改用已核读的每经转载；好评只归属于所引评论及受访者。"
+    },
+    {
+      "id": "TJU-2020-ZHANG-01",
+      "subject": "天津大学（化工学院）",
+      "event": "退学硕士生123页PDF实名举报导师张裕卿论文造假",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://m.bjnews.com.cn/detail/160585509015403.html",
+        "https://science.caixin.com/2020-11-20/101630629.html",
+        "https://m.bjnews.com.cn/detail/160583047515863.html"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "事实要素缺失（时间地点人物经过不全）",
+        "处理过轻/不对称",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "MOST-2021-CAO-01",
+      "subject": "科研诚信建设联席会议联合工作机制（科技部牵头；当事人时任南开大学校长）",
+      "event": "曹雪涛院士论文图片问题调查处理",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文（曹雪涛部分；通报另含四人内容）",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://tech.gmw.cn/2021-01/27/content_34575795.htm",
+        "https://tech.gmw.cn/2021-01/27/content_34575795.htm"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "避重就轻/答非所问",
+        "处理过轻/不对称",
+        "事实要素缺失（时间地点人物经过不全）",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "SWJTU-2026-WANG-01",
+      "subject": "西南交通大学",
+      "event": "2006届硕士毕业生学位论文抄袭被撤销学位",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "同日处理属于事实，不能直接推出声明受到肯定；报道提到的制度追问需单列。"
+      ],
+      "existingSources": [
+        "https://news.sciencenet.cn/htmlnews/2026/11/574214.shtm",
+        "https://news.china.com/socialgd/10000169/20261105/49844924.html",
+        "https://www.21jingji.com/article/20261105/herald/4d85fa011ca9c1b7abf915b59877fdef.html"
+      ],
+      "originalTags": [
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "CSU-2026-FEI-01",
+      "subject": "中南大学",
+      "event": "2002届同等学力硕士学位论文抄袭举报",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://news.sciencenet.cn/htmlnews/2026/7/568828.shtm"
+      ],
+      "originalTags": [
+        "推责甩锅",
+        "态度傲慢/居高临下",
+        "回应迟缓",
+        "措辞冷漠无共情",
+        "格式不规范（无落款/无日期/无公章/标题不当）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "CSU-2026-FEI-02",
+      "subject": "中南大学（研究生院）",
+      "event": "2002届同等学力硕士学位论文抄袭举报",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://news.sciencenet.cn/htmlnews/2026/7/568866.shtm"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "没有后续时间表",
+        "事实要素缺失（时间地点人物经过不全）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "SWJTU-2020-CHEN-01",
+      "subject": "西南交通大学",
+      "event": "茅以升学院学生陈玉钰推免成绩造假",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_7853752"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "只有结论无依据",
+        "事实要素缺失（时间地点人物经过不全）",
+        "过度维护当事人/护短",
+        "处理过轻/不对称"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "SWJTU-2020-CHEN-02",
+      "subject": "西南交通大学",
+      "event": "茅以升学院学生陈玉钰推免成绩造假",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "警示教育转载不等于公众好评；文本自称接近全文，应继续标摘录。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://jjs.suda.edu.cn/c3/b4/c14155a377780/page.htm",
+        "https://news.china.com/socialgd/10000169/20200620/38381384.html"
+      ],
+      "originalTags": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "ZJU-2020-NU-01",
+      "subject": "浙江大学",
+      "event": "犯强奸罪获缓刑学生仅被留校察看",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://news.sina.cn/2020-07-23/detail-iivhuipn4669408.d.html",
+        "https://www.zhihu.com/question/408008327"
+      ],
+      "originalTags": [
+        "处理过轻/不对称",
+        "只有结论无依据",
+        "避重就轻/答非所问",
+        "措辞冷漠无共情"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "ZJU-2020-NU-02",
+      "subject": "浙江大学",
+      "event": "犯强奸罪获缓刑学生仅被留校察看",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://www.guancha.cn/politics/2020_08_01_559684.shtml",
+        "http://www.mpa.zju.edu.cn/2021/0707/c55026a2403644/pagem.htm"
+      ],
+      "originalTags": [
+        "与此前说法矛盾"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "NAU-2026-GU-01",
+      "subject": "南京审计大学",
+      "event": "研究生校内偷拍他人隐私",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "迅速核查的事实不能直接推出正面反响；缺少明确评价证据。"
+      ],
+      "existingSources": [
+        "https://news.chengdu.cn/2026/0512/6a034725cfd50212c36717fa.shtml"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "NAU-2026-GU-02",
+      "subject": "南京审计大学",
+      "event": "研究生校内偷拍他人隐私",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "现有资料有明确标签，但尚未完成外部来源逐句核对；不凭标签自动准入。"
+      ],
+      "existingSources": [
+        "https://view.inews.qq.com/a/20260514A02K3600",
+        "https://opinion.dahe.cn/2026/05-14/2085976.html",
+        "https://news.chengdu.cn/2026/0512/6a034725cfd50212c36717fa.shtml"
+      ],
+      "originalTags": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "SCUT-2026-PAI-01",
+      "subject": "华南理工大学",
+      "event": "男生课堂偷拍女生裙底",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://view.inews.qq.com/a/20260514A02K3600",
+        "https://opinion.dahe.cn/2026/05-14/2085976.html",
+        "https://www.163.com/dy/article/KSSL9P4D055611ND.html"
+      ],
+      "originalTags": [
+        "格式不规范（无落款/无日期/无公章/标题不当）",
+        "避重就轻/答非所问",
+        "处理过轻/不对称",
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据",
+        "态度傲慢/居高临下",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "NEU-2025-FUXUAN-01",
+      "subject": "东北大学",
+      "event": "6名学生企业参观时坠入浮选槽溺亡",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://www.163.com/dy/article/K5AGV7F70529BQJ7.html",
+        "https://www.21jingji.com/article/20250725/herald/c33d2445d82f87ffc303ace36eb4b658.html",
+        "https://news.sina.com.cn/c/2025-07-25/doc-infhsmtw8263553.shtml",
+        "https://news.sciencenet.cn/htmlnews/2025/7/548327.shtm"
+      ],
+      "originalTags": [
+        "格式不规范（无落款/无日期/无公章/标题不当）",
+        "推责甩锅",
+        "避重就轻/答非所问",
+        "事实要素缺失（时间地点人物经过不全）",
+        "与此前说法矛盾",
+        "没有后续时间表",
+        "官腔套话"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "WTBU-2026-DORM-01",
+      "subject": "武汉工商学院",
+      "event": "女生将校外男性男扮女装带入女生宿舍",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "现有资料有明确标签，但尚未完成外部来源逐句核对；不凭标签自动准入。"
+      ],
+      "existingSources": [
+        "https://news.china.com/socialgd/10000169/20261103/49836762.html",
+        "https://www.163.com/dy/article/LASMBT1705569KAL.html"
+      ],
+      "originalTags": [
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）",
+        "只有结论无依据",
+        "事实要素缺失（时间地点人物经过不全）",
+        "避重就轻/答非所问"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "WZJSXY-2025-BULLY-01",
+      "subject": "温州技师学院（平阳分院）",
+      "event": "学生宿舍内遭3人殴打",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://www.bjnews.com.cn/detail/1762248574129803.html",
+        "https://finance.sina.com.cn/jjxw/2025-11-04/doc-infwftum1473436.shtml",
+        "https://www.163.com/dy/article/KDJAB53N0514EA9P.html"
+      ],
+      "originalTags": [
+        "偷换概念",
+        "避重就轻/答非所问",
+        "只有结论无依据",
+        "没有后续时间表",
+        "回应迟缓"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "NUAA-2021-LAB-01",
+      "subject": "南京航空航天大学",
+      "event": "实验室爆燃致2死9伤",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "事故事实互相印证或同行转载不等于对声明的正面评价。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://www.jiemian.com/article/6738354.html",
+        "https://www.swpu.edu.cn/sbgl/info/2270/9635.htm",
+        "https://news.qq.com/rain/a/20211025A0070500"
+      ],
+      "originalTags": [
+        "没有后续时间表",
+        "措辞冷漠无共情"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "DLPU-2025-LI-01",
+      "subject": "大连工业大学",
+      "event": "以\"与外国人不正当交往\"为由拟开除女生学籍",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "现有资料有明确标签，但尚未完成外部来源逐句核对；不凭标签自动准入。"
+      ],
+      "existingSources": [
+        "https://www.bjnews.com.cn/detail/175249577219279.html",
+        "https://www.thepaper.cn/newsDetail_forward_31172330",
+        "https://www.ctdsb.net/c1715_202507/2482654.html"
+      ],
+      "originalTags": [
+        "泄露隐私/二次伤害",
+        "只有结论无依据",
+        "事实要素缺失（时间地点人物经过不全）",
+        "处理过轻/不对称",
+        "措辞冷漠无共情",
+        "态度傲慢/居高临下"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "THU-2024-OPEN-01",
+      "subject": "清华大学",
+      "event": "高校校园是否向社会开放的争议",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "现有资料有明确标签，但尚未完成外部来源逐句核对；不凭标签自动准入。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_25688563",
+        "https://news.cnr.cn/rebang/20230710/t20230710_526323140.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_25739712",
+        "https://news.youth.cn/jsxw/202312/t20231220_14975185.htm"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "避重就轻/答非所问"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "FDU-2024-TUIMIAN-01",
+      "subject": "复旦大学管理学院",
+      "event": "公示推免（保研）\"不诚信名单\"",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://m.bjnews.com.cn/detail/1728028619168133.html",
+        "https://www.sohu.com/a/814139778_362042",
+        "https://finance.sina.com.cn/jjxw/2024-10-05/doc-incrneke3320889.shtml"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "泄露隐私/二次伤害",
+        "事实要素缺失（时间地点人物经过不全）",
+        "偷换概念",
+        "处理过轻/不对称",
+        "态度傲慢/居高临下"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "HQU-2024-TANG-01",
+      "subject": "华侨大学",
+      "event": "教师在班级群辱骂\"夜骑开封\"学生",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "现有投票针对教师辱骂言论，不能据此评价学校声明反响。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_29277801",
+        "https://www.sohu.com/a/824809909_121333743",
+        "https://news.qq.com/rain/a/20241108A086EC00"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "没有后续时间表",
+        "事实要素缺失（时间地点人物经过不全）",
+        "官腔套话"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "JXGY-2023-RAT-01",
+      "subject": "江西工业职业技术学院（后勤管理处）",
+      "event": "食堂\"鼠头鸭脖\"食品安全事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "可推荐（限定用途）",
+      "verification": "外部来源已核读；仅限下述命题",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://news.qq.com/rain/a/20230617A05G6V00",
+        "https://www.guancha.cn/politics/2023_06_17_697227.shtml",
+        "https://www.jiemian.com/article/10270945.html"
+      ],
+      "originalTags": [
+        "与此前说法矛盾",
+        "只有结论无依据",
+        "推责甩锅",
+        "过度维护当事人/护短",
+        "偷换概念",
+        "事实要素缺失（时间地点人物经过不全）"
+      ],
+      "verifiedSources": [
+        "https://www.thepaper.cn/newsDetail_forward_23442114",
+        "https://news.bjd.com.cn/2023/06/17/10467519.shtml"
+      ],
+      "recommendationScope": "负面参照：结论缺少关键证据说明，未回应异物形态与判定依据。",
+      "reaction": "公开评论质疑通报解释不足，后续调查纠正先前结论。",
+      "problem": "以学生确认替代充分的判定解释，未交代支持结论的关键证据。",
+      "correction": "删除无法逐项核实的其他问题标签；与 E16-S1 合并。"
+    },
+    {
+      "id": "JXGY-2023-RAT-02",
+      "subject": "\"江西工职院'6·1'食品安全事件\"联合调查组（江西省教育厅、省公安厅、省国资委、省市场监督管理局）",
+      "event": "食堂\"鼠头鸭脖\"食品安全事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "调查过程可作为写法候选，但媒体转发不证明普遍接受；还需核完整原文和直接正面反响。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://news.cnr.cn/dj/20230617/t20230617_526291923.shtml",
+        "https://www.nbd.com.cn/articles/2023-06-17/2877169.html",
+        "https://www.guancha.cn/politics/2023_06_17_697227.shtml"
+      ],
+      "originalTags": [
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "NCST-2023-RAT-01",
+      "subject": "华北理工大学（后勤服务中心）",
+      "event": "食堂疑似鼠头异物",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "现有资料有明确标签，但尚未完成外部来源逐句核对；不凭标签自动准入。"
+      ],
+      "existingSources": [
+        "https://news.qq.com/rain/a/20231011A042E500",
+        "https://www.jiemian.com/article/10270945.html",
+        "https://news.qq.com/rain/a/20231215A06T7000"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "推责甩锅",
+        "模糊表述（\"相关人员\"\"有关部门\"滥用）",
+        "事实要素缺失（时间地点人物经过不全）",
+        "没有后续时间表",
+        "只有结论无依据"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "XY2-2022-LIU-01",
+      "subject": "中南大学湘雅二医院",
+      "event": "副主任医师刘翔峰过度医疗被举报",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。"
+      ],
+      "existingSources": [
+        "https://m.thepaper.cn/newsDetail_forward_19623823",
+        "https://m.thepaper.cn/newsDetail_forward_19623823",
+        "https://m.thepaper.cn/newsDetail_forward_19777990"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "偷换概念",
+        "只有结论无依据",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "XY2-2022-LIU-02",
+      "subject": "湖南省卫生健康委、中南大学（联名）",
+      "event": "副主任医师刘翔峰过度医疗被举报",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "定性升级不等于舆论转向认可；需要直接回应效果证据。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://news.ifeng.com/c/8IoxE9sMttk"
+      ],
+      "originalTags": [
+        "没有后续时间表",
+        "事实要素缺失（时间地点人物经过不全）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "XVUA-2026-ZHANG-01",
+      "subject": "西安汽车职业大学",
+      "event": "解聘被打假的\"假教授\"客座教授",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "标为好，但现有证据摘要强调回避聘任责任及其余不回应，结论与证据方向冲突。"
+      ],
+      "existingSources": [
+        "https://m.mp.oeeee.com/a/BAAFRD0000202608201647515.html",
+        "https://www.21jingji.com/article/20260920/herald/f5f0ab54c8061781dc955494fcbee33c.html"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "SJTUP-2026-TEXTBOOK-00",
+      "subject": "上海交通大学出版社",
+      "event": "教材将武大图书馆事件作为正面案例、事件反转后未勘误",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "无声明（已核实不存在）",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "没有可展示的声明；未检索到不能证明永久不存在，且不可作为声明措辞案例。"
+      ],
+      "existingSources": [
+        "https://www.bilibili.com/video/BV1zUnZ67EMY/",
+        "https://www.bilibili.com/video/BV1o2xp68Erm/",
+        "https://www.sohu.com/a/1092349911_122377259"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "推责甩锅",
+        "没有后续时间表",
+        "泄露隐私/二次伤害"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "PUMC-2025-XIAO-01",
+      "subject": "中日友好医院",
+      "event": "\"4+4\"董袭莹 / 肖飞事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://www.guancha.cn/politics/2025_04_29_774085.shtml",
+        "https://cbgc.scol.com.cn/news/6252719"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "PUMC-2025-XIAO-02",
+      "subject": "国家卫生健康委（涉北京协和医学院、中日友好医院、中国医学科学院肿瘤医院）",
+      "event": "\"4+4\"董袭莹 / 肖飞事件",
+      "sourceFile": "高校声明案例.json",
+      "materialStatus": "全文",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "事实具体与兑现调查承诺可评价文本，但较普遍认可需独立反响来源。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://xinwen.bjd.com.cn/content/s6825d7d2e4b0380e186c3129.html",
+        "https://www.nhc.gov.cn/xcs/c100122/202508/2eaa9ed39d0e42fda74b20d251b0531b.shtml"
+      ],
+      "originalTags": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "E01-S1",
+      "subject": "西贝莜面村（西贝餐饮集团）/ 创始人贾国龙",
+      "event": "西贝预制菜争议（罗永浩吐槽事件）",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://m.thepaper.cn/newsDetail_forward_31599038",
+        "https://finance.ifeng.com/c/8mZGy2sBXlv",
+        "https://time-weekly.com/post/323897"
+      ],
+      "originalTags": [
+        "态度傲慢/居高临下",
+        "威胁追责/恐吓网民",
+        "避重就轻/答非所问",
+        "偷换概念",
+        "只有结论无依据",
+        "格式不规范（无落款/无日期/无公章/标题不当）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E01-S2",
+      "subject": "西贝餐饮集团",
+      "event": "西贝预制菜争议（罗永浩吐槽事件）",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://news.sina.com.cn/s/2025-09-12/doc-infqfnmm2856404.shtml",
+        "https://m.163.com/dy/article/K99BUAA5053469LG.html",
+        "https://time-weekly.com/post/323897",
+        "https://www.sohu.com/a/934323937_348734"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "偷换概念",
+        "推责甩锅",
+        "威胁追责/恐吓网民",
+        "与此前说法矛盾",
+        "模糊表述",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E01-S3",
+      "subject": "西贝餐饮集团",
+      "event": "西贝预制菜争议（罗永浩吐槽事件）",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。",
+        "经营指标与声明效果存在混杂，不能建立单一因果关系。"
+      ],
+      "existingSources": [
+        "https://www.stcn.com/article/detail/3339522.html",
+        "http://www.eeo.com.cn/2025/0915/752965.shtml",
+        "https://news.ycwb.com/ikinvkbtjn/content_53671137.htm",
+        "https://finance.sina.com.cn/roll/2025-09-16/doc-infqtcsy5272828.shtml"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "与此前说法矛盾",
+        "措辞冷漠无共情",
+        "模糊表述"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E02-S1",
+      "subject": "小米汽车 / 小米集团",
+      "event": "小米SU7德上高速碰撞爆燃致3死事故",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://yqpd.gscn.com.cn/system/2025/04/07/013306554.shtml",
+        "https://news.qq.com/rain/a/20250402A07DKD00",
+        "https://m.mp.oeeee.com/a/BAAFRD0000202504011065723.html"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "避重就轻/答非所问",
+        "推责甩锅",
+        "措辞冷漠无共情",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E02-S2",
+      "subject": "小米汽车 / 雷军",
+      "event": "小米SU7德上高速碰撞爆燃致3死事故",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_30545984",
+        "https://www.4anet.com/p/01jqwqr86s9rszc478x8n47r8n",
+        "https://news.qq.com/rain/a/20250403A06PPX00",
+        "https://zhuanlan.zhihu.com/p/1892272585896595596"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "模糊表述",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E03-S1",
+      "subject": "OPPO",
+      "event": "OPPO母亲节营销文案价值观争议",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://www.sina.cn/news/detail/5297381405102110.html",
+        "https://www.stcn.com/article/detail/3902894.html",
+        "https://www.ithome.com/0/948/487.htm"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "只有结论无依据",
+        "官腔套话",
+        "模糊表述",
+        "处理过轻/不对称",
+        "格式不规范（无落款/无日期/无公章/标题不当）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E03-S2",
+      "subject": "OPPO",
+      "event": "OPPO母亲节营销文案价值观争议",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "官媒转载、热搜和问责强度不能证明声明有效收尾。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "http://gd.people.com.cn/n2/2026/0511/c123932-41577159.html",
+        "https://www.ithome.com/0/948/677.htm",
+        "https://www.21jingji.com/article/20260510/herald/33d5ec0b15ec73a2520296062812db92.html",
+        "https://news.mydrivers.com/1/1121/1121501.htm"
+      ],
+      "originalTags": [
+        "回应迟缓"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E04-S1",
+      "subject": "东方甄选（时任CEO孙东旭）",
+      "event": "东方甄选\"小作文\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。",
+        "经营指标与声明效果存在混杂，不能建立单一因果关系。"
+      ],
+      "existingSources": [
+        "https://finance.sina.com.cn/jjxw/2023-12-13/doc-imzxwaaz2353419.shtml",
+        "https://www.epochtimes.com/gb/23/12/13/n14135835.htm",
+        "https://news.qq.com/rain/a/20231214A0AOTA00"
+      ],
+      "originalTags": [
+        "态度傲慢/居高临下",
+        "推责甩锅",
+        "过度维护当事人/护短",
+        "泄露隐私/二次伤害",
+        "避重就轻/答非所问",
+        "格式不规范（无落款/无日期/无公章/标题不当）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E04-S2",
+      "subject": "东方甄选 / 孙东旭、俞敏洪",
+      "event": "东方甄选\"小作文\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://m.gmw.cn/2023-12/15/content_1303601991.htm",
+        "https://m.thepaper.cn/newsDetail_forward_25665573"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "处理过轻/不对称",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E05-S1",
+      "subject": "海底捞（四川海底捞餐饮股份有限公司 / 上海门店主体）",
+      "event": "海底捞上海外滩店\"小便门\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://finance.sina.com.cn/roll/2025-03-13/doc-inepnchr7073151.shtml",
+        "https://m.21jingji.com/article/20250313/herald/9e18427ab2b3e5f96e3dde3c1fd2b951.html",
+        "https://c.m.163.com/news/a/JQS2QNSS0522ROE8.html",
+        "https://m.jiemian.com/article/13857914.html"
+      ],
+      "originalTags": [
+        "回应迟缓"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E06-S1",
+      "subject": "胖东来商贸集团",
+      "event": "新乡胖东来联营商户\"擀面皮加工场所卫生环境差\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "可推荐（限定用途）",
+      "verification": "外部来源已核读；仅限下述命题",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://www.guancha.cn/politics/2024_06_27_739425.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_27881973",
+        "https://news.qq.com/rain/a/20240702A06AI300",
+        "https://finance.sina.cn/2024-06-30/detail-incanspq4244960.d.html"
+      ],
+      "originalTags": [],
+      "verifiedSources": [
+        "https://www.thepaper.cn/newsDetail_forward_27881973"
+      ],
+      "recommendationScope": "正面参照：媒体转述中的责任披露、整改措施和补偿对象；不是声明全文范本。",
+      "reaction": "蓝鲸新闻采访的一名行业分析师肯定响应速度与化解误解的作用；不等于全网好评。",
+      "problem": "现存补偿总额与份数口径待核，不用于金额范例。",
+      "correction": "来源应标蓝鲸新闻记者孙煜／澎湃号刊载；8833份与833.3万元不直接相乘解释，需核原报告图片。"
+    },
+    {
+      "id": "E07-S1",
+      "subject": "海天味业（佛山市海天调味食品股份有限公司）",
+      "event": "海天酱油食品添加剂\"双标\"风波",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://news.sina.com.cn/o/2022-10-05/doc-imqqsmrp1537184.shtml",
+        "https://www.nbd.com.cn/articles/2022-10-05/2489380.html"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "只有结论无依据",
+        "威胁追责/恐吓网民",
+        "态度傲慢/居高临下",
+        "偷换概念",
+        "官腔套话"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E07-S2",
+      "subject": "海天味业",
+      "event": "海天酱油食品添加剂\"双标\"风波",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "经营指标与声明效果存在混杂，不能建立单一因果关系。"
+      ],
+      "existingSources": [
+        "https://www.163.com/dy/article/HJ0EFDJV05149B41.html",
+        "http://news.cnhubei.com/content/2022-10/06/content_15128550.html",
+        "https://hznews.hangzhou.com.cn/jingji/content/2022-10/11/content_8372016_0.htm"
+      ],
+      "originalTags": [
+        "偷换概念",
+        "避重就轻/答非所问",
+        "态度傲慢/居高临下",
+        "官腔套话",
+        "只有结论无依据",
+        "格式不规范（无落款/无日期/无公章/标题不当）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E07-S3",
+      "subject": "海天味业",
+      "event": "海天酱油食品添加剂\"双标\"风波",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "经营指标与声明效果存在混杂，不能建立单一因果关系。"
+      ],
+      "existingSources": [
+        "https://tzzjyjd.hangzhou.com.cn/content/2022-10/11/content_8394852.htm",
+        "https://jncj.org.cn/capital/2022-10-10/5199.html",
+        "https://news.cau.edu.cn/mtndnew/884455.htm"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "与此前说法矛盾"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E08-S1",
+      "subject": "花西子（浙江宜格企业管理集团）",
+      "event": "花西子\"79元眉笔\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "可推荐（限定用途）",
+      "verification": "外部来源已核读；仅限下述命题",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://www.ctdsb.net/c1476_202309/1900943.html",
+        "https://www.jiemian.com/article/10136465.html",
+        "https://www.pingwest.com/a/288600",
+        "https://m.thepaper.cn/newsDetail_forward_24679305"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "避重就轻/答非所问",
+        "只有结论无依据",
+        "官腔套话",
+        "模糊表述",
+        "偷换概念",
+        "没有后续时间表",
+        "格式不规范（无落款/无日期/无公章/标题不当）"
+      ],
+      "verifiedSources": [
+        "https://www.jiemian.com/article/10133731.html",
+        "https://www.jiemian.com/article/10136465.html"
+      ],
+      "recommendationScope": "负面参照：回避价格关切、道歉夹带品牌宣传；仅使用已核对的摘录，不推断遗漏内容。",
+      "reaction": "所核读报道和评论记录对声明缺乏实质回应的批评，同时存在支持品牌的评论。",
+      "problem": "品牌宣传占据回应篇幅，未解释消费者关心的价格问题。",
+      "correction": "来源分别为橡果商业评论、伯虎财经的 JMedia 内容；原证据声称154/218/79字的分段统计未在所附页面核实，撤回该精确统计。"
+    },
+    {
+      "id": "E09-S1",
+      "subject": "钟薛高食品（上海）有限公司",
+      "event": "钟薛高\"雪糕不化\"\"烧不化\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://finance.sina.com.cn/chanjing/gsnews/2022-07-06/doc-imizirav2161589.shtml",
+        "https://zhuanlan.zhihu.com/p/538240190",
+        "https://finance.sina.com.cn/tech/2022-07-08/doc-imizirav2307315.shtml",
+        "https://finance.sina.com.cn/tech/2022-07-07/doc-imizmscv0497751.shtml"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "威胁追责/恐吓网民",
+        "态度傲慢/居高临下",
+        "措辞冷漠无共情"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E10-S1",
+      "subject": "星巴克中国",
+      "event": "星巴克无锡门店使用过期食材、篡改保质期事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://www.time-weekly.com/post/287771",
+        "https://m.thepaper.cn/newsDetail_forward_15834879"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据",
+        "推责甩锅",
+        "官腔套话",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E10-S2",
+      "subject": "星巴克中国",
+      "event": "星巴克无锡门店使用过期食材、篡改保质期事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://news.qq.com/rain/a/20211214A05ANJ00",
+        "https://www.nbd.com.cn/articles/2021-12-14/2037946.html",
+        "https://m.nbd.com.cn/articles/2021-12-13/2037866.html",
+        "https://m.bjnews.com.cn/detail/163945132614436.html"
+      ],
+      "originalTags": [
+        "推责甩锅",
+        "处理过轻/不对称",
+        "没有后续时间表",
+        "模糊表述"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E11-S1",
+      "subject": "蜜雪冰城",
+      "event": "蜜雪冰城门店篡改食材效期、使用隔夜食材事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "http://henan.china.com.cn/m/2021-05/16/content_41562357.html",
+        "https://m.thepaper.cn/newsDetail_forward_12702778",
+        "https://t.cj.sina.com.cn/articles/view/5617133817/14ecea8f900100szjr",
+        "http://www.ce.cn/cysc/sp/info/202105/18/t20210518_36568354.shtml"
+      ],
+      "originalTags": [
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据",
+        "没有后续时间表",
+        "处理过轻/不对称"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E12-S1",
+      "subject": "农夫山泉股份有限公司",
+      "event": "农夫山泉\"媚日\"谣言与钟睒睒网络舆论风波",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "依法维权不应自动标为恐吓；销量变化不能单独证明声明效果。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。",
+        "经营指标与声明效果存在混杂，不能建立单一因果关系。"
+      ],
+      "existingSources": [
+        "https://www.guancha.cn/GongSi/2024_05_21_735484.shtml",
+        "https://time-weekly.com/post/311624",
+        "https://www.guancha.cn/politics/2024_11_27_756920.shtml",
+        "https://finance.sina.cn/stock/relnews/hk/2024-05-27/detail-inawrwwr3917472.d.html"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "威胁追责/恐吓网民"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E13-S1",
+      "subject": "AITO问界 / 赛力斯汽车",
+      "event": "山西侯平高速问界新M7 Plus追尾起火致3死事故",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "正文混合车企事故回应与法务声明，需拆分时间、主体、版本后评价。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "https://news.qq.com/rain/a/20240501A08GYO00",
+        "https://chedongxi.com/p/318608.html",
+        "https://zhuanlan.zhihu.com/p/695418710"
+      ],
+      "originalTags": [
+        "事实要素缺失（时间地点人物经过不全）",
+        "只有结论无依据",
+        "避重就轻/答非所问",
+        "威胁追责/恐吓网民",
+        "措辞冷漠无共情",
+        "与此前说法矛盾",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E13-S2",
+      "subject": "AITO问界 / 赛力斯汽车",
+      "event": "山西侯平高速问界新M7 Plus追尾起火致3死事故",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://www.guancha.cn/politics/2024_05_06_733817.shtml",
+        "https://www.cls.cn/detail/1668488",
+        "https://chedongxi.com/p/318608.html"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "措辞冷漠无共情",
+        "推责甩锅",
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E14-S1",
+      "subject": "张小泉股份有限公司",
+      "event": "张小泉\"菜刀拍蒜断刀\"及总经理\"中国人切菜方法不对\"风波",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://m.21jingji.com/article/20220719/herald/4da142ce82414877dee1037a555374f9.html",
+        "https://finance.sina.com.cn/chanjing/gsnews/2022-08-01/doc-imizirav6277266.shtml"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "态度傲慢/居高临下",
+        "处理过轻/不对称"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E14-S2",
+      "subject": "张小泉股份有限公司 / 时任总经理夏乾良",
+      "event": "张小泉\"菜刀拍蒜断刀\"及总经理\"中国人切菜方法不对\"风波",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://m.thepaper.cn/newsDetail_forward_19076573",
+        "https://xinwen.bjd.com.cn/content/s62d576dde4b0647f1b15b37f.html",
+        "https://news.qq.com/rain/a/20220719A028MP00"
+      ],
+      "originalTags": [
+        "避重就轻/答非所问",
+        "推责甩锅",
+        "模糊表述"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E15-S1",
+      "subject": "合肥三只羊网络科技有限公司",
+      "event": "三只羊\"香港美诚月饼\"虚假宣传事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。"
+      ],
+      "existingSources": [
+        "https://m.thepaper.cn/newsDetail_forward_28867879",
+        "https://m.gmw.cn/2024-09/27/content_1303857616.htm",
+        "https://m.mp.oeeee.com/a/BAAFRD0000202409261004096.html",
+        "https://m.mp.oeeee.com/a/BAAFRD0000202503231062165.html"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "只有结论无依据",
+        "官腔套话",
+        "没有后续时间表",
+        "事实要素缺失（时间地点人物经过不全）"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E16-S1",
+      "subject": "南昌高新区市场监督管理局昌东分局 / 江西工业职业技术学院",
+      "event": "江西\"鼠头鸭脖\"（指鼠为鸭）事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "同一日期、同一版本与高校库重复，应合并来源而非重复推荐。"
+      ],
+      "existingSources": [
+        "https://www.thepaper.cn/newsDetail_forward_23522346",
+        "https://www.rfa.org/mandarin/yataibaodao/huanjing/gt2-06192023022105.html",
+        "https://news.sciencenet.cn/htmlnews/2023/6/503034.shtm",
+        "https://m.huanqiu.com/article/4DLOefMgUgK"
+      ],
+      "originalTags": [
+        "只有结论无依据",
+        "事实要素缺失（时间地点人物经过不全）",
+        "泄露隐私/二次伤害",
+        "推责甩锅",
+        "过度维护当事人/护短",
+        "偷换概念",
+        "与此前说法矛盾"
+      ],
+      "verifiedSources": [],
+      "duplicateOf": "JXGY-2023-RAT-01"
+    },
+    {
+      "id": "E16-S2",
+      "subject": "江西省联合调查组（省教育厅、省公安厅、省国资委、省市场监督管理局）",
+      "event": "江西\"鼠头鸭脖\"（指鼠为鸭）事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "同一日期、同一版本与高校库重复，应合并来源而非重复推荐。"
+      ],
+      "existingSources": [
+        "https://www.peopleapp.com/column/30039455994-500000449810",
+        "https://www.thepaper.cn/newsDetail_forward_23522453",
+        "https://www.jx.chinanews.com.cn/news/2023/0618/80546.html"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "没有后续时间表"
+      ],
+      "verifiedSources": [],
+      "duplicateOf": "JXGY-2023-RAT-02"
+    },
+    {
+      "id": "E17-S1",
+      "subject": "国务院食品安全办（联合调查组：国家发展改革委、公安部、交通运输部、市场监管总局、国家粮食和储备局等）",
+      "event": "罐车运输食用植物油乱象（油罐车混装）事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "混合",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "调查处置内容与对通报遗漏的质疑需分开；自媒体问题线索需补独立来源。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。",
+        "含社区或聚合线索，不能单独支撑公众总体反响。"
+      ],
+      "existingSources": [
+        "http://www.news.cn/20240825/35ea721fb54e44e18956ff03978ec121/c.html",
+        "https://world.chinadaily.com.cn/a/202408/25/WS66cc32bda310b35299d387b3.html",
+        "https://www.toutiao.com/article/7408801574018941478/",
+        "https://zh.wikipedia.org/wiki/2024%E5%B9%B4%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86%E9%A3%9F%E7%94%A8%E6%B2%B9%E7%BD%90%E8%BD%A6%E6%B7%B7%E8%BF%90%E4%BA%8B%E4%BB%B6"
+      ],
+      "originalTags": [
+        "回应迟缓",
+        "事实要素缺失（时间地点人物经过不全）",
+        "模糊表述"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "E18-S1",
+      "subject": "河北省张家口市康保县人民政府",
+      "event": "河北康保\"甲醛白菜\"事件",
+      "sourceFile": "企业声明案例.json",
+      "materialStatus": "摘录",
+      "originalRating": "好",
+      "status": "待补证",
+      "verification": "本地记录审查；未完成外部逐句核验",
+      "reasons": [
+        "当日通报与行政行动不能直接推出普遍好评；需核对应评价主体。",
+        "仅摘录：不能凭未收录内容判定全文缺少事实、歉意、渠道或时间表。",
+        "需区分初次回应与最终通报；调查未结束不自动构成只有结论或敷衍。",
+        "评价范围或因果措辞超出可直接确认范围，需定位原文评价主体。"
+      ],
+      "existingSources": [
+        "https://m.thepaper.cn/newsDetail_forward_33844166",
+        "https://www.sohu.com/a/1066716071_104675",
+        "https://www.huxiu.com/article/4892211.html",
+        "http://www.ce.cn/cysc/sp/info/202608/t20260827_3172304.shtml"
+      ],
+      "originalTags": [
+        "没有后续时间表"
+      ],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-46ca6a5cb56b237f",
+      "subject": "多所高校",
+      "event": "高校/学校舆情总体外溢（温州学校男厕摄像头、南京审计大学和华南理工偷拍、耿同学举报学术造假、上海交大学生诚信事件、上海二工大“杀哥”事件、武汉大学开放校园争议、OPPO文案牵连武大校友）",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "个案外溢为治理能力审视",
+        "隐私保护",
+        "学术诚信",
+        "学生权益"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-241d0e428e73c184",
+      "subject": "招考部门/教育部门",
+      "event": "考务争议通报方式（泛指）",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "只说已处理",
+        "缺规则依据",
+        "缺处置过程",
+        "缺申诉救济渠道"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-d2287fa39d51512d",
+      "subject": "海南省考试局",
+      "event": "海南省高考语文科目条形码编制有误",
+      "sourceFile": "上海交通大学_20260920140548.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "混合",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "处置及时",
+        "考务组织疏漏",
+        "仍引发社会关注"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-8af8c3366414e2e5",
+      "subject": "西安市教育局",
+      "event": "西安中考“回流生”争议",
+      "sourceFile": "上海交通大学_20260920140548.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "混合",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "已用数据回应",
+        "数据公开不足",
+        "招生公平质疑",
+        "暗箱操作想象"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-f01616da2e9730b8",
+      "subject": "考点/当地（报告未点名机构）",
+      "event": "河南开封女考生安检视频被传网后遭网暴弃考",
+      "sourceFile": "上海交通大学_20260920140548.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "考生影像泄露",
+        "当事人保护不足",
+        "二次伤害",
+        "网络暴力"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-60ad17f9996d9205",
+      "subject": "六安警方",
+      "event": "安徽六安男子发布高考代考谣言被抓",
+      "sourceFile": "上海交通大学_20260920140548.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "谣言打击"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-9f2649962b55c896",
+      "subject": "高校",
+      "event": "高校AI写作/查重争议处理",
+      "sourceFile": "上海交通大学_20260920140548.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "一刀切",
+        "简单封杀",
+        "缺复议救济机制",
+        "学术诚信"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-e818d73349d11021",
+      "subject": "医学院/医疗科研机构",
+      "event": "协和“4+4”事件",
+      "sourceFile": "上海交通大学_20260920140625.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "招生公平质疑",
+        "响应不及时",
+        "缺权威发布"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-c0ed9adcd4c1990a",
+      "subject": "高校/医疗科研机构",
+      "event": "“子宫肌瘤”论文事件",
+      "sourceFile": "上海交通大学_20260920140625.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "学术诚信",
+        "个案外溢到制度质疑",
+        "学术审查制度缺陷"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-5a9035476cb8c9e2",
+      "subject": "教育部门/中学",
+      "event": "高中“双休”政策争议",
+      "sourceFile": "上海交通大学_20260920140625.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "政策口径上下不一致",
+        "基层执行不协调",
+        "家长焦虑"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-8741ed85da9e662e",
+      "subject": "赛事方/医疗机构",
+      "event": "蓝桥杯作弊、违规试管婴儿等争议性事件",
+      "sourceFile": "上海交通大学_20260920140625.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "学术诚信",
+        "社会公平",
+        "情绪参与度高"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-cbc4bb20e724e54f",
+      "subject": "高校、中学",
+      "event": "高校、中学教室图书馆宿舍供暖保障不力",
+      "sourceFile": "上海交通大学_20260920140540.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "后勤保障失职",
+        "未主动排查",
+        "学生反馈渠道不畅",
+        "损害学校声誉"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-f9be915727e71efd",
+      "subject": "中小学",
+      "event": "中小学“家长护学岗”强制摊派",
+      "sourceFile": "上海交通大学_20260920140540.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "变相强制摊派",
+        "责任边界不清",
+        "教育形式主义"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-095a945bb826406d",
+      "subject": "郑州某中学",
+      "event": "郑州某中学家长下跪被学生蒙眼踩背",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "活动设计失当",
+        "事后致歉",
+        "价值观争议"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-1f6c40b2d5af865e",
+      "subject": "中小学",
+      "event": "开学前后教育收费（代收费、校服费、餐费、课后服务费）",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "收费解释不清",
+        "变相收费",
+        "个案升级为群体舆情"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-b8cf40053d31fae7",
+      "subject": "当地官方",
+      "event": "青海4名评标专家因送餐延误拒绝评标",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "通报简略",
+        "回避核心疑点",
+        "通报逻辑有漏洞",
+        "重处置轻解读",
+        "发布后无跟进答疑",
+        "引发次生质疑"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-1345d60a61a577fc",
+      "subject": "当地官方",
+      "event": "山东滕州汽车撞人事件",
+      "sourceFile": "上海交通大学_20260920140625.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "官方沉默",
+        "不透明",
+        "回应迟缓",
+        "信任度下降"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-caae4fce03f353b2",
+      "subject": "监管部门",
+      "event": "北京“鹅腿阿姨”鸭腿冒充鹅腿",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "调查结果迟迟不发布",
+        "缺乏明确结论",
+        "监管效率质疑"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-bfee857751267483",
+      "subject": "当地官方",
+      "event": "山东临沂沂河新区社区爆炸",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "口径前后不一致",
+        "准确性受质疑",
+        "透明度受质疑"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-8e2b7b555ad8489a",
+      "subject": "杭州当地卫健部门",
+      "event": "杭州中医诊所违规重复使用一次性采血针",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "当日响应",
+        "处置结果具体",
+        "后续随访方案",
+        "逐一解答核心关切",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-302f380f8643e767",
+      "subject": "漳州市及多部门",
+      "event": "福建漳州杨梅违规使用添加剂/“泡药杨梅”",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "多轮通报",
+        "追责名单公开",
+        "全链条公开含监管失职",
+        "直面监管漏洞",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-0c7f7447b4a33712",
+      "subject": "监管部门",
+      "event": "福建漳州“泡药杨梅”通报的污名化风险提示",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "责任主体不清",
+        "整体污名化",
+        "产业性伤害"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-ed61c3450bfa3b76",
+      "subject": "湛江公安部门",
+      "event": "广东湛江三名15岁少年持械追打他人被拘",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "第一时间发声",
+        "公开法律依据",
+        "以案释法",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-e046b4a6ec74c689",
+      "subject": "中央网信办、国家铁路局、市场监管总局",
+      "event": "春运第三方购票平台变相强制收取服务费",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "多部门统一发声",
+        "公开约谈内容与整改要求",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-16acd1426c9d85ff",
+      "subject": "网信部门",
+      "event": "周星驰相关AI魔改视频版权争议",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "平台责任压实",
+        "发布治理通报"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-8671b765c77b210c",
+      "subject": "当事人、应急管理部官微、主流媒体",
+      "event": "湖南石门县基层女干部因佩戴金耳环遭网暴",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "多主体联动发声",
+        "当事人出镜澄清",
+        "还原完整背景",
+        "情绪驱动型舆情",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-1a8fe4a8d7dba78d",
+      "subject": "市场监管总局",
+      "event": "市场监管总局网络餐饮、网络食品新规解读发布会",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "发布会+多渠道",
+        "现场答问",
+        "政策解读到位",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-535944ff21862d8c",
+      "subject": "国务院食安办、农业农村部、市场监管总局",
+      "event": "河北康保“甲醛白菜”",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "多部门联合介入",
+        "后续检测结果待发布"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-82713508c099ae89",
+      "subject": "政府部门",
+      "event": "西藏地震伤亡数据动态公布引发误解",
+      "sourceFile": "上海交通大学_20260920140556.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "数据更新滞后",
+        "时间差信息差",
+        "被指瞒报",
+        "阴谋论扩散"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-d75f83236cf1a4cf",
+      "subject": "广西",
+      "event": "台风“美莎克”致广西南宁贵港159人遇难",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "伤亡数据发布",
+        "预警是否充分受追问",
+        "转移避险责任追问"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-0a7d455dd9a30998",
+      "subject": "武汉市文旅局",
+      "event": "郭德纲改编红色经典歌曲未报备被立案调查",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "需说明政策依据",
+        "文艺创作边界争议"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-908ddeb4f0053267",
+      "subject": "旬阳当地官方、警方",
+      "event": "陕西旬阳新郎婚礼前跳河传言",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "辟谣+查处",
+        "辟谣未终结议题",
+        "性别对立次生讨论"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-aa45a3f7c24f4303",
+      "subject": "利川市公安局",
+      "event": "湖北利川多人死亡交通事故",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "警情通报",
+        "伤亡数据公布"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-3f3c8a3de1d8f474",
+      "subject": "广州铁路公安处",
+      "event": "广州列车内猥亵7岁女童案",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "微博通报",
+        "事实+处置+在办说明"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-6ff953ff1e54c961",
+      "subject": "地方政府",
+      "event": "北方清洁取暖政策执行“一刀切”",
+      "sourceFile": "上海交通大学_20260920140540.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "一刀切",
+        "执行粗暴",
+        "政策解读缺温度",
+        "未说明过渡期安排"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-c4836ab6f46f04cf",
+      "subject": "基层政府",
+      "event": "秸秆禁烧执行简单化",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "一刀切",
+        "缺疏堵结合"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-8befe6573f1d4e7d",
+      "subject": "各地各部门",
+      "event": "烟花爆竹禁燃限放政策口径差异",
+      "sourceFile": "上海交通大学_20260920140556.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "跨地区口径不一",
+        "用词用语不一致",
+        "宣传解释不足"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-e780297aaddaa451",
+      "subject": "基层单位",
+      "event": "基层救助资金关系户、慰问“困难老人”家中摆五粮液、税务局职工上班玩手游",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "发布前未核实对象",
+        "宣传反噬",
+        "形式主义",
+        "资金公开不可核验"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-c0a826ad1115383e",
+      "subject": "基层环保监管部门",
+      "event": "武汉黄土坡村“62人患癌症和白血病”",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "调查慢",
+        "处理轻",
+        "结论糊",
+        "历史举报无回音",
+        "救济缺位",
+        "升级为公信力危机"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-fcd4bc8591b80ee6",
+      "subject": "事故调查主体",
+      "event": "东航MU5735长期未结调查",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "长期无最终结论",
+        "信息公开边界不清",
+        "家属对待方式受质疑",
+        "缺阶段性说明"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-ac5219b32d9e9436",
+      "subject": "小米",
+      "event": "小米SU7疑突然自行开走",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "口径术语化难懂",
+        "被解读为甩锅当事人",
+        "未正面回应责任归属"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-5a480ec79588d352",
+      "subject": "盒马",
+      "event": "盒马“贵妃粉耳”包装争议",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "混合",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "响应快",
+        "道歉下架仍难压热度",
+        "二次发酵"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-064aa40ddd44a5b5",
+      "subject": "大悦城商场",
+      "event": "三亚大悦城“天降红包雨”活动致人受伤",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "活动安全失控",
+        "事后道歉"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-653da98469e4bb69",
+      "subject": "得力",
+      "event": "得力辞退跛脚员工",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "个案外溢到残疾人就业保障议题"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-8cb99dc84e484748",
+      "subject": "电商平台/商家",
+      "event": "“731毒气实验室益智拼装积木”玩具上架",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "历史敏感题材商业化",
+        "平台审核失守"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-44073ad7abc69572",
+      "subject": "魅族科技",
+      "event": "魅族科技清明节广告文案“祭奠被干掉的广告”",
+      "sourceFile": "上海交通大学_20260920140549.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "营销触碰文化禁忌",
+        "节点文案失当"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-b590ca7bd090b8b6",
+      "subject": "索尼中国",
+      "event": "索尼中国影射烈士被禁言",
+      "sourceFile": "上海交通大学_20260920140549.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "涉军涉史红线",
+        "营销审查缺失"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-dae199a727edd335",
+      "subject": "OPPO",
+      "event": "OPPO母亲节文案争议",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "性别伦理符号处理失当",
+        "牵连第三方机构"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-2dc187ae07170ccd",
+      "subject": "豆包/平台方",
+      "event": "豆包AI虚假预约餐厅",
+      "sourceFile": "上海交通大学_20260920140535.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "AI功能误导用户",
+        "责任主体需明确",
+        "须承担解释补偿整改责任"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-f70e16f4b53df35f",
+      "subject": "时代峰峻",
+      "event": "重庆时代峰峻“十八楼”饭圈冲突",
+      "sourceFile": "上海交通大学_20260920140508.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "企业主体责任未落实",
+        "处置结果待公布",
+        "未成年人保护"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-c8fbd3b0a4360b2e",
+      "subject": "涉事企业",
+      "event": "“电科事件”（企业劳动权益）",
+      "sourceFile": "上海交通大学_20260920140549.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "劳动权益受损",
+        "内部反馈渠道缺失",
+        "作为警示案例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-b2a92776103cf06f",
+      "subject": "亚钾国际等上市公司",
+      "event": "亚钾国际等上市公司遭AI生成“小作文”谣言",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "AI造谣",
+        "企业被动受害"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-f51486a816e984f4",
+      "subject": "盒马",
+      "event": "盒马超市多地门店食品安全问题",
+      "sourceFile": "上海交通大学_20260920140542.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "食品安全",
+        "问题反复出现"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-5395f484fd016ea7",
+      "subject": "涉事单位（报告未点名）",
+      "event": "“撑伞事件”舆论多轮反转",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "信息补充过慢",
+        "碎片化截图",
+        "舆论多轮反转",
+        "情绪先于事实"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-001ba8c908416c32",
+      "subject": "造谣账号/平台",
+      "event": "伪“弱者控诉”摆拍（“孕妇买水果被骂引产”“盲人女孩盲道被撞”）",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "摆拍造假",
+        "情绪驱动",
+        "以事实辟谣效果有限"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-928ab1244451577b",
+      "subject": "公安部、公安部网安局",
+      "event": "公安部集中公布涉灾/网络谣言典型案例",
+      "sourceFile": "上海交通大学_20260920140701.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "好",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "典型案例集中曝光",
+        "以案示警",
+        "正面范例"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-15cdb228d0b084ac",
+      "subject": "以岭药业相关方/发文媒体",
+      "event": "连花清瘟防治甲流“神药”争议",
+      "sourceFile": "上海交通大学_20260920140556.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "宣传用语过度",
+        "专业结论传播失当"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-739f1cb3c9a563a5",
+      "subject": "警方/赛事方",
+      "event": "上海网球大师赛外籍女子干扰比赛",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "未评价",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。原资料也未作评价。"
+      ],
+      "originalTags": [
+        "涉外个案",
+        "现场处置"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    },
+    {
+      "id": "REPORT-703e9a05388983c4",
+      "subject": "政策主管部门",
+      "event": "K字签证政策被误读",
+      "sourceFile": "上海交通大学_20260920140721.docx",
+      "materialStatus": "风险报告摘录",
+      "originalRating": "差",
+      "status": "仅研究",
+      "verification": "结构与用途审查，非公开原文核验",
+      "reasons": [
+        "摘录是研究者分析，不是主体声明；缺少独立公开评价证据链。研究报告评级不能当作公众反响。"
+      ],
+      "originalTags": [
+        "政策解读不足",
+        "误读引发焦虑"
+      ],
+      "existingSources": [],
+      "verifiedSources": []
+    }
+  ]
+}

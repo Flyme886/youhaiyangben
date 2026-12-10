@@ -1,0 +1,225 @@
+{
+  "date": "2026-11-17",
+  "batch": 4,
+  "scope": "追加4个独立高校事件，避免以同事件多通报凑数量；仅离线补充",
+  "records": [
+    {
+      "id": "SDUT-2024-CAO-01",
+      "subject": "山东理工大学",
+      "event": "教师曹某师德失范处理",
+      "statementDate": "2024-07-25",
+      "statementExcerpt": "解除教师聘用合同",
+      "statementSource": "https://finance.sina.com.cn/jjxw/2024-07-25/doc-incfizkz8354043.shtml",
+      "excerptType": "公开报道所引声明短摘录，非全文",
+      "materialStatus": "短摘录＋来源链接，非全文",
+      "status": "可推荐（限定用途）",
+      "reaction": "齐鲁晚报王学钧专门评价该通报：虽然与人大通报形式相似，明确处置仍有价值；不能将文章所称好评当作全网抽样结果。",
+      "problem": "有相近表述不自动构成官腔或无效回应；应检查事实与措施是否对应。移交线索不等于已经司法定罪。",
+      "recommendationScope": "正面参照：具体措施比文案新颖更重要；不照搬未经核实的事件细节。",
+      "sources": [
+        {
+          "title": "齐鲁晚报／新浪｜山东理工大学看似拷贝的通报何以受好评",
+          "url": "https://finance.sina.com.cn/jjxw/2024-07-25/doc-incfizkz8354043.shtml",
+          "role": "通报内容与具名评论",
+          "locator": "王学钧2024-07-25；通报措施与形式相似的讨论",
+          "access": "已打开正文并核读搜索索引",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "title": "极目新闻／凤凰网｜网络曝光再处理不应是常态",
+          "url": "https://news.ifeng.com/c/8bVCOPzW3EZ",
+          "role": "具名评论及通报转述",
+          "locator": "吴双建；调查处置与日常监督讨论",
+          "access": "搜索索引正文核读",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "reviewedTags": [
+        "具体措施",
+        "模板不等于无效"
+      ],
+      "verification": "关键命题及评价主体核验；不代表全网民意或全文逐字校勘",
+      "reasons": [
+        "原始图版归档及全文校勘尚待完善",
+        "不用于本条未核实事项的推荐"
+      ],
+      "reviewedOn": "2026-11-17",
+      "eventKey": "SDUT-2024-CAO",
+      "sourceFile": "高校案例补证-2026-11-17-第四批.json",
+      "supplementFile": "高校案例补证-2026-11-17-第四批.json",
+      "originalRating": null,
+      "originalTags": [],
+      "existingSources": [],
+      "verifiedSources": [
+        "https://finance.sina.com.cn/jjxw/2024-07-25/doc-incfizkz8354043.shtml",
+        "https://news.ifeng.com/c/8bVCOPzW3EZ"
+      ]
+    },
+    {
+      "id": "USC-2023-HE-01",
+      "subject": "南华大学",
+      "event": "学生恶意P图造谣侵害他人",
+      "statementDate": "2023-03-21",
+      "statementExcerpt": "给予该生开除学籍处分",
+      "statementSource": "https://legalinfo.moj.gov.cn/zhfxfzrd/202303/t20230322_474889.html",
+      "excerptType": "公开报道所引声明短摘录，非全文",
+      "materialStatus": "短摘录＋来源链接，非全文",
+      "status": "可推荐（限定用途）",
+      "reaction": "环球人物杂志评论支持南华等校严肃处理，也记录了反对处分过重的声音，并明确反驳此观点；这是媒体立场和观察。",
+      "problem": "评论支持处置，不证明通报全部措辞优良；不能用涉事学生成绩或推免资格替代对行为本身的判断。",
+      "recommendationScope": "对照参照：校内处分与警方调查衔接，避免以学业成绩淡化侵害。",
+      "sources": [
+        {
+          "title": "中国普法／司法部智慧普法平台｜男生盗用女生照片被开除学籍",
+          "url": "https://legalinfo.moj.gov.cn/zhfxfzrd/202303/t20230322_474889.html",
+          "role": "法治日报通报报道转载",
+          "locator": "3月21日调查核实、警方行政处罚、学校处分",
+          "access": "搜索索引正文核读",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "title": "环球人物｜赞美维权的女生，造谣者才应该羞耻审判",
+          "url": "https://www.globalpeople.com.cn/waphtml/channel/44/74251.html",
+          "role": "媒体评论",
+          "locator": "2023-03-23；南华、苏大、中科大处分评价",
+          "access": "已读页面正文",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "reviewedTags": [
+        "处分依据",
+        "受害者保护"
+      ],
+      "verification": "关键命题及评价主体核验；不代表全网民意或全文逐字校勘",
+      "reasons": [
+        "原始图版归档及全文校勘尚待完善",
+        "不用于本条未核实事项的推荐"
+      ],
+      "reviewedOn": "2026-11-17",
+      "eventKey": "USC-2023-HE",
+      "sourceFile": "高校案例补证-2026-11-17-第四批.json",
+      "supplementFile": "高校案例补证-2026-11-17-第四批.json",
+      "originalRating": null,
+      "originalTags": [],
+      "existingSources": [],
+      "verifiedSources": [
+        "https://legalinfo.moj.gov.cn/zhfxfzrd/202303/t20230322_474889.html",
+        "https://www.globalpeople.com.cn/waphtml/channel/44/74251.html"
+      ]
+    },
+    {
+      "id": "XMU-2014-WU-01",
+      "subject": "厦门大学",
+      "event": "吴春明师德失范调查处理",
+      "statementDate": "2014-10-14",
+      "statementExcerpt": "开除党籍、撤销教师资格",
+      "statementSource": "https://ihep.cas.cn/kxcb/cmsm/2014/202210/P020221014590399608554.pdf",
+      "excerptType": "公开报道所引声明短摘录，非全文",
+      "materialStatus": "短摘录＋来源链接，非全文",
+      "status": "可推荐（限定用途）",
+      "reaction": "人民网贺迎春梳理的评论肯定公布处理结果回应关切，但追问调查期间的信息公开；举报者对处分范围也表达不满。",
+      "problem": "公众需要了解调查进度和处置边界。各方对责任认定的主张不是司法结论，不能照录为已证实犯罪。",
+      "recommendationScope": "问题参照：长期调查中提供可披露进展，说明处置与后续程序；不评价未核实指控。",
+      "sources": [
+        {
+          "title": "光明日报｜厦大处理吴春明，公开版面存档",
+          "url": "https://ihep.cas.cn/kxcb/cmsm/2014/202210/P020221014590399608554.pdf",
+          "role": "2014-10-16报道的机构存档，非2022年新事件",
+          "locator": "第6版；马跃华，10月14日通报及处分",
+          "access": "PDF搜索索引正文核读",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "title": "人民网｜专家：应该追究厦大博导吴春明法律责任",
+          "url": "https://edu.people.com.cn/n/2014/1016/c1006-25848114.html",
+          "role": "记者梳理多方评价，非司法裁决",
+          "locator": "贺迎春2014-10-16；校方处理为何需要三个月段",
+          "access": "页面超时；完整搜索索引正文核读",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "reviewedTags": [
+        "调查进度",
+        "处置边界"
+      ],
+      "verification": "关键命题及评价主体核验；不代表全网民意或全文逐字校勘",
+      "reasons": [
+        "原始图版归档及全文校勘尚待完善",
+        "不用于本条未核实事项的推荐"
+      ],
+      "reviewedOn": "2026-11-17",
+      "eventKey": "XMU-2014-WU",
+      "sourceFile": "高校案例补证-2026-11-17-第四批.json",
+      "supplementFile": "高校案例补证-2026-11-17-第四批.json",
+      "originalRating": null,
+      "originalTags": [],
+      "existingSources": [],
+      "verifiedSources": [
+        "https://ihep.cas.cn/kxcb/cmsm/2014/202210/P020221014590399608554.pdf",
+        "https://edu.people.com.cn/n/2014/1016/c1006-25848114.html"
+      ]
+    },
+    {
+      "id": "SDU-2019-BUDDY-01",
+      "subject": "山东大学",
+      "event": "中外学生学伴项目争议",
+      "statementDate": "2019-07-12",
+      "statementExcerpt": "对此我们深表歉意",
+      "statementSource": "https://ycpai.ycwb.com/ycppad/content/2019-07/12/content_449532.html",
+      "excerptType": "公开报道所引声明短摘录，非全文",
+      "materialStatus": "短摘录＋来源链接，非全文",
+      "status": "可推荐（限定用途）",
+      "reaction": "红网转载清博舆论分析批评道歉未充分回应公平性争议；此为分析者判断，不能将其措辞当作全体公众反响。",
+      "problem": "校方承认报名选项不当并否认网上特定配对说法。改进重点是具体评估安排和后续公开，不能复述性别、国籍污名化传言。",
+      "recommendationScope": "问题参照：承认具体管理疏漏、澄清传言之后交代整改评估；不用传言作案例事实。",
+      "sources": [
+        {
+          "title": "山东大学／羊城派｜学伴项目情况说明",
+          "url": "https://ycpai.ycwb.com/ycppad/content/2019-07/12/content_449532.html",
+          "role": "校方说明转载",
+          "locator": "报名表选项、配对说法澄清、评估承诺",
+          "access": "搜索索引核读，并与新华社转载交叉核对",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "title": "新华网转载中新网｜山东大学就学伴项目致歉",
+          "url": "https://www.xinhuanet.com/politics/2019-07/12/c_1124745791.htm",
+          "role": "同一声明的报道，非独立反响证据",
+          "locator": "2019-07-12 承认审核把关不严",
+          "access": "搜索索引正文核读",
+          "checkedOn": "2026-11-17"
+        },
+        {
+          "title": "红网转载清博舆论｜学伴事件舆情复盘",
+          "url": "https://yuqing.rednet.cn/content/2019/07/16/8196105.html",
+          "role": "机构分析文章",
+          "locator": "2019-07-16；对7月12日道歉及回应重点的评价",
+          "access": "已读页面及搜索索引正文",
+          "checkedOn": "2026-11-17"
+        }
+      ],
+      "reviewedTags": [
+        "整改安排",
+        "澄清传言",
+        "核心问题回应"
+      ],
+      "verification": "关键命题及评价主体核验；不代表全网民意或全文逐字校勘",
+      "reasons": [
+        "原始图版归档及全文校勘尚待完善",
+        "不用于本条未核实事项的推荐"
+      ],
+      "reviewedOn": "2026-11-17",
+      "eventKey": "SDU-2019-BUDDY",
+      "sourceFile": "高校案例补证-2026-11-17-第四批.json",
+      "supplementFile": "高校案例补证-2026-11-17-第四批.json",
+      "originalRating": null,
+      "originalTags": [],
+      "existingSources": [],
+      "verifiedSources": [
+        "https://ycpai.ycwb.com/ycppad/content/2019-07/12/content_449532.html",
+        "https://www.xinhuanet.com/politics/2019-07/12/c_1124745791.htm",
+        "https://yuqing.rednet.cn/content/2019/07/16/8196105.html"
+      ]
+    }
+  ]
+}

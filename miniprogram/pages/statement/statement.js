@@ -1,47 +1,25 @@
+const { fallbackDraft } = require('../../utils/statement-fallback');
+const { draftText, draftIssues } = require('../../utils/statement-draft');
+const { request } = require('../../utils/request');
 const { detectStatement, getCases } = require('../../services/statement');
 const { shouldDisableBlur } = require('../../utils/ui');
 
 /* ---------------- 案例参考（与服务器网页版 statement.html 的逻辑一致） ---------------- */
 
-/** 问题编号 → 案例库「问题标签」里的关键词（任一关键词被标签包含即算匹配） */
-const CASE_TAG_MAP = {
-  B1: ['事实要素缺失'], B2: ['只有结论'], B3: ['依据', '格式不规范'], B4: ['模糊表述'],
-  D1: ['官腔套话'], D3: ['威胁', '恐吓', '傲慢'], E1: ['泄露隐私'], E3: ['没有后续', '时间表'],
-  A3: ['格式不规范'], A4: ['回应迟缓'], C1: ['避重就轻', '答非所问'],
-  C3: ['处理过轻', '不对称'], E2: ['程序', '只有结论', '事实要素缺失'], B5: ['矛盾'],
-  C5: ['护短', '过度维护'], D2: ['冷漠', '共情'], A1: ['格式不规范', '回应迟缓'],
-  A2: ['格式不规范', '落款', '日期'], C2: ['偷换概念'], C4: ['推责', '甩锅'], D4: ['傲慢', '格式不规范']
-};
+const { references, catalog } = require('../../utils/statement-cases');
 
-const REACTION_CLS = { 好: 'good', 差: 'bad', 混合: 'mixed' };
-const KIND_LABEL = { full: '声明全文', excerpt: '声明摘录', no_statement: '无声明记录', report: '风险研判报告摘录' };
-
-function findRefCases(cases, issueId) {
-  const keys = CASE_TAG_MAP[issueId] || [];
-  if (!keys.length) return [];
-  return (cases || []).filter((c) =>
-    (c['问题标签'] || []).some((tag) => keys.some((k) => String(tag).indexOf(k) !== -1))
-  );
+function flattenCases(groups) {
+  return groups.reduce((all, group) => all.concat(group.items.map((c) => ({
+    id: c.id, reaction: c.rating || '未评价',
+    rvCls: ({ 好: 'good', 差: 'bad', 混合: 'mixed' })[c.rating] || 'none',
+    kindLabel: c.contentLabel, groupLabel: group.title, sourceFile: c.sourceFile,
+    party: c.subject, event: c.event, brief: c.summary,
+    full: c.fullText, url: c.url, evidence: c.evidence
+  }))), []);
 }
 
-function normCase(c) {
-  const reaction = c['反响'] || '未评价';
-  return {
-    id: c.id,
-    reaction,
-    rvCls: REACTION_CLS[reaction] || 'none',
-    kindLabel: KIND_LABEL[c['资料类型']] || '',
-    party: c['主体'] || '',
-    event: c['事件'] || '',
-    brief: c['事件简述'] || '',
-    full: c['全文'] || '',
-    url: c['原文URL'] || '',
-    evidence: (c['反响证据'] || []).map((e) => ({
-      source: e && e['来源'] ? e['来源'] : '',
-      point: e && e['要点'] ? e['要点'] : '',
-      url: e && e['URL'] ? e['URL'] : ''
-    }))
-  };
+function findRefCases(cases, issueId) {
+  return flattenCases(references(cases, issueId));
 }
 
 const VERDICT_CLS = {
@@ -55,6 +33,16 @@ const SEV_CLS = { high: 'bad', medium: 'warn', low: 'muted' };
 const SEV_ORDER = { high: 0, medium: 1, low: 2 };
 
 const ELEMENTS = ['时间', '地点', '人物', '经过', '结果'];
+
+function eventContext(event) {
+  if (!event) return '';
+  // Keep the full selected snapshot in page state; send a bounded, labelled excerpt.
+  return '关联监测材料（未经独立核实；以下为节选，完整快照保留在事件卡片）：\n' +
+    String(event.title || '').slice(0, 200) + '\n' +
+    String(event.date_evidence || '').slice(0, 300) + '\n' +
+    String(event.summary || '').slice(0, 1500) + '\n来源：' +
+    (event.sources || []).slice(0, 3).map(s => String(s.url || '').slice(0, 300)).join('\n');
+}
 
 /** 从「缺：时间、人物/身份、经过」这类证据文本里，取出五个要素中被点名的那些 */
 function missingElements(evidence) {
@@ -98,7 +86,8 @@ Page({
     nav: { top: 20, height: 32, bottom: 60 },
     noBlur: false,
     form: { text: '', title: '', context: '', questions: '', history: '' },
-    extraOpen: false,
+    extraOpen: false, materialsOpen: false, previewOpen: false,
+    specializedOpen: false, draftPreview: '', draftIssues: [], templateMatches: null, templateError: '', draft: null, draftBusy: false, draftStale: false, classification: null, classificationBusy: false, classificationError: '', rawInput: '', intakeBusy: false, intakeMessage: '', candidates: [], eventMessage: '', selectedEvent: null, unknowns: '', intakeStatus: 'idle', analysisStarted: false, workspaceMessage: '',
     loading: false,
     result: null,
     error: '',
@@ -113,7 +102,7 @@ Page({
     });
     this._cases = [];
     this._casesPromise = null;
-    this.loadCases();
+    this.loadCases().catch(() => {});
   },
 
   /* ---------------- 案例库 ---------------- */
@@ -147,10 +136,10 @@ Page({
   onOpenRefs(e) {
     const id = e.currentTarget.dataset.id;
     const finding = (this._findings || []).find((f) => f.id === id);
-    if (!finding || !CASE_TAG_MAP[id]) return;
+    if (!finding) return;
 
     const open = () => {
-      const refs = findRefCases(this._cases, id).map(normCase);
+      const refs = findRefCases(this._cases, id);
       if (!refs.length) {
         wx.showToast({ title: '这类问题还没有收录案例', icon: 'none' });
         return;
@@ -174,6 +163,12 @@ Page({
       });
   },
 
+  onOpenAllRefs() {
+    this.loadCases().then((cases) => {
+      this.setData({ refsOpen: true, refs: flattenCases(catalog(cases)) });
+    }).catch(() => wx.showToast({ title: '案例库加载失败，请稍后重试', icon: 'none' }));
+  },
+
   onCloseRefs() {
     this.setData({ refsOpen: false });
   },
@@ -195,25 +190,235 @@ Page({
     if (tabBar) tabBar.setData({ selected: 1 });
   },
 
+  async onGenerateTemplate(e) {
+    if (this.data.draftBusy || !this.data.classification) return;
+    if (this.data.draft) {
+      const choice = await new Promise(resolve => wx.showModal({title:'替换当前草稿？', content:'生成新模板会替换当前编辑内容，请先复制保留。', success:resolve, fail:()=>resolve({confirm:false})}));
+      if (!choice.confirm) return;
+    }
+    if (!this.data.classification) return;
+    const version = this._classificationVersion;
+    this.setData({draftBusy:true, templateError:''});
+    try {
+      const draft = await request({url:'/statements/template-draft', method:'POST', data:{text:this._classificationMaterial, classification:this.data.classification, template_id:e.currentTarget.dataset.id}, showError:false});
+      if (version === this._classificationVersion) { this.setData({draft, draftStale:false}); this.refreshDraft(); }
+    } catch (err) {
+      if (version === this._classificationVersion) this.setData({templateError:err.code === 404 ? '暂时无法生成草稿，请稍后重试。' : (err.message || '模板生成失败')});
+    } finally {
+      if (version === this._classificationVersion) this.setData({draftBusy:false});
+    }
+  },
+
+  onToggleMaterials() {
+    this.setData({materialsOpen: !this.data.materialsOpen});
+  },
+
+  onTogglePreview() {
+    this.setData({previewOpen: !this.data.previewOpen});
+  },
+
+  onToggleSpecialized() {
+    this.setData({specializedOpen: !this.data.specializedOpen});
+  },
+
+  refreshDraft() {
+    this.setData({draftPreview:draftText(this.data.draft), draftIssues:draftIssues(this.data.draft, this.data.draftStale)});
+  },
+
+  onDraftInput(e) {
+    const field = e.currentTarget.dataset.field;
+    if (['title','signature','date'].includes(field)) this.setData({['draft.'+field]:e.detail.value});
+    else this.setData({['draft.paragraphs['+e.currentTarget.dataset.index+'].text']:e.detail.value});
+    this._reviewVersion = (this._reviewVersion || 0) + 1;
+    this.setData({result:null, loading:false});
+    this.refreshDraft();
+  },
+
+  onToggleDraftParagraph(e) {
+    const index = Number(e.currentTarget.dataset.index);
+    const paragraph = this.data.draft && this.data.draft.paragraphs[index];
+    if (!paragraph || paragraph.necessity === '必需') return;
+    this.setData({['draft.paragraphs['+index+'].omitted']:!paragraph.omitted, result:null, loading:false});
+    this._reviewVersion = (this._reviewVersion || 0) + 1;
+    this.refreshDraft();
+  },
+
+  onCopyWorkingDraft() {
+    if (this.data.draft) wx.setClipboardData({data:draftText(this.data.draft)});
+  },
+
+  onCopyDraft() {
+    this.refreshDraft();
+    if (this.data.draftIssues.length) {
+      wx.showToast({title:'请先完成草稿下方的待补充项',icon:'none'}); return;
+    }
+    wx.setClipboardData({data:this.data.draftPreview});
+  },
+
+  onReviewDraft() {
+    this.refreshDraft();
+    if (this.data.draftIssues.length) {
+      wx.showToast({title:'请先补齐内容并核对模板',icon:'none'}); return;
+    }
+    if (this.data.draftPreview.length > 20000) {
+      this.setData({error:'草稿超过20000字，请精简后检查。'}); return;
+    }
+    this.setData({'form.text':this.data.draftPreview, 'form.title':this.data.draft.title, loading:false});
+    return this.onDetect();
+  },
+
+  invalidateClassification() {
+    this._classificationVersion = (this._classificationVersion || 0) + 1;
+    this.setData({classification: null, classificationBusy: false, classificationError: '', templateMatches: null, templateError: '', draftStale: !!this.data.draft, draftBusy: false});
+    if (this.data.draft) this.refreshDraft();
+  },
+
+  async onClassify() {
+    if (this.data.classificationBusy) return;
+    const form = this.data.form;
+    const text = [form.text, form.context, form.questions, form.history].filter(Boolean).join('\n') || this.data.rawInput;
+    const material = text + '\n' + eventContext(this.data.selectedEvent);
+    this.invalidateClassification();
+    if (!material.trim()) return;
+    if (material.length > 20000) {
+      this.setData({classificationError: '分类材料超过20000字，请精简材料；未截断或丢弃来源。'});
+      return;
+    }
+    const version = this._classificationVersion;
+    this.setData({classificationBusy: true});
+    try {
+      const result = await request({url:'/statements/classify', method:'POST', data:{text:material}, timeout:90000, showError:false});
+      if (version !== this._classificationVersion) return;
+      if (!result.available) this.setData({classificationError:result.message || '分类暂不可用，可重新分类。'});
+      else {
+        this.setData({classification:result});
+        if (this.data.draft && this.data.draft.template_id === 'ORIGINAL') { this.setData({draftStale:false}); this.refreshDraft(); }
+        this._classificationMaterial = material;
+        try {
+          const matches = await request({url:'/statements/template-candidates', method:'POST', data:{text:material, classification:result}, showError:false});
+          if (version === this._classificationVersion) {
+            this.setData({templateMatches:matches});
+            if (!this.data.draft && matches.recommended_template_id) await this.onGenerateTemplate({currentTarget:{dataset:{id:matches.recommended_template_id}}});
+          }
+        } catch (err) {
+          if (version === this._classificationVersion) this.setData({templateError:err.code === 404 ? '暂时无法推荐写法，可先编辑草稿，稍后重试。' : (err.message || '模板匹配失败，请重新分类。')});
+        }
+      }
+    } catch (e) {
+      if (version === this._classificationVersion) this.setData({classificationError:e.code === 404 ? '暂时无法识别事件类型，可先编辑草稿，稍后重试。' : (e.message || '分类失败，请重试。')});
+    } finally {
+      if (version === this._classificationVersion) {
+        this.setData({classificationBusy:false});
+        if (!this.data.draft) { this.setData({draft:fallbackDraft(), draftStale:false}); this.refreshDraft(); }
+      }
+    }
+  },
+
+  onRawInput(e) {
+    this.invalidateClassification();
+    clearTimeout(this._problemTimer);
+    this._reviewVersion = (this._reviewVersion || 0) + 1;
+    this._intakeVersion = (this._intakeVersion || 0) + 1;
+    this.setData({ analysisStarted: false, intakeBusy: false, loading: false, error: '', intakeMessage: '', eventMessage: '', unknowns: '', workspaceMessage: '', rawInput: e.detail.value, candidates: [], selectedEvent: null, result: null, extraOpen: false, form: { text: '', title: '', context: '', questions: '', history: '' } });
+  },
+
+  async onPrepare() {
+    const text = this.data.rawInput.trim();
+    if (this.data.intakeBusy || this.data.loading) return;
+    if (!text) { this.setData({error: '请先输入声明或事件背景'}); return; }
+    this.invalidateClassification();
+    this._reviewVersion = (this._reviewVersion || 0) + 1;
+    clearTimeout(this._problemTimer);
+    this._eventToken = (this._eventToken || 0) + 1;
+    const version = this._intakeVersion = (this._intakeVersion || 0) + 1;
+    this.setData({ form: {text: '', title: '', context: '', questions: '', history: ''}, unknowns: '', intakeMessage: '', intakeStatus: 'loading', analysisStarted: true, error: '', workspaceMessage: '', intakeBusy: true, selectedEvent: null, candidates: [], result: null, eventMessage: '正在查找相关事件…' });
+    const current = () => version === (this._intakeVersion || 0);
+    const intakeTask = request({url: '/statements/intake', method: 'POST', data: {text}, timeout: 90000, showError: false})
+        .then(r => { if (current()) this.setData({ extraOpen: true, intakeStatus: r.available === false ? 'failed' : 'ready', intakeMessage: r.message, unknowns: r.unknowns, 'form.text': r.statement, 'form.context': r.background, 'form.questions': r.questions }); })
+        .catch(e => { if (current()) this.setData({extraOpen: true, intakeStatus: 'failed', intakeMessage: e.code === 404 ? '当前服务器尚未提供材料分析接口，分析未完成。原始输入已保留。' : '材料分析失败：' + (e.message || '请稍后重试'), 'form.context': text}); });
+    // Optional retrieval never gates classification or template availability.
+    this._eventSearchTask = request({url: '/statements/event-candidates', method: 'POST', data: {text}, timeout: 60000, showError: false})
+        .then(r => { if (current()) this.setData({candidates: r.candidates, eventMessage: (r.candidates || []).length ? '找到可能相关的事件，可选择补充背景。' : '未找到相关事件，可继续编辑。'}); })
+        .catch(e => { if (current()) this.setData({eventMessage: '暂时无法查找相关事件，可继续编辑。'}); });
+    await intakeTask;
+    if (!current()) return;
+    this.setData({intakeBusy: false});
+    if (current() && !this.data.draft && this.data.form.text.trim()) {
+      // Keep the user's existing text as the single editing surface, never replace it with empty slots.
+      this.setData({draft:{template_id:'ORIGINAL', template_name:'现有声明', title:this.data.form.title || '', signature:'', date:'',
+        paragraphs:[{id:'ORIGINAL:1',name:'正文',necessity:'必需',text:this.data.form.text}]}, draftStale:false});
+      this.refreshDraft();
+    }
+    if (current()) { await this.onClassify(); if (current()) await this.onDetect(); }
+  },
+
+  async onSelectEvent(e) {
+    const version = this._intakeVersion || 0;
+    const token = this._eventToken = (this._eventToken || 0) + 1;
+    try {
+      const candidate = this.data.candidates.find(c => String(c.id) === String(e.currentTarget.dataset.id));
+      if (!candidate) return;
+      // Freeze precisely the candidate the user saw; later refreshes must not alter its evidence.
+      const event = JSON.parse(JSON.stringify(candidate));
+      if (version === (this._intakeVersion || 0) && token === this._eventToken) {
+        this.setData({selectedEvent: event});
+        this.scheduleProblems();
+      }
+    } catch (err) { this.setData({eventMessage: err.message || '读取事件失败'}); }
+  },
+
+  onClearEvent() {
+    this._eventToken = (this._eventToken || 0) + 1;
+    this.setData({selectedEvent: null});
+    this.scheduleProblems();
+  },
+
   onInput(e) {
     this.setData({ ['form.' + e.currentTarget.dataset.field]: e.detail.value });
+    this.scheduleProblems();
   },
 
   onToggleExtra() {
     this.setData({ extraOpen: !this.data.extraOpen });
   },
 
+  scheduleProblems() {
+    this.invalidateClassification();
+    clearTimeout(this._problemTimer);
+    this._reviewVersion = (this._reviewVersion || 0) + 1;
+    this.setData({result: null, loading: false, error: ''});
+    if (this.data.analysisStarted && !this.data.intakeBusy) {
+      this._problemTimer = setTimeout(async () => { await this.onClassify(); await this.onDetect(); }, 900);
+    }
+  },
+
+  onUnload() {
+    this.invalidateClassification();
+    clearTimeout(this._problemTimer);
+    this._reviewVersion = (this._reviewVersion || 0) + 1;
+    this._intakeVersion = (this._intakeVersion || 0) + 1;
+  },
+
   onDetect() {
     const { form, loading } = this.data;
     if (loading) return;
+    const version = this._reviewVersion = (this._reviewVersion || 0) + 1;
     if (!form.text.trim()) {
-      this.setData({ error: '请先粘贴声明全文' });
+      this.setData({ result: null, workspaceMessage: this.data.intakeStatus === 'failed' ? '自动整理暂不可用，已保留输入并继续提供模板骨架；请按实际情况补充。' : '材料已整理，可在下方选择推荐的大类基础模板，填写后检查草稿。' });
       return;
     }
-    this.setData({ loading: true, error: '', result: null });
+    const context = [form.context, eventContext(this.data.selectedEvent)].filter(Boolean).join('\n');
+    if (context.length > 5000 || form.questions.length > 3000) {
+      this.setData({error: '背景及关联材料超过检测接口容量，请精简背景或取消关联后继续；原始材料仍保留。'});
+      return;
+    }
+    this.setData({ loading: true, workspaceMessage: '', error: '', result: null });
 
-    detectStatement(form)
+    return detectStatement(Object.assign({}, form, {
+      context
+    }))
       .then((res) => {
+        if (version !== this._reviewVersion) return;
         const overall = (res.verdict && res.verdict.overall) || '';
         const ruleFindings = (res.rule || []).map(normFinding);
         const judgeFindings = ((res.judge && res.judge.findings) || [])
@@ -227,7 +432,7 @@ Page({
         this.setData({
           loading: false,
           result: {
-            verdictLabel: overall || '已研判',
+            verdictLabel: res.judge && res.judge.available === false ? '仅完成规则检查' : (overall || '已分析'),
             verdictCls: VERDICT_CLS[overall] || 'ok',
             problemCount: findings.length,
             hasProblems: findings.length > 0,
@@ -237,6 +442,7 @@ Page({
         });
       })
       .catch((err) => {
+        if (version !== this._reviewVersion) return;
         this.setData({
           loading: false,
           error: (err && err.message) || '研判未完成，请稍后重试'

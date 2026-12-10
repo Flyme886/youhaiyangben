@@ -37,7 +37,10 @@ function silentLogin(silent) {
         setOpenid(res.openid);
         return res;
       })
-      .catch(() => null);
+      .catch((err) => {
+        if (silent) return null;
+        throw err;
+      });
   });
 }
 

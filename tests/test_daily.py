@@ -34,3 +34,24 @@ class SourceTests(unittest.TestCase):
                 self.assertEqual(len(result['items']),1)
                 self.assertEqual(result['items'][0]['publishedAt'],'2026-11-15')
                 self.assertFalse(get_materials('2026-11-16')['hasData'])
+
+class DownloadTests(unittest.TestCase):
+    def test_saved_word_and_owner_isolation(self):
+        import tempfile
+        from pathlib import Path
+        from app.daily.document import assemble
+        app=FastAPI();app.include_router(router);client=TestClient(app)
+        app.dependency_overrides[current_principal]=lambda:Principal('owner','wechat')
+        source={'id':1,'channel':'sjtu','title':'测试标题','url':'https://example.org/article'}
+        result=assemble('2026-11-15',[source],{'articles':[{'sourceId':'1','body':'正文'}]})
+        with tempfile.TemporaryDirectory() as tmp, patch('app.api_daily.BASE_DIR',Path(tmp)), patch('app.api_daily.get_materials',return_value={'hasData':True,'items':[source]}), patch('app.api_daily.generate_report',return_value=result):
+            response=client.post('/api/wx/daily-reports/generate',json={'date':'2026-11-15'})
+            self.assertEqual(response.status_code,200)
+            url='/api/wx/daily-reports/'+response.json()['reportId']+'/download'
+            word=client.get(url)
+            self.assertEqual(word.status_code,200)
+            self.assertTrue(word.content.startswith(b'PK'))
+            app.dependency_overrides[current_principal]=lambda:Principal('other','wechat')
+            self.assertEqual(client.get(url).status_code,404)
+            app.dependency_overrides.clear()
+            self.assertEqual(client.get(url).status_code,401)
