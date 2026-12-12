@@ -48,6 +48,7 @@
     .entry:active { background: #eaedff; }
     .entry h2 { margin: 0; font-size: 18px; line-height: 1.45; }
     .risk { color: #8b4a0c; font-size: 14px; font-weight: 650; }
+    .risk-low { color: #3d5a80; }
     .risk-high, .risk-urgent { color: #a82a36; }
     .entry-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
     .open { color: var(--accent); font-size: 15px; font-weight: 650; }
@@ -76,7 +77,7 @@
           <li>
             <a class="entry" href="{{ item.url }}" rel="noreferrer">
               {% if item.riskLevel %}
-                <p class="risk risk-{{ item.riskLevel }}">{{ {'urgent': '紧急风险', 'high': '高风险', 'medium': '中风险'}.get(item.riskLevel, '') }}{% if item.status %} · {{ item.status }}{% endif %}</p>
+                <p class="risk risk-{{ item.riskLevel }}">{{ {'urgent': '紧急风险', 'high': '高风险', 'medium': '中风险', 'low': '一般关注'}.get(item.riskLevel, '') }}{% if item.status %} · {{ item.status }}{% endif %}</p>
               {% endif %}
               <h2>{{ item.preview }}</h2>
               <p>{{ item.reason }}</p>

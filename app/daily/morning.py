@@ -9,6 +9,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit, urlunsplit
 
 from ..config import BASE_DIR
+from .colleges import tag_colleges
 from .push import SHANGHAI
 
 
@@ -102,7 +103,9 @@ def summarize_public_news(items: list[dict]) -> list[dict]:
             print(f"公开新闻模型摘要不可用，改用标题摘要：{type(exc).__name__}")
     return [
         {"channel": item["channel"], "url": item["url"],
-         "summary": short_text(summaries.get(index, "").strip() or item["title"])}
+         "summary": short_text(summaries.get(index, "").strip() or item["title"]),
+         # 只给交大版打学院标签，避免外校“医学院”“法学院”之类的新闻误推。
+         "colleges": tag_colleges(item["title"], item.get("text", "")) if item["channel"] == "sjtu" else []}
         for index, item in enumerate(items)
     ]
 

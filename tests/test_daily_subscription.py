@@ -108,3 +108,28 @@ class DailySubscriptionTests(unittest.TestCase):
         self.assertIn("https://shuiyuan.sjtu.edu.cn/t/333", response.text)
         with patch("app.api_daily_subscription.read_edition", return_value=None):
             self.assertEqual(self.client.get(path).status_code, 404)
+
+    def test_shuiyuan_risk_detail_requires_auth_and_returns_body_and_replies(self):
+        import json as _json
+
+        with TemporaryDirectory() as root:
+            base = Path(root)
+            (base / "data").mkdir()
+            (base / "data" / "shuiyuan-details.json").write_text(_json.dumps({
+                "updatedAt": "2026-12-12T18:15:00+08:00",
+                "items": {
+                    "540523": {
+                        "body": "主贴正文内容",
+                        "replies": [{"floor": 2, "time": "12-11 20:30", "text": "二楼回复"}],
+                        "updatedAt": "2026-12-12T18:15:00+08:00",
+                    }
+                },
+            }, ensure_ascii=False), encoding="utf-8")
+            with patch("app.api_daily_subscription.BASE_DIR", base):
+                self.assertEqual(self.client.get("/api/wx/daily-reports/shuiyuan-risks/540523").status_code, 401)
+                self.assertEqual(self.client.get("/api/wx/daily-reports/shuiyuan-risks/abc", headers=self.owner).status_code, 404)
+                self.assertEqual(self.client.get("/api/wx/daily-reports/shuiyuan-risks/999999", headers=self.owner).status_code, 404)
+                res = self.client.get("/api/wx/daily-reports/shuiyuan-risks/540523", headers=self.owner)
+                self.assertEqual(res.status_code, 200)
+                self.assertEqual(res.json()["body"], "主贴正文内容")
+                self.assertEqual(res.json()["replies"][0]["floor"], 2)

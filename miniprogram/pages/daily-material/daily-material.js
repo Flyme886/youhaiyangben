@@ -1,15 +1,42 @@
+const { getShuiyuanDetail } = require('../../services/daily');
 const { renderRiskPreview } = require('../../utils/risk-preview');
 
 Page({
-  data: { material: null, riskPreview: '' },
+  data: {
+    material: null,
+    riskPreview: '',
+    loadingDetail: false,
+    postBody: '',
+    replies: [],
+    detailError: '',
+  },
 
   onLoad() {
     const channel = this.getOpenerEventChannel();
     channel.once('material', (material) => {
       this.setData({ material }, () => {
-        if (material.reason) this.createRiskPreview(material);
+        if (material.reason) {
+          this.createRiskPreview(material);
+          if (material.id) this.loadShuiyuanDetail(material.id);
+        }
       });
     });
+  },
+
+  async loadShuiyuanDetail(topicId) {
+    this.setData({ loadingDetail: true, detailError: '' });
+    try {
+      await getApp().whenLoginReady();
+      const detail = await getShuiyuanDetail(topicId);
+      this.setData({
+        postBody: detail.body || '',
+        replies: Array.isArray(detail.replies) ? detail.replies : [],
+      });
+    } catch (err) {
+      this.setData({ detailError: '原帖正文暂未同步，可先查看下方线索预览或复制链接。' });
+    } finally {
+      this.setData({ loadingDetail: false });
+    }
   },
 
   createRiskPreview(material) {

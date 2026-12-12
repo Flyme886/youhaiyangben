@@ -4,19 +4,48 @@
     <view class="reader-meta">
       <text wx:if="{{material.source}}">{{material.source}}</text>
       <text wx:if="{{material.publishedAt}}">{{material.publishedAt}}</text>
+      <text wx:if="{{material.riskLabel}}">{{material.riskLabel}}</text>
+      <text wx:if="{{material.replyDelta24h > 0}}">近 24 小时 +{{material.replyDelta24h}} 回复</text>
     </view>
+
     <block wx:if="{{material.reason}}">
-      <text wx:if="{{material.riskLabel}}" class="reader-meta">{{material.riskLabel}}</text>
-      <text wx:if="{{material.progress}}" class="reader-meta">最近进展 {{material.progress}}{{material.progressTime ? ' · ' + material.progressTime : ''}}</text>
-      <text wx:if="{{material.replyDelta24h > 0}}" class="reader-meta">近 24 小时 +{{material.replyDelta24h}} 回复</text>
+      <view wx:if="{{material.progress}}" class="info-card">
+        <text class="section-heading">最近进展</text>
+        <text class="section-text">{{material.progress}}{{material.progressTime ? '（' + material.progressTime + '）' : ''}}</text>
+      </view>
+
+      <view class="info-card">
+        <text class="section-heading">主贴内容</text>
+        <text wx:if="{{loadingDetail}}" class="section-muted">正在加载水源原帖内容…</text>
+        <text wx:elif="{{postBody}}" class="post-body" selectable user-select>{{postBody}}</text>
+        <text wx:else class="section-muted">{{detailError || '暂无主贴正文'}}</text>
+      </view>
+
+      <view wx:if="{{replies.length}}" class="info-card">
+        <text class="section-heading">关键回复（{{replies.length}} 条）</text>
+        <view wx:for="{{replies}}" wx:key="floor" class="reply-item">
+          <view class="reply-meta">
+            <text class="reply-floor">#{{item.floor}}楼</text>
+            <text wx:if="{{item.time}}" class="reply-time">{{item.time}}</text>
+          </view>
+          <text class="reply-text" selectable user-select>{{item.text}}</text>
+        </view>
+      </view>
+
       <canvas type="2d" id="risk-preview" class="risk-canvas" aria-hidden="true"></canvas>
-      <image wx:if="{{riskPreview}}" class="risk-preview" src="{{riskPreview}}" mode="widthFix"
-        bindtap="openRiskPreview" aria-role="button" aria-label="{{'放大线索预览。' + material.reason}}" />
-      <text wx:else class="reader-body">{{material.reason}}</text>
-      <text class="reader-meta">预览根据舆见已收录的线索生成。浏览原帖时请在水源社区自行登录。</text>
-      <text class="reader-url" selectable user-select>{{material.url}}</text>
-      <button class="reader-open" bindtap="copyShuiyuanUrl">复制水源原帖链接</button>
+      <view wx:if="{{!postBody && !loadingDetail && riskPreview}}" class="preview-wrap">
+        <image class="risk-preview" src="{{riskPreview}}" mode="widthFix"
+          bindtap="openRiskPreview" aria-role="button" aria-label="{{'放大线索预览。' + material.reason}}" />
+      </view>
+
+      <view class="guide-card">
+        <text class="guide-title">如何点击直达水源原帖？</text>
+        <text class="guide-text">受微信小程序外链限制，当前页无法直接跳转水源社区。如需一键直达原帖，请返回微信「pushplus 推送加」服务号，打开最新晨报并点「查看水源线索」，在列表中点击本帖即可直接进入水源社区。</text>
+        <text class="reader-url" selectable user-select>{{material.url}}</text>
+        <button class="reader-open" bindtap="copyShuiyuanUrl">复制水源原帖链接</button>
+      </view>
     </block>
+
     <text wx:else class="reader-body" selectable user-select>{{material.text || '暂无正文快照'}}</text>
   </block>
   <text wx:else class="reader-meta">请从舆情日报选择一篇文章。</text>

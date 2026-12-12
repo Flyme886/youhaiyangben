@@ -1,0 +1,54 @@
+<view class="guide">
+  <view class="intro">
+    <text class="intro-title">先看置顶方法，再选学院、扫码订阅</text>
+  </view>
+
+  <view class="step">
+    <text class="step-title">1. 打开服务号主页</text>
+    <text class="detail">在「pushplus 推送加」对话里，点右上角的人形图标。</text>
+    <view class="profile-shot">
+      <image class="screenshot" src="./images/open-profile.png" mode="widthFix" aria-label="服务号对话右上角的人形图标" />
+      <view class="profile-highlight" aria-hidden="true"></view>
+    </view>
+  </view>
+
+  <view class="step">
+    <text class="step-title">2. 点右上角「···」</text>
+    <image class="screenshot" src="./images/open-menu.png" mode="widthFix" aria-label="服务号主页右上角的更多菜单" />
+  </view>
+
+  <view class="step">
+    <text class="step-title">3. 选择「置顶服务号」</text>
+    <image class="screenshot" src="./images/pin-service.png" mode="widthFix" aria-label="菜单第一项是置顶服务号" />
+  </view>
+
+  <view class="step">
+    <text class="step-title">4. 选择关注的学院</text>
+    <text class="detail">优先推送所选学院，不选则收全校版</text>
+    <view class="college-grid">
+      <view wx:for="{{options}}" wx:key="code" class="college {{selected[item.code] ? 'college-on' : ''}}"
+        bindtap="toggleCollege" data-code="{{item.code}}" aria-role="checkbox" aria-checked="{{!!selected[item.code]}}">
+        {{item.name}}
+      </view>
+    </view>
+    <button wx:if="{{options.length}}" class="action" loading="{{saving}}" bindtap="confirmColleges">
+      {{bound ? '保存学院' : '确定，生成我的订阅码'}}
+    </button>
+  </view>
+
+  <view wx:if="{{qrPath || loading || error}}" class="step qr-step">
+    <text class="step-title">5. 识别二维码，完成订阅</text>
+    <text wx:if="{{loading}}" class="detail">正在加载订阅二维码…</text>
+    <block wx:elif="{{error}}">
+      <text class="detail">{{error}}</text>
+      <button class="action" bindtap="loadCode">重新加载</button>
+    </block>
+    <block wx:else>
+      <image class="qr-code" src="{{qrPath}}" mode="aspectFit" bindtap="previewCode"
+        show-menu-by-longpress aria-label="舆见日报订阅二维码，长按识别" />
+      <text class="detail">长按识别关注，专属二维码请勿转发</text>
+    </block>
+  </view>
+
+  <button class="action" bindtap="returnToDaily">返回日报</button>
+</view>

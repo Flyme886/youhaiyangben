@@ -1,9 +1,8 @@
-const { downloadSubscriptionCode, getLatestSections, getShuiyuanRisks } = require('../../services/daily');
-const RISK_LABELS = { urgent: '紧急风险', high: '高风险', medium: '中风险' };
+const { getLatestSections, getShuiyuanRisks } = require('../../services/daily');
+const RISK_LABELS = { urgent: '紧急风险', high: '高风险', medium: '中风险', low: '一般关注' };
 
 Page({
   data: {
-    loading: false, qrPath: '', error: '',
     sections: [], risks: [], folded: {},
     loadingFeed: false, dailyError: '', riskError: '', riskUpdated: ''
   },
@@ -65,27 +64,7 @@ Page({
     });
   },
 
-  async onSubscribe() {
-    if (!this.data.qrPath) await this.loadCode();
-    this.previewCode();
-  },
-
-  async loadCode() {
-    if (this.data.loading) return;
-    this.setData({ loading: true, qrPath: '', error: '' });
-    try {
-      await getApp().whenLoginReady();
-      const { tempFilePath } = await downloadSubscriptionCode();
-      this.setData({ qrPath: tempFilePath });
-    } catch (err) {
-      this.setData({ error: err.code === 404 ? '订阅二维码暂不可用，请联系管理员。' : '二维码加载失败，请重试。' });
-    } finally {
-      this.setData({ loading: false });
-    }
-  },
-
-  previewCode() {
-    const { qrPath } = this.data;
-    if (qrPath) wx.previewImage({ urls: [qrPath], showmenu: true });
+  onSubscribe() {
+    wx.navigateTo({ url: '/pages/daily-subscription-guide/daily-subscription-guide' });
   }
 });

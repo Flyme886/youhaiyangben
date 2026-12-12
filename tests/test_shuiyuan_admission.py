@@ -40,14 +40,25 @@ class ShuiyuanAdmissionTests(unittest.TestCase):
                 {"review_mode": "pending_llm"},
                 {"confidence": 0.2},
                 {"is_sjtu_related": False},
-                {"risk_assurance": "pending_review"},
+                {"risk_assurance": "rejected"},
             ):
                 reviewer.review_thread_safe.return_value = SimpleNamespace(**{**verdict, **overrides})
                 self.assertEqual(collector.collect()["items"], [])
+
+            # Low risk & pending_review are admitted into items, while notifications stay medium+.
+            reviewer.review_thread_safe.return_value = SimpleNamespace(
+                **{**verdict, "risk_level": "low", "risk_assurance": "pending_review"}
+            )
+            low_admitted = collector.collect()
+            self.assertEqual(low_admitted["items"][0]["riskLevel"], "low")
+            self.assertEqual(low_admitted["items"][0]["assurance"], "pending_review")
+            self.assertEqual(low_admitted["notifications"], [])
+
             reviewer.review_thread_safe.return_value = SimpleNamespace(**verdict)
             admitted = collector.collect()
             self.assertEqual(admitted["items"][0]["reviewMode"], "llm")
             self.assertEqual(admitted["items"][0]["riskLevel"], "medium")
+            self.assertEqual(len(admitted["notifications"]), 1)
             self.assertNotIn("普通活动", str(admitted))
             calls = reviewer.review_thread_safe.call_count
             client.latest_activity_topics.return_value = []
@@ -78,3 +89,95 @@ class ShuiyuanAdmissionTests(unittest.TestCase):
         collector.apply_review(medium, {"accepted": False, "resolved": True, "progress": "收到处置结果"}, now + hour)
         self.assertFalse(collector.active_tip(medium, now + hour))
         self.assertEqual(medium["resolution"]["status"], "已处理")
+
+    def test_expanded_api_lanes_image_posts_and_first_review_replies(self):
+        now = datetime.now(collector.SHANGHAI).isoformat(timespec="seconds")
+        captured_records = []
+        reviewer = Mock()
+        reviewer.screen.return_value = SimpleNamespace(reason="candidate")
+
+        def fake_review(record, _screening):
+            captured_records.append(record)
+            return SimpleNamespace(
+                review_mode="llm", is_sjtu_related=True, is_negative=True, confidence=0.88,
+                risk_level="medium", suggested_action="monitor", risk_assurance="verified",
+            )
+
+        reviewer.review_thread_safe.side_effect = fake_review
+        # Strict title filter rejects everything; expanded API lanes must still admit heat/search/reply hits.
+        adapter = SimpleNamespace(_should_keep_latest_topic=lambda *_: (False, ""), reviewer=reviewer)
+
+        def fake_get_json(path, params=None):
+            if path == "/categories.json":
+                return {"category_list": {"categories": [{"id": 7, "name": "校园生活"}]}}
+            if path == "/latest.json":
+                return {"topic_list": {"topics": []}}
+            if path == "/top.json":
+                return {"topic_list": {"topics": [
+                    {"id": 101, "title": "真的无语了", "bumped_at": now, "created_at": now, "category_id": 7, "views": 1200},
+                ]}}
+            if path == "/posts.json":
+                return {"latest_posts": [
+                    {"topic_id": 102, "topic_title": "问个事", "cooked": "<p>疑似食物中毒多人腹泻</p>", "created_at": now},
+                ]}
+            if path == "/search.json":
+                return {
+                    "topics": [{"id": 103, "title": "大家怎么看", "bumped_at": now, "created_at": now}],
+                    "posts": [{"topic_id": 103, "blurb": "楼内反映套取经费问题"}],
+                }
+            return {}
+
+        def fake_get_topic(topic_id, _page):
+            if topic_id == 101:
+                # Pure-image main post with context in initial replies.
+                return {
+                    "normalized_posts": [{"content": ""}],
+                    "post_stream": {"posts": [
+                        {"id": 1, "post_number": 1, "cooked": '<p><img src="https://shuiyuan.sjtu.edu.cn/uploads/a.png"></p>'},
+                        {"id": 2, "post_number": 2, "cooked": "<p>二楼补充：确实发生在闵行食堂</p>", "score": 12},
+                    ]},
+                    "highest_post_number": 2,
+                    "category_id": 7,
+                    "views": 1200,
+                }
+            return {
+                "normalized_posts": [{"content": "补充正文描述"}],
+                "post_stream": {"posts": [
+                    {"id": 10, "post_number": 1, "cooked": "<p>补充正文描述</p>"},
+                    {"id": 11, "post_number": 2, "cooked": "<p>楼下同学确认属实</p>", "score": 5},
+                ]},
+                "highest_post_number": 2,
+            }
+
+        client = Mock()
+        client.latest_topics.return_value = []
+        client.latest_activity_topics.return_value = []
+        client.get_json.side_effect = fake_get_json
+        client.get_topic.side_effect = fake_get_topic
+
+        settings = SimpleNamespace(
+            ai=SimpleNamespace(confidence_threshold=0.6, timeout_seconds=12),
+            shuiyuan=SimpleNamespace(timeout_seconds=5, strong_negative_terms=["食物中毒"]),
+            high_risk_terms=["套取经费"], urgent_terms=[], negative_terms=[],
+        )
+        modules = {
+            "trendradar.campus.adapters": SimpleNamespace(ShuiyuanAdapter=lambda _: adapter),
+            "trendradar.campus.config": SimpleNamespace(load_settings=lambda: settings),
+            "trendradar.campus.models": SimpleNamespace(SourceRecord=SimpleNamespace),
+            "trendradar.campus.shuiyuan": SimpleNamespace(
+                ShuiyuanClient=lambda *_args, **_kwargs: client, load_shuiyuan_credential=lambda _: None
+            ),
+        }
+        with patch.dict(sys.modules, modules):
+            result = collector.collect()
+
+        admitted_ids = {item["id"] for item in result["items"]}
+        self.assertEqual(admitted_ids, {"101", "102", "103"})
+        self.assertEqual(result["stats"]["lanes"], 6)
+        self.assertEqual(result["stats"]["totalLanes"], 6)
+
+        rec_101 = next(rec for rec in captured_records if rec.source_post_id == "topic-101")
+        self.assertIn("主楼为图片", rec_101.content_text)
+        self.assertEqual(rec_101.source_payload["category"], "校园生活")
+        self.assertEqual(len(rec_101.source_payload["comments"]), 1)
+        self.assertIn("闵行食堂", rec_101.source_payload["comments"][0]["content"])

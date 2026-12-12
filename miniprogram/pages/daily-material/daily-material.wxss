@@ -61,3 +61,94 @@ page {
   color: #fff;
   font-size: 27rpx;
 }
+
+.info-card,
+.guide-card {
+  margin-top: 22rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.guide-card {
+  background: #efefff;
+}
+
+.section-heading,
+.guide-title {
+  display: block;
+  margin-bottom: 14rpx;
+  color: #202334;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.section-text,
+.guide-text {
+  display: block;
+  color: #4a5060;
+  font-size: 27rpx;
+  line-height: 1.65;
+}
+
+.section-muted {
+  display: block;
+  color: #7c8294;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.post-body {
+  display: block;
+  color: #202334;
+  font-size: 30rpx;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reply-item {
+  padding: 18rpx 0;
+  border-top: 1rpx solid #eceef5;
+}
+
+.reply-item:first-of-type {
+  padding-top: 6rpx;
+  border-top: none;
+}
+
+.reply-meta {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 8rpx;
+}
+
+.reply-floor {
+  color: #3b4fd8;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.reply-time {
+  color: #878d9e;
+  font-size: 23rpx;
+}
+
+.reply-text {
+  display: block;
+  color: #2f3444;
+  font-size: 28rpx;
+  line-height: 1.68;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preview-wrap {
+  margin-top: 22rpx;
+}
+
+.guide-card .reader-url {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+}

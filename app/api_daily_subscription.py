@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import secrets
 from datetime import date, datetime, timedelta
@@ -6,7 +7,7 @@ from time import time
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, ConfigDict, StrictBool
 
@@ -14,6 +15,8 @@ from .api_wx import Principal, current_principal
 from .config import BASE_DIR
 from .daily.morning import read_edition, water_preview
 from .daily.sources import get_materials
+from .daily import pushplus_friends as friends
+from .daily.colleges import COLLEGES
 from .daily.subscriptions import get_subscription, set_subscription
 
 router = APIRouter(prefix="/api/wx/daily-reports", tags=["daily-reports"])
@@ -45,8 +48,58 @@ def update_subscription(data: SubscriptionUpdate, openid: str = Depends(subscrip
     return state
 
 
+class CollegeUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    colleges: list[str]
+
+
+@router.get("/colleges")
+def college_preferences(openid: str = Depends(subscription_openid)) -> dict:
+    return {
+        "options": [{"code": code, "name": name} for code, (name, _) in COLLEGES.items()],
+        **friends.get_preferences(openid),
+    }
+
+
+@router.put("/colleges")
+def update_colleges(data: CollegeUpdate, openid: str = Depends(subscription_openid)) -> dict:
+    unknown = set(data.colleges) - COLLEGES.keys()
+    if unknown or len(data.colleges) > len(COLLEGES):
+        raise HTTPException(status_code=422, detail="包含未知学院")
+    return friends.set_colleges(openid, data.colleges)
+
+
+@router.post("/pushplus-callback/{secret}", include_in_schema=False)
+async def pushplus_callback(secret: str, request: Request) -> dict:
+    # PushPlus 回调不带签名，靠只有我们和 PushPlus 知道的路径密钥 + 一次性绑定码防伪造。
+    expected = os.environ.get("PUSHPLUS_CALLBACK_SECRET", "")
+    if not expected or not secrets.compare_digest(secret, expected):
+        raise HTTPException(status_code=404)
+    try:
+        event = await request.json()
+    except ValueError:
+        event = {}
+    if isinstance(event, dict) and event.get("event") == "add_friend":
+        info = event.get("friendInfo") or {}
+        friends.bind_friend(str(event.get("qrCode") or ""), str(info.get("token") or ""))
+    return {"code": 200, "msg": "success"}
+
+
 @router.get("/pushplus-invite")
-def pushplus_invite(_: str = Depends(subscription_openid)) -> FileResponse:
+def pushplus_invite(openid: str = Depends(subscription_openid)):
+    if friends.configured():
+        # 每个用户一张带一次性绑定码的好友码，扫码后回调把学院偏好绑到他的好友令牌上。
+        try:
+            png = friends.friend_qr_png(friends.issue_bind_code(openid))
+        except Exception:
+            raise HTTPException(status_code=503, detail="订阅二维码生成失败，请稍后重试")
+        media_type = "image/jpeg" if png.startswith(b"\xff\xd8\xff") else "image/png"
+        return Response(png, media_type=media_type, headers={"Cache-Control": "private, no-store"})
+    return legacy_invite()
+
+
+def legacy_invite() -> FileResponse:
     # Each private PNG is named after its expiration timestamp (Unix seconds).
     now = time()
     folder = BASE_DIR / "data" / "pushplus-invite"
@@ -93,6 +146,21 @@ def read_shuiyuan_snapshot() -> dict:
 @router.get("/shuiyuan-risks")
 def shuiyuan_risks(_: str = Depends(subscription_openid)) -> JSONResponse:
     return JSONResponse(read_shuiyuan_snapshot(), headers={"Cache-Control": "private, no-store"})
+
+
+@router.get("/shuiyuan-risks/{topic_id}")
+def shuiyuan_risk_detail(topic_id: str, _: str = Depends(subscription_openid)) -> JSONResponse:
+    if not re.fullmatch(r"[0-9]{1,20}", topic_id):
+        raise HTTPException(status_code=404, detail="线索不存在")
+    path = BASE_DIR / "data" / "shuiyuan-details.json"
+    try:
+        details = json.loads(path.read_text(encoding="utf-8"))
+        entry = (details.get("items") or {}).get(topic_id)
+    except (OSError, ValueError):
+        entry = None
+    if not isinstance(entry, dict):
+        raise HTTPException(status_code=404, detail="该线索正文暂未同步")
+    return JSONResponse({"id": topic_id, **entry}, headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/shuiyuan", response_class=HTMLResponse, include_in_schema=False)

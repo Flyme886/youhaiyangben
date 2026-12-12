@@ -6,7 +6,8 @@
     "pages/statement/statement",
     "pages/daily/daily",
     "pages/daily-material/daily-material",
-    "pages/daily-subscription/daily-subscription"
+    "pages/daily-subscription/daily-subscription",
+    "pages/daily-subscription-guide/daily-subscription-guide"
   ],
   "tabBar": {
     "custom": true,

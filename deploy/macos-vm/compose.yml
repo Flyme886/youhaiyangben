@@ -1,0 +1,38 @@
+# dockur/macos —— yujian 实测版
+#
+# 环境前提（2026-11-11 实测）：
+#   · 宿主是校内 KVM 虚拟机，无 /dev/kvm，vmx=0 → 必须 KVM=N（纯 TCG，官方称约慢 10 倍）
+#   · 容器默认网络访问 osrecovery.apple.com 失败 → 必须 network_mode: host
+#   · oscdn.apple.com 在校内出口被拦（403, Server: nginx）→ BaseSystem.dmg 需外部下载后预置
+#
+# 访问安装界面：ssh -L 8006:127.0.0.1:8006 trendradar-ipv4
+#               然后浏览器打开 http://127.0.0.1:8006
+services:
+  macos:
+    image: docker.m.daocloud.io/dockurr/macos:latest
+    container_name: macos
+    # 不用 host 网络：dockur/macos 明确不支持（"does not support host mode networking"）
+    ports:
+      - "8006:8006"
+      - "5900:5900/tcp"
+    environment:
+      KVM: "N"                  # 无 /dev/kvm，退到 TCG 软件模拟
+      VERSION: "13"             # Ventura，ego(lite) 要求 macOS 12+
+      DISK_SIZE: "64G"
+      RAM_SIZE: "16G"
+      CPU_CORES: "8"
+    volumes:
+      - /opt/macos-vm/storage:/storage
+      # install.sh：/boot.dmg 存在时优先于网络下载（"A bundled recovery image
+      # takes precedence over network retrieval"）。放在 /storage 下不会被识别。
+      - /opt/macos-vm/BaseSystem.dmg:/boot.dmg:ro
+    restart: unless-stopped
+    stop_grace_period: 2m
+
+# 宿主 ens3 的 MTU 是 1450，Docker 默认网桥是 1500。
+# 大包被静默丢弃 → 容器内 TLS 握手卡死 → 拿不到 Apple recovery session。
+# 降到 1400 留足隧道封装余量。
+networks:
+  default:
+    driver_opts:
+      com.docker.network.driver.mtu: "1400"

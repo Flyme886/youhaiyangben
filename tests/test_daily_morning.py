@@ -28,11 +28,28 @@ class MorningTests(unittest.TestCase):
         }
         content = pushplus.make_payload(edition, "test")["content"]
         self.assertIn("公开摘要 &lt;测试&gt;", content)
+        self.assertIn("<h3>水源社区</h3>", content)
         self.assertIn("校园服务 1 条", content)
         self.assertIn("其他线索 1 条", content)
         self.assertIn("?date=2026-12-05", content)
         for value in ("31337", "31338", "内部", "不应发出", "shuiyuan.sjtu.edu.cn"):
             self.assertNotIn(value, content)
+
+    def test_water_section_distinguishes_empty_and_unavailable(self):
+        for water, message in (
+            ({"items": []}, "本期暂无符合推送条件的水源线索。"),
+            (None, "本期水源数据暂不可用。"),
+        ):
+            with self.subTest(water=water):
+                edition = {
+                    "editionDate": "2026-12-06",
+                    "newsDate": "2026-12-05",
+                    "news": [{"channel": "university", "url": "https://www.tsinghua.edu.cn/news/1", "summary": "公开新闻"}],
+                    "shuiyuan": water,
+                }
+                content = pushplus.make_payload(edition, "test")["content"]
+                self.assertIn(f"<h3>水源社区</h3><p>{message}</p>", content)
+                self.assertNotIn("查看水源线索", content)
 
     def test_water_freshness_and_edition_stays_fixed(self):
         now = datetime.fromisoformat("2026-12-05T09:02:00+08:00")

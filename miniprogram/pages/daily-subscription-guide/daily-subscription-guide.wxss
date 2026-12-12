@@ -1,0 +1,107 @@
+page {
+  background: #f4f5f9;
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 24rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.intro,
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 26rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.intro {
+  background: #efefff;
+}
+
+.intro-title,
+.step-title {
+  color: #202334;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.intro-title {
+  font-size: 36rpx;
+}
+
+.detail {
+  color: #5a6070;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.profile-shot {
+  position: relative;
+}
+
+.screenshot {
+  display: block;
+  width: 100%;
+  border-radius: 12rpx;
+  background: #f4f5f9;
+}
+
+.profile-highlight {
+  position: absolute;
+  top: 9%;
+  right: 2.5%;
+  width: 8%;
+  height: 78%;
+  box-sizing: border-box;
+  border: 4rpx solid #e33b43;
+  border-radius: 12rpx;
+  pointer-events: none;
+}
+
+.qr-step {
+  gap: 16rpx;
+}
+
+.qr-code {
+  display: block;
+  width: 380rpx;
+  height: 380rpx;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.action {
+  margin: 0;
+  color: #3346bc;
+  background: #e8ebff;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+
+.college-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.college {
+  padding: 10rpx 20rpx;
+  border: 2rpx solid #d6d9e4;
+  border-radius: 999rpx;
+  color: #5a6070;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.college-on {
+  border-color: #5b5bd6;
+  background: #efefff;
+  color: #3b3bb0;
+  font-weight: 600;
+}

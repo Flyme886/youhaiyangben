@@ -119,16 +119,13 @@ page {
 .fold-control {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  white-space: nowrap;
-  min-height: 50rpx;
-  gap: 10rpx;
-  padding: 0 12rpx;
+  width: 52rpx;
+  height: 52rpx;
   border-radius: 16rpx;
   background: #f0f2fc;
   color: #3346bc;
-  font-size: 22rpx;
-  font-weight: 500;
 }
 
 .fold-arrow {
@@ -168,10 +165,20 @@ page {
   font-size: 27rpx;
 }
 
+.risk-meta {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
 .risk-label {
   color: #8b4a0c;
   font-size: 24rpx;
   font-weight: 650;
+}
+
+.risk-low {
+  color: #3d5a80;
 }
 
 .risk-urgent,

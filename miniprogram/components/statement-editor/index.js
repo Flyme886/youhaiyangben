@@ -82,7 +82,7 @@ Component({
    this._saveChain=(this._saveChain||Promise.resolve()).then(async()=>{
     const encoded=JSON.stringify(body);if(this._savedBodies[id]===encoded)return true;
     if(this._alive&&this._docId===id)this.setData({saveState:'正在保存…'});
-    try{const r=await request({url:'/statements/history',method:'PUT',showError:false,data:{id,revision:this._revisions[id]||0,body}});this._revisions[id]=r.revision;this._savedBodies[id]=encoded;if(this._alive&&this._docId===id)this.setData({saveState:'已保存 · 最后编辑后保留30天'});return true;}
+    try{const r=await request({url:'/statements/history',method:'PUT',showError:false,data:{id,revision:this._revisions[id]||0,body}});this._revisions[id]=r.revision;this._savedBodies[id]=encoded;if(this._alive&&this._docId===id)this.setData({saveState:'已保存'});return true;}
     catch(e){if(e.code===409||e.code===404){this._saveBlocked=this._saveBlocked||{};this._saveBlocked[id]=true;}if(this._alive&&this._docId===id)this.setData({saveState:e.message||'保存失败，当前文字仍在本页',error:'历史保存未完成，请保留当前正文后重试。'});return false;}
    });return this._saveChain;
   },

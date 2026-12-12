@@ -2,11 +2,9 @@
   <view class="subscribe-card">
     <view class="subscribe-copy">
       <text class="subscribe-title">微信日报提醒</text>
-      <text class="subscribe-detail">每天 09:02，昨日日报有素材时推送</text>
+      <text class="subscribe-detail">每日 09:02 微信推送</text>
     </view>
-    <button class="open-code" size="mini" bindtap="onSubscribe" loading="{{loading}}">订阅</button>
-    <text wx:if="{{error}}" class="subscribe-detail full-row">{{error}}</text>
-    <text wx:else class="subscribe-detail full-row">打开二维码后，长按识别并加入 PushPlus 群组。</text>
+    <button class="open-code" size="mini" bindtap="onSubscribe">订阅</button>
   </view>
 
   <text wx:if="{{loadingFeed && !sections.length}}" class="feed-status">正在加载最新日报…</text>
@@ -22,7 +20,6 @@
         </view>
       </view>
       <view class="fold-control">
-        <text>{{folded[section.key] ? '展开' : '收起'}}</text>
         <view class="fold-arrow {{folded[section.key] ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
       </view>
     </view>
@@ -43,22 +40,20 @@
         <text class="feed-title">水源风险舆情</text>
       </view>
       <view class="fold-control">
-        <text>{{folded.shuiyuan ? '展开' : '收起'}}</text>
         <view class="fold-arrow {{folded.shuiyuan ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
       </view>
     </view>
     <view wx:if="{{!folded.shuiyuan}}" class="feed-content">
-      <text wx:if="{{riskUpdated}}" class="feed-status">最近刷新 {{riskUpdated}}</text>
       <text wx:if="{{riskError}}" class="feed-status">{{riskError}}</text>
       <text wx:elif="{{!riskUpdated}}" class="feed-status">正在加载水源线索…</text>
       <text wx:elif="{{!risks.length}}" class="feed-status">本轮未发现符合规则的线索</text>
       <view wx:for="{{risks}}" wx:key="id" class="feed-item" bindtap="openMaterial"
         data-index="{{index}}" data-key="shuiyuan" aria-role="link">
-        <text wx:if="{{item.riskLabel}}" class="risk-label risk-{{item.riskLevel}}">{{item.riskLabel}}</text>
+        <view wx:if="{{item.riskLabel || item.replyDelta24h > 0}}" class="risk-meta">
+          <text wx:if="{{item.riskLabel}}" class="risk-label risk-{{item.riskLevel}}">{{item.riskLabel}}</text>
+          <text wx:if="{{item.replyDelta24h > 0}}" class="feed-status">24h +{{item.replyDelta24h}}</text>
+        </view>
         <text class="feed-link">{{item.title}}</text>
-        <text class="feed-status">{{item.reason}}</text>
-        <text wx:if="{{item.progress}}" class="feed-status">最近进展 {{item.progress}}{{item.progressTime ? ' · ' + item.progressTime : ''}}</text>
-        <text wx:if="{{item.replyDelta24h > 0}}" class="feed-status">近 24 小时 +{{item.replyDelta24h}} 回复</text>
       </view>
     </view>
   </view>

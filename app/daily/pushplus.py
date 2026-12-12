@@ -7,12 +7,16 @@ import re
 import sys
 from collections import Counter
 from datetime import datetime
+from hashlib import sha256
 from html import escape
 from pathlib import Path
+from time import sleep
 from urllib.request import Request, urlopen
 
 from fastapi import HTTPException
 
+from .colleges import college_name, normalize
+from .pushplus_friends import friend_recipients
 from .morning import (
     CHANNELS, WATER_CATEGORIES, morning_water, public_article_url, public_news, read_edition, save_edition,
     summarize_public_news,
@@ -23,22 +27,40 @@ from .sources import get_materials
 
 SEND_URL = "https://www.pushplus.plus/send"
 TOPIC = "yujian-daily"
+SEND_INTERVAL = 1.0  # 秒；逐人发送时留间隔，避开 PushPlus 频率限制
 SHUIYUAN_WEB_URL = "https://zhuiguang.click/api/wx/daily-reports/shuiyuan"
 
 
-def make_payload(edition: dict, token: str) -> dict[str, str]:
+def make_payload(edition: dict, token: str, colleges: list[str] | None = None, to: str | None = None) -> dict[str, str]:
     day = edition["editionDate"]
     parts = [f"<p>{escape(edition['newsDate'])} 公开新闻</p>"] if edition["news"] else []
+    followed = set(colleges or ())
+    mine = [item for item in edition["news"] if followed & set(item.get("colleges", ()))]
+    if followed:
+        names = "、".join(college_name(code) for code in normalize(followed))
+        parts.append(f"<h3>你关注的学院</h3><p>{escape(names)}</p>")
+        if mine:
+            parts.append("<ul>" + "".join(
+                f'<li><a href="{escape(item["url"], quote=True)}">{escape(item["summary"])}</a></li>'
+                for item in mine
+            ) + "</ul>")
+        else:
+            parts.append("<p>本期暂无相关学院的公开新闻。</p>")
     for channel, label in CHANNELS.items():
         articles = [
             f'<li><a href="{escape(item["url"], quote=True)}">{escape(item["summary"])}</a></li>'
-            for item in edition["news"] if item["channel"] == channel
+            for item in edition["news"] if item["channel"] == channel and item not in mine
         ]
         if articles:
             parts.append(f"<h3>{label}</h3><ul>{''.join(articles)}</ul>")
 
     water = edition["shuiyuan"]
-    if water and water["items"]:
+    parts.append("<h3>水源社区</h3>")
+    if water is None:
+        parts.append("<p>本期水源数据暂不可用。</p>")
+    elif not water["items"]:
+        parts.append("<p>本期暂无符合推送条件的水源线索。</p>")
+    else:
         categories = Counter(
             item["category"] if item["category"] in WATER_CATEGORIES else "其他线索"
             for item in water["items"]
@@ -48,7 +70,7 @@ def make_payload(edition: dict, token: str) -> dict[str, str]:
             f"<p>水源有 {len(water['items'])} 条线索更新（{breakdown}）。</p>",
             f'<p><a href="{SHUIYUAN_WEB_URL}?date={escape(day)}">查看水源线索</a></p>',
         ])
-    return {
+    payload = {
         "token": token,
         "topic": TOPIC,
         "channel": "wechat",
@@ -56,6 +78,40 @@ def make_payload(edition: dict, token: str) -> dict[str, str]:
         "title": f"舆见晨报 · {day}",
         "content": "".join(parts),
     }
+    if to is not None:
+        del payload["topic"]
+        payload["to"] = to
+    return payload
+
+
+def deliver(payload: dict, record: Path, label: str) -> bool:
+    """Send once per record file. Returns False only when PushPlus explicitly rejected it."""
+    try:
+        with record.open("x", encoding="ascii") as handle:
+            handle.write("pending\n")
+    except FileExistsError:
+        print(f"{label} 已有发送记录，跳过重复提交")
+        return True
+    request = Request(
+        SEND_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    # 请求超时或返回异常时保留 pending，避免接收方收到两次提醒。
+    with urlopen(request, timeout=20) as response:
+        reply = json.load(response)
+    code = reply.get("code")
+    if type(code) is int and code != 200:
+        record.unlink()
+        print(f"PushPlus 拒绝了{label}，业务码 {code}", file=sys.stderr)
+        return False
+    receipt = reply.get("data")
+    if code != 200 or not isinstance(receipt, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,80}", receipt):
+        raise ValueError("PushPlus 未返回有效流水号")
+    record.write_text(f"accepted {receipt}\n", encoding="ascii")
+    print(f"PushPlus 已受理{label}，流水号 {receipt}")
+    return True
 
 
 def main() -> int:
@@ -96,34 +152,24 @@ def main() -> int:
         raise ValueError("发送令牌缺失或格式错误")
 
     edition = save_edition(edition_day, edition)
-    delivery = Path(os.environ["STATE_DIRECTORY"]) / str(day)
-    try:
-        with delivery.open("x", encoding="ascii") as record:
-            record.write("pending\n")
-    except FileExistsError:
-        print(f"{day} 已有发送记录，跳过重复提交")
-        return 0
-
-    request = Request(
-        SEND_URL,
-        data=json.dumps(make_payload(edition, token)).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    # 请求超时或返回异常时保留 pending，避免接收方收到两次提醒。
-    with urlopen(request, timeout=20) as response:
-        reply = json.load(response)
-    code = reply.get("code")
-    if type(code) is int and code != 200:
-        delivery.unlink()
-        print(f"PushPlus 拒绝了 {day} 的提醒，业务码 {code}", file=sys.stderr)
-        return 1
-    receipt = reply.get("data")
-    if code != 200 or not isinstance(receipt, str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,80}", receipt):
-        raise ValueError("PushPlus 未返回有效流水号")
-    delivery.write_text(f"accepted {receipt}\n", encoding="ascii")
-    print(f"PushPlus 已受理 {day} 的提醒，流水号 {receipt}")
-    return 0
+    state = Path(os.environ["STATE_DIRECTORY"])
+    # 老群组订阅者继续收全校版；好友订阅者按各自关注的学院单独发。
+    ok = deliver(make_payload(edition, token), state / str(day), f" {day} 的群组提醒")
+    friends_dir = state / f"{day}.friends"
+    friends_dir.mkdir(mode=0o700, exist_ok=True)
+    failures = 0
+    for index, friend in enumerate(friend_recipients()):
+        if index:
+            sleep(SEND_INTERVAL)
+        record = friends_dir / sha256(friend["openid"].encode()).hexdigest()[:32]
+        try:
+            sent = deliver(make_payload(edition, token, friend["colleges"], to=friend["token"]),
+                           record, f" {day} 的好友提醒 #{index + 1}")
+        except Exception as exc:
+            print(f"好友提醒 #{index + 1} 发送异常：{type(exc).__name__}", file=sys.stderr)
+            sent = False
+        failures += not sent
+    return 0 if ok and not failures else 1
 
 
 if __name__ == "__main__":
