@@ -4,6 +4,7 @@
   "backgroundColorTop": "#f4f5f9",
   "backgroundColorBottom": "#f4f5f9",
   "usingComponents": {
-    "statement-editor": "/components/statement-editor/index"
+    "statement-editor": "/components/statement-editor/index",
+    "feature-unlock": "/components/feature-unlock/index"
   }
 }

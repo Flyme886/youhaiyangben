@@ -1,24 +1,39 @@
 const { shouldDisableBlur } = require('../utils/ui');
+const { getVisibleTabs } = require('../utils/access');
 
 Component({
   data: {
     selected: 0,
     noBlur: false,
-    items: [
-      { pagePath: 'pages/tasks/tasks', text: '样本抓取', icon: 'tab-sample' },
-      { pagePath: 'pages/statement/statement', text: '声明研判', icon: 'tab-judge' },
-      { pagePath: 'pages/daily/daily', text: '舆情日报', icon: 'tab-daily' },
-      { pagePath: 'pages/daily-subscription/daily-subscription', text: '订阅日报', icon: 'tab-subscription' }
-    ]
+    visible: false,
+    items: []
   },
 
   lifetimes: {
     attached() {
-      this.setData({ noBlur: shouldDisableBlur() });
+      const items = getVisibleTabs();
+      this.setData({
+        noBlur: shouldDisableBlur(),
+        items,
+        visible: items.length > 1
+      });
     }
   },
 
   methods: {
+    sync(currentPagePath) {
+      const items = getVisibleTabs();
+      const visible = items.length > 1;
+      const idx = currentPagePath
+        ? items.findIndex((item) => item.pagePath === currentPagePath)
+        : this.data.selected;
+      this.setData({
+        items,
+        visible,
+        selected: idx >= 0 ? idx : 0
+      });
+    },
+
     onTap(e) {
       const index = Number(e.currentTarget.dataset.index);
       const item = this.data.items[index];

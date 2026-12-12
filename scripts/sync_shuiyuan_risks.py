@@ -792,8 +792,22 @@ def sync():
         raise RuntimeError(error_type or "collector unavailable")
     snapshot = json.loads(line.removeprefix(MARKER))
     atomic_write(cache_path, snapshot.pop("decisions"))
-    if "details" in snapshot:
-        atomic_write(data_dir / "shuiyuan-details.json", snapshot.pop("details"))
+    details = snapshot.pop("details", None)
+    # 在宿主机上复用 app.daily.colleges 为水源线索打学院标签（仅输出学院代号，不泄露正文）。
+    root = str(script.parents[1])
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from app.daily.colleges import tag_colleges
+    detail_items = (details or {}).get("items") or {}
+    for bucket in ("items", "notifications"):
+        for entry in snapshot.get(bucket) or ():
+            snap = detail_items.get(str(entry.get("id", ""))) or {}
+            texts = [entry.get("title", ""), snap.get("body", "")] + [
+                r.get("text", "") for r in snap.get("replies") or ()
+            ]
+            entry["colleges"] = tag_colleges(*texts)
+    if details is not None:
+        atomic_write(data_dir / "shuiyuan-details.json", details)
     stats = snapshot.pop("stats")
     atomic_write(data_dir / "shuiyuan-risks.json", snapshot)
     print(

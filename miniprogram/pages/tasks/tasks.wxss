@@ -53,10 +53,16 @@
 /* 汇总卡 */
 .summary {
   display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding: 30rpx 34rpx 24rpx;
+  border-radius: var(--r-card);
+}
+
+.sum-top {
+  display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: 31rpx 35rpx;
-  border-radius: var(--r-card);
 }
 
 .sum-left {
@@ -69,8 +75,12 @@
   font-size: 70rpx;
   font-weight: 700;
   letter-spacing: -2rpx;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--ink);
+}
+
+.sum-num-warn {
+  color: var(--warn);
 }
 
 .sum-unit {
@@ -82,7 +92,7 @@
   display: flex;
   align-items: center;
   gap: 15rpx;
-  min-height: 84rpx;
+  min-height: 76rpx;
   padding-left: 12rpx;
 }
 
@@ -120,6 +130,55 @@
   transform: translateX(31rpx);
 }
 
+/* 真实三格统计 */
+.sum-metrics {
+  display: flex;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--divider);
+}
+
+.metric-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 10rpx 0;
+  border-radius: 20rpx;
+  transition: background 0.15s ease;
+}
+
+.metric-on {
+  background: rgba(59, 79, 216, 0.07);
+}
+
+.metric-val {
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.metric-accent {
+  color: var(--accent);
+}
+
+.metric-warn {
+  color: var(--warn);
+}
+
+.metric-label {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.metric-sep {
+  width: 2rpx;
+  height: 36rpx;
+  background: var(--divider);
+}
+
 /* 搜索 */
 .search {
   display: flex;
@@ -148,17 +207,21 @@
   color: var(--accent);
 }
 
-/* 状态筛选：纯文字 tab */
+/* 状态筛选：带计数角标 */
 .tabs {
   display: flex;
-  gap: 42rpx;
+  align-items: center;
+  justify-content: space-between;
   padding: 2rpx 8rpx 0;
 }
 
 .tab {
-  padding: 12rpx 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 4rpx;
   border-bottom: 4rpx solid transparent;
-  font-size: 29rpx;
+  font-size: 28rpx;
   color: var(--ink-2);
 }
 
@@ -166,6 +229,32 @@
   color: var(--ink);
   font-weight: 600;
   border-bottom-color: var(--accent);
+}
+
+.tab-badge {
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 9rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 30rpx;
+  text-align: center;
+}
+
+.tab-badge-active {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.tab-badge-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.tab-badge-neutral {
+  background: var(--chip-neutral);
+  color: var(--ink-2);
 }
 
 /* 列表：所有任务一张玻璃卡 */
@@ -177,8 +266,8 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 23rpx;
-  padding: 27rpx 31rpx 27rpx 35rpx;
+  gap: 20rpx;
+  padding: 27rpx 28rpx 27rpx 34rpx;
   border-top: 2rpx solid var(--divider);
 }
 
@@ -207,30 +296,97 @@
   text-overflow: ellipsis;
 }
 
+.row-sub {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-width: 0;
+}
+
 .row-time {
+  flex-shrink: 0;
   font-size: 23rpx;
   color: var(--ink-3);
 }
 
-.row-num {
-  display: flex;
-  align-items: baseline;
-  gap: 4rpx;
+.row-hint {
+  font-size: 23rpx;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.n {
-  font-size: 38rpx;
+/* 状态胶囊 */
+.row-status {
+  flex-shrink: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
   font-weight: 600;
-  color: var(--ink);
 }
 
-.n-zero {
-  color: var(--ink-muted);
+.pill-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 1.4s ease-in-out infinite;
 }
 
-.u {
-  font-size: 21rpx;
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.pill-active {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.pill-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.pill-ok {
+  background: rgba(16, 132, 86, 0.11);
+  color: #0f764c;
+}
+
+.pill-bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pill-muted {
+  background: var(--chip-neutral);
   color: var(--ink-3);
+}
+
+/* 列表底部加载状态 */
+.list-footer {
+  display: flex;
+  justify-content: center;
+  padding: 6rpx 0 12rpx;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: var(--ink-muted);
 }
 
 /* 空态 / 错误 */
@@ -238,7 +394,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24rpx;
+  gap: 28rpx;
   padding: 72rpx 48rpx;
   border-radius: var(--r-card);
 }
@@ -246,6 +402,17 @@
 .empty-text {
   font-size: 29rpx;
   color: var(--ink-2);
+  text-align: center;
+}
+
+.empty-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  padding: 0 44rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
 }
 
 .btn-mini {
@@ -299,4 +466,57 @@
 
 .press {
   opacity: 0.75;
+}
+
+/* —— 动效 —— */
+.sum-left-link .sum-back {
+  display: inline-block;
+}
+
+.sum-back {
+  display: none;
+  margin-left: 12rpx;
+  font-size: 23rpx;
+  color: var(--accent);
+  animation: fade-in 0.3s ease both;
+}
+
+.sum-num {
+  transition: color 0.3s ease;
+}
+
+.metric-cell {
+  transform: scale(1);
+}
+
+.metric-on {
+  transform: scale(1.04);
+}
+
+.list {
+  transition: opacity 0.25s ease;
+}
+
+.list-switching {
+  opacity: 0.45;
+}
+
+.row-in {
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pill {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.fab {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.fab.press {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-in, .sum-back { animation: none; }
 }

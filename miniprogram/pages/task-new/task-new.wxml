@@ -1,42 +1,94 @@
-<view class="page page-with-bar">
-  <view
-    wx:if="{{!file}}"
-    class="panel pick"
-    hover-class="row-press"
-    hover-stay-time="60"
-    bindtap="onChooseFile"
-    aria-role="button"
-    aria-label="从聊天记录选择 Excel"
-  >
-    <view class="pick-plus" aria-hidden="true"></view>
-    <text class="pick-title">选择 Excel</text>
-    <text class="pick-format">.xlsx</text>
-  </view>
+<view class="gj-page {{noBlur ? 'no-blur' : ''}}">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-b"></view>
 
-  <view wx:else class="panel picked {{uploading ? 'picked-busy' : ''}}">
-    <view class="row">
-      <view class="xls" aria-hidden="true"><text>W</text></view>
-      <view class="grow picked-copy">
-        <text class="picked-name ellipsis">{{file.name}}</text>
-        <text class="picked-meta">{{uploading ? '上传中 ' + progress + '%' : file.sizeText}}</text>
+  <view class="shell">
+    <!-- 上传 / 已选文件卡 -->
+    <view
+      wx:if="{{!file}}"
+      class="glass pick anim-rise"
+      hover-class="press"
+      hover-stay-time="60"
+      bindtap="onChooseFile"
+      aria-role="button"
+      aria-label="从微信聊天选择 Excel"
+    >
+      <view class="pick-plus" aria-hidden="true"></view>
+      <text class="pick-title">从微信聊天选择 Excel</text>
+      <text class="pick-sub">支持 .xlsx，不超过 10 MB</text>
+      <text class="pick-tip">建议先将表格发给“文件传输助手”</text>
+    </view>
+
+    <view wx:else class="glass picked anim-pop {{uploading ? 'picked-busy' : ''}}">
+      <view class="row">
+        <view class="xls" aria-hidden="true"><text>X</text></view>
+        <view class="grow picked-copy">
+          <text class="picked-name ellipsis">{{file.name}}</text>
+          <text class="picked-meta num">{{uploading ? '上传中 ' + progress + '%' : file.sizeText}}</text>
+        </view>
+        <text wx:if="{{!uploading && !checking}}" class="picked-swap" bindtap="onChooseFile">更换</text>
       </view>
-      <text wx:if="{{!uploading && !checking}}" class="picked-swap" bindtap="onChooseFile">更换</text>
+      <view wx:if="{{uploading}}" class="upload-track">
+        <view class="upload-fill" style="width: {{progress}}%"></view>
+      </view>
     </view>
-    <view wx:if="{{uploading}}" class="upload-track">
-      <view class="upload-fill" style="width: {{progress}}%"></view>
+
+    <!-- 任务名与备注（选完文件后展开，随时可改） -->
+    <view wx:if="{{file}}" class="glass form-card anim-rise d1">
+      <view class="field">
+        <text class="field-label">任务名称</text>
+        <input
+          class="field-input"
+          value="{{taskName}}"
+          maxlength="60"
+          disabled="{{uploading || checking}}"
+          placeholder="默认使用表格文件名"
+          placeholder-class="ph"
+          bindinput="onTaskNameInput"
+        />
+      </view>
+      <view class="field field-sep">
+        <text class="field-label">备注（选填）</text>
+        <input
+          class="field-input"
+          value="{{note}}"
+          maxlength="120"
+          disabled="{{uploading || checking}}"
+          placeholder="例如：批次来源、重点关注平台等"
+          placeholder-class="ph"
+          bindinput="onNoteInput"
+        />
+      </view>
     </view>
+
+    <!-- 最小格式提示（可折叠） -->
+    <view class="glass guide anim-rise d2">
+      <view class="guide-head" hover-class="press" bindtap="onToggleGuide" aria-role="button">
+        <text class="guide-title">表格格式说明</text>
+        <text class="guide-toggle">{{guideOpen ? '收起' : '展开'}}</text>
+      </view>
+      <view wx:if="{{guideOpen}}" class="guide-body anim-fade">
+        <text class="guide-item">• 仅支持正式的 .xlsx 文件（自动排除 ~$ 临时锁文件），大小不超过 10 MB。</text>
+        <text class="guide-item">• 第 1 行须为表头，且含链接列（「链接」「URL」「原文链接」均可），每行一条样本；其余列可选。</text>
+        <view class="guide-sample">
+          <view class="gs-row gs-head"><text class="gs-cell">序号</text><text class="gs-cell gs-wide">链接</text><text class="gs-cell">平台</text></view>
+          <view class="gs-row"><text class="gs-cell">1</text><text class="gs-cell gs-wide">https://…</text><text class="gs-cell">抖音</text></view>
+        </view>
+        <text class="guide-item">• 提交后自动排队完成：核对表格 → 截图采集 → 截图质检 → 生成 Word。</text>
+      </view>
+    </view>
+
+    <view wx:if="{{error}}" class="err-box anim-pop">{{error}}</view>
   </view>
 
-  <view wx:if="{{error}}" class="notice notice-bad error">{{error}}</view>
-
-  <view class="dock">
-    <view wx:if="{{uploading}}" class="btn btn-danger" hover-class="btn-press" bindtap="onCancelUpload">取消上传</view>
+  <view class="dock-bar glass-strong anim-dock">
+    <view wx:if="{{uploading}}" class="dock-btn dock-danger" hover-class="press" bindtap="onCancelUpload">取消上传</view>
     <button
       wx:else
-      class="btn btn-primary"
-      hover-class="btn-press"
+      class="dock-btn btn-primary {{(!file || checking) ? 'btn-disabled' : ''}}"
+      hover-class="press"
       disabled="{{!file || checking}}"
       bindtap="onSubmit"
-    >{{checking ? '检查文件中' : '开始处理'}}</button>
+    >{{checking ? '检查文件中…' : '开始处理'}}</button>
   </view>
 </view>

@@ -1,35 +1,71 @@
 <view class="gj-page {{noBlur ? 'no-blur' : ''}}">
+  <feature-unlock mode="custom" currentPage="pages/tasks/tasks" />
   <view class="orb orb-a"></view>
   <view class="orb orb-b"></view>
   <view class="orb orb-c"></view>
 
   <view class="shell">
-    <view class="head" style="padding-top: {{nav.top}}px;">
+    <view class="head anim-fade" style="padding-top: {{nav.top}}px;">
       <view class="head-row" style="height: {{nav.height}}px; padding-right: {{nav.reserve}}px;">
         <text class="h1">样本任务台</text>
       </view>
     </view>
 
-    <view class="glass summary">
-      <view class="sum-left">
-        <text class="num sum-num">{{missingTotal}}</text>
-        <text class="sum-unit">张待补图</text>
+    <view class="glass summary anim-rise d1">
+      <view class="sum-top">
+        <view class="sum-left {{activeFilter === 'all' ? '' : 'sum-left-link'}}" hover-class="press" bindtap="onResetFilter" aria-role="button" aria-label="显示全部任务">
+          <text class="num sum-num">{{stats.total}}</text>
+          <text class="sum-unit">个任务</text>
+          <text wx:if="{{activeFilter !== 'all'}}" class="sum-back">‹ 查看全部</text>
+        </view>
+        <view
+          class="mine"
+          hover-class="press"
+          bindtap="onToggleMine"
+          aria-role="switch"
+          aria-checked="{{scope === 'mine'}}"
+        >
+          <text class="mine-label">只看我的</text>
+          <view class="switch {{scope === 'mine' ? 'switch-on' : ''}}">
+            <view class="knob"></view>
+          </view>
+        </view>
       </view>
-      <view
-        class="mine"
-        hover-class="press"
-        bindtap="onToggleMine"
-        aria-role="switch"
-        aria-checked="{{scope === 'mine'}}"
-      >
-        <text class="mine-label">只看我的</text>
-        <view class="switch {{scope === 'mine' ? 'switch-on' : ''}}">
-          <view class="knob"></view>
+
+      <view class="sum-metrics">
+        <view
+          class="metric-cell {{activeFilter === 'active' ? 'metric-on' : ''}}"
+          hover-class="press"
+          bindtap="onFilterTap"
+          data-key="active"
+        >
+          <text class="num metric-val {{stats.active > 0 ? 'metric-accent' : ''}}">{{stats.active}}</text>
+          <text class="metric-label">处理中</text>
+        </view>
+        <view class="metric-sep"></view>
+        <view
+          class="metric-cell {{activeFilter === 'done' ? 'metric-on' : ''}}"
+          hover-class="press"
+          bindtap="onFilterTap"
+          data-key="done"
+        >
+          <text class="num metric-val">{{stats.done}}</text>
+          <text class="metric-label">已完成</text>
+        </view>
+        <view class="metric-sep"></view>
+        <view
+          class="metric-cell {{activeFilter === 'issue' ? 'metric-on' : ''}}"
+          hover-class="press"
+          bindtap="onFilterTap"
+          data-key="issue"
+        >
+          <text class="num metric-val {{stats.issue > 0 ? 'metric-warn' : ''}}">{{stats.issue}}</text>
+          <text class="metric-label">失败</text>
         </view>
       </view>
     </view>
 
-    <view class="glass search">
+    <view class="glass search anim-rise d2">
       <view class="i-search" aria-hidden="true"></view>
       <input
         class="grow search-input"
@@ -43,19 +79,6 @@
       <text wx:if="{{keyword}}" class="search-clear" bindtap="onKeywordClear">清除</text>
     </view>
 
-    <view class="tabs" aria-role="tablist">
-      <view
-        wx:for="{{filters}}"
-        wx:key="key"
-        class="tab {{activeFilter === item.key ? 'tab-on' : ''}}"
-        hover-class="press"
-        bindtap="onFilterTap"
-        data-key="{{item.key}}"
-        aria-role="tab"
-        aria-selected="{{activeFilter === item.key}}"
-      >{{item.label}}</view>
-    </view>
-
     <view wx:if="{{firstLoading}}" class="glass list">
       <view wx:for="{{[1, 2, 3]}}" wx:key="*this" class="row">
         <view class="row-main">
@@ -65,40 +88,58 @@
       </view>
     </view>
 
-    <view wx:elif="{{error}}" class="glass empty">
+    <view wx:elif="{{error}}" class="glass empty anim-pop">
       <text class="empty-text">{{error}}</text>
       <view class="btn-mini" hover-class="press" bindtap="onRetry">重新加载</view>
     </view>
 
-    <view wx:elif="{{list.length === 0}}" class="glass empty">
-      <text class="empty-text">{{keyword ? '没有找到相关任务' : (scope === 'mine' ? '你还没有创建任务' : '还没有任务')}}</text>
+    <view wx:elif="{{list.length === 0}}" class="glass empty anim-pop">
+      <text class="empty-text">{{keyword ? '没有找到相关任务' : (activeFilter !== 'all' ? '当前分类下暂无任务' : (scope === 'mine' ? '你还没有创建任务' : '还没有任务'))}}</text>
+      <view wx:if="{{keyword}}" class="btn-mini" hover-class="press" bindtap="onKeywordClear">清除搜索</view>
+      <view wx:elif="{{activeFilter === 'all'}}" class="btn-primary empty-cta" hover-class="press" bindtap="onGoNew">上传 Excel 开始整理</view>
     </view>
 
-    <view wx:else class="glass list">
-      <view
-        wx:for="{{list}}"
-        wx:key="id"
-        class="row {{index === 0 ? 'row-first' : ''}}"
-        hover-class="row-press"
-        hover-stay-time="60"
-        bindtap="onTaskTap"
-        data-id="{{item.id}}"
-        aria-role="button"
-      >
-        <view class="row-main">
-          <text class="row-name">{{item.nameText}}</text>
-          <text class="row-time num">{{item.createdText}}</text>
+    <block wx:else>
+      <view class="glass list anim-rise d3 {{switching ? 'list-switching' : ''}}">
+        <view
+          wx:for="{{list}}"
+          wx:key="id"
+          style="animation-delay: {{(index < 8 ? index : 8) * 40}}ms;"
+          class="row row-in {{index === 0 ? 'row-first' : ''}}"
+          hover-class="row-press"
+          hover-stay-time="60"
+          bindtap="onTaskTap"
+          data-id="{{item.id}}"
+          aria-role="button"
+        >
+          <view class="row-main">
+            <text class="row-name">{{item.nameText}}</text>
+            <view class="row-sub">
+              <text class="row-time num">{{item.createdText}}</text>
+              <text wx:if="{{item.metaHint}}" class="row-hint">{{item.metaHint}}</text>
+            </view>
+          </view>
+
+          <view class="row-status">
+            <view class="pill pill-{{item.badgeTone}}">
+              <view wx:if="{{item.live}}" class="pill-dot"></view>
+              <text class="pill-text">{{item.badgeText}}</text>
+            </view>
+          </view>
+
+          <view class="i-chev" aria-hidden="true"></view>
         </view>
-        <view class="row-num">
-          <text class="num n {{item.missing > 0 ? '' : 'n-zero'}}">{{item.missing}}</text>
-          <text class="u">张</text>
-        </view>
-        <view class="i-chev" aria-hidden="true"></view>
       </view>
-    </view>
+
+      <view class="list-footer">
+        <text wx:if="{{loadingMore}}" class="footer-text">正在加载更多…</text>
+        <text wx:elif="{{!hasMore}}" class="footer-text num">已显示全部 {{total}} 条</text>
+        <text wx:else class="footer-text">上拉加载更多</text>
+      </view>
+    </block>
   </view>
 
-  <view class="fab" hover-class="press" bindtap="onGoNew" aria-role="button">
+  <view wx:if="{{!(list.length === 0 && !firstLoading && !error && activeFilter === 'all' && !keyword)}}" class="fab anim-pop" hover-class="press" bindtap="onGoNew" aria-role="button">
     <view class="i-plus" aria-hidden="true"></view>
     <text>新建任务</text>
   </view>

@@ -1,4 +1,4 @@
-<view class="tabbar glass glass-strong {{noBlur ? 'no-blur' : ''}}">
+<view wx:if="{{visible}}" class="tabbar glass glass-strong {{noBlur ? 'no-blur' : ''}}">
   <view
     wx:for="{{items}}"
     wx:key="pagePath"

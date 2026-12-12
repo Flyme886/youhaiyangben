@@ -66,9 +66,12 @@ def make_payload(edition: dict, token: str, colleges: list[str] | None = None, t
             for item in water["items"]
         )
         breakdown = "、".join(f"{label} {count} 条" for label, count in categories.most_common())
+        water_mine = [item for item in water["items"] if followed & set(item.get("colleges", ()))]
+        college_note = f"，其中 {len(water_mine)} 条涉及你关注的学院" if water_mine else ""
+        college_query = f"&colleges={','.join(normalize(followed))}" if followed else ""
         parts.extend([
-            f"<p>水源有 {len(water['items'])} 条线索更新（{breakdown}）。</p>",
-            f'<p><a href="{SHUIYUAN_WEB_URL}?date={escape(day)}">查看水源线索</a></p>',
+            f"<p>水源有 {len(water['items'])} 条线索更新（{breakdown}）{college_note}。</p>",
+            f'<p><a href="{SHUIYUAN_WEB_URL}?date={escape(day)}{college_query}">查看水源线索</a></p>',
         ])
     payload = {
         "token": token,

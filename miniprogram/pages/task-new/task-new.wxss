@@ -1,22 +1,51 @@
+/* 新建任务 —— 毛玻璃版 */
+
+.shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding: 28rpx 36rpx calc(200rpx + env(safe-area-inset-bottom));
+}
+
+.orb-a {
+  width: 500rpx;
+  height: 500rpx;
+  top: -160rpx;
+  right: -180rpx;
+  background: var(--orb-violet);
+  opacity: 0.45;
+}
+
+.orb-b {
+  width: 440rpx;
+  height: 440rpx;
+  top: 460rpx;
+  left: -180rpx;
+  background: var(--orb-sky);
+  opacity: 0.5;
+}
+
+/* 选择文件卡片 */
 .pick {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 440rpx;
-  margin-top: 32rpx;
+  min-height: 410rpx;
   padding: 56rpx 36rpx;
-  border-radius: 40rpx;
-  background: var(--primary-wash);
+  border-radius: var(--r-card);
+  text-align: center;
 }
 
 .pick-plus {
   position: relative;
   width: 112rpx;
   height: 112rpx;
-  margin-bottom: 34rpx;
+  margin-bottom: 30rpx;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--accent-soft);
 }
 
 .pick-plus::before,
@@ -26,36 +55,45 @@
   left: 50%;
   top: 50%;
   border-radius: 999rpx;
-  background: var(--primary);
+  background: var(--accent);
   transform: translate(-50%, -50%);
 }
 
 .pick-plus::before {
-  width: 44rpx;
+  width: 42rpx;
   height: 5rpx;
 }
 
 .pick-plus::after {
   width: 5rpx;
-  height: 44rpx;
+  height: 42rpx;
 }
 
 .pick-title {
-  color: var(--primary);
+  color: var(--ink);
   font-size: 34rpx;
-  font-weight: 650;
+  font-weight: 700;
 }
 
-.pick-format {
-  margin-top: 10rpx;
+.pick-sub {
+  margin-top: 12rpx;
   color: var(--ink-2);
   font-size: 26rpx;
 }
 
+.pick-tip {
+  margin-top: 14rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--chip-neutral);
+  color: var(--ink-3);
+  font-size: 23rpx;
+}
+
+/* 已选文件卡片 */
 .picked {
-  margin-top: 32rpx;
-  padding: 34rpx 30rpx;
-  border-radius: 36rpx;
+  padding: 32rpx 30rpx;
+  border-radius: var(--r-card);
 }
 
 .xls {
@@ -63,64 +101,223 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 76rpx;
-  height: 76rpx;
+  width: 78rpx;
+  height: 78rpx;
   border-radius: 24rpx;
-  background: var(--primary-wash);
-  color: var(--primary);
-  font-size: 32rpx;
+  background: rgba(16, 132, 86, 0.12);
+  color: #0f764c;
+  font-size: 34rpx;
   font-weight: 700;
 }
 
 .picked-copy {
-  margin: 0 24rpx;
+  margin: 0 22rpx;
 }
 
 .picked-name {
   display: block;
   font-size: 30rpx;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .picked-meta {
   display: block;
-  margin-top: 8rpx;
-  color: var(--muted);
-  font-size: 26rpx;
+  margin-top: 6rpx;
+  color: var(--ink-3);
+  font-size: 25rpx;
 }
 
 .picked-busy .picked-meta {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .picked-swap {
   flex-shrink: 0;
-  padding: 14rpx 0 14rpx 16rpx;
-  color: var(--primary);
-  font-size: 27rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 25rpx;
+  font-weight: 600;
 }
 
 .upload-track {
   height: 8rpx;
-  margin-top: 28rpx;
+  margin-top: 26rpx;
   border-radius: 999rpx;
-  background: var(--well);
+  background: rgba(21, 26, 38, 0.08);
   overflow: hidden;
 }
 
 .upload-fill {
   height: 100%;
   border-radius: 999rpx;
-  background: var(--primary);
+  background: var(--accent);
   transition: width 0.25s ease;
 }
 
-.error {
-  margin-top: 24rpx;
+/* 任务名 & 备注表单 */
+.form-card {
+  padding: 8rpx 30rpx;
+  border-radius: var(--r-card);
+}
+
+.field {
+  padding: 24rpx 0;
+}
+
+.field-sep {
+  border-top: 2rpx solid var(--divider);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.field-input {
+  width: 100%;
+  height: 68rpx;
+  font-size: 29rpx;
+  color: var(--ink);
+}
+
+.ph {
+  color: var(--ink-muted);
+}
+
+/* 格式说明折叠卡 */
+.guide {
+  padding: 26rpx 30rpx;
+  border-radius: var(--r-card);
+}
+
+.guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guide-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guide-toggle {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid var(--divider);
+}
+
+.guide-item {
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* 错误提示 */
+.err-box {
+  padding: 24rpx 28rpx;
+  border-radius: 28rpx;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+/* 底部毛玻璃操作栏 */
+.dock-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 36rpx calc(24rpx + env(safe-area-inset-bottom));
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.dock-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  margin: 0;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dock-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.press {
+  opacity: 0.75;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .upload-fill {
     transition: none;
   }
+}
+
+.guide-sample {
+  overflow: hidden;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2rpx solid var(--divider);
+}
+
+.gs-row {
+  display: flex;
+}
+
+.gs-head {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.gs-cell {
+  flex: 1;
+  padding: 10rpx 14rpx;
+  font-size: 22rpx;
+  color: var(--ink-2);
+}
+
+.gs-wide {
+  flex: 2.4;
+}
+
+.pick-plus {
+  animation: float-plus 3s ease-in-out infinite;
+}
+
+@keyframes float-plus {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8rpx); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick-plus { animation: none; }
 }

@@ -1,52 +1,257 @@
-<view class="reader">
+<view class="reader-page {{isShuiyuan ? ('sy-root theme-' + activeTheme) : ''}}">
   <block wx:if="{{material}}">
-    <text class="reader-title">{{material.title}}</text>
-    <view class="reader-meta">
-      <text wx:if="{{material.source}}">{{material.source}}</text>
-      <text wx:if="{{material.publishedAt}}">{{material.publishedAt}}</text>
-      <text wx:if="{{material.riskLabel}}">{{material.riskLabel}}</text>
-      <text wx:if="{{material.replyDelta24h > 0}}">近 24 小时 +{{material.replyDelta24h}} 回复</text>
-    </view>
+    <!-- 水源热帖 · 可左右滑动全屏阅读 -->
+    <block wx:if="{{isShuiyuan}}">
+      <swiper
+        class="reader-swiper"
+        current="{{currentIndex}}"
+        duration="320"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{shuiyuanCards}}" wx:key="id" class="reader-swiper-item">
+          <scroll-view class="reader-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+            <view class="sy-page">
+              <!-- 顶部轻彩氛围头图卡 -->
+              <view class="sy-hero hero-{{item.cardTheme}} anim-rise">
+                <text class="hero-deco" aria-hidden="true">{{item.decoEmoji}}</text>
+                <view wx:if="{{item.isRead}}" class="hero-read-stamp">✓ 已阅</view>
 
-    <block wx:if="{{material.reason}}">
-      <view wx:if="{{material.progress}}" class="info-card">
-        <text class="section-heading">最近进展</text>
-        <text class="section-text">{{material.progress}}{{material.progressTime ? '（' + material.progressTime + '）' : ''}}</text>
-      </view>
+                <view class="hero-badges">
+                  <view class="hero-badges-left">
+                    <view wx:if="{{item.riskLabel}}" class="risk-pill pill-{{item.cardTheme}}">
+                      <view class="risk-blink"></view>
+                      <text>{{item.riskLabel}}</text>
+                    </view>
+                    <text wx:if="{{item.id}}" class="topic-pill">#{{item.id}}</text>
+                  </view>
+                  <view wx:if="{{item.replyDelta24h > 0}}" class="heat-pill">
+                    <text>🔥 24h +{{item.replyDelta24h}}</text>
+                  </view>
+                </view>
 
-      <view class="info-card">
-        <text class="section-heading">主贴内容</text>
-        <text wx:if="{{loadingDetail}}" class="section-muted">正在加载水源原帖内容…</text>
-        <text wx:elif="{{postBody}}" class="post-body" selectable user-select>{{postBody}}</text>
-        <text wx:else class="section-muted">{{detailError || '暂无主贴正文'}}</text>
-      </view>
+                <text class="sy-hero-title" user-select>{{item.title}}</text>
 
-      <view wx:if="{{replies.length}}" class="info-card">
-        <text class="section-heading">关键回复（{{replies.length}} 条）</text>
-        <view wx:for="{{replies}}" wx:key="floor" class="reply-item">
-          <view class="reply-meta">
-            <text class="reply-floor">#{{item.floor}}楼</text>
-            <text wx:if="{{item.time}}" class="reply-time">{{item.time}}</text>
-          </view>
-          <text class="reply-text" selectable user-select>{{item.text}}</text>
+                <view class="hero-meta-row">
+                  <text class="hero-meta-chip">💧 水源社区</text>
+                  <text wx:if="{{item.progressTime}}" class="hero-meta-chip">🕒 进展 {{item.progressTime}}</text>
+                  <text wx:if="{{item.repliesCount}}" class="hero-meta-chip">💬 {{item.repliesCount}} 条关键回复</text>
+                  <text wx:if="{{shuiyuanCards.length > 1}}" class="hero-meta-chip swipe-hint-chip">↔ 左右滑切帖</text>
+                </view>
+              </view>
+
+              <!-- 最新进展高亮条 -->
+              <view wx:if="{{item.progress}}" class="progress-card anim-rise d1">
+                <view class="progress-head">
+                  <text class="progress-tag">⚡ 最新进展</text>
+                  <text wx:if="{{item.progressTime}}" class="progress-time">{{item.progressTime}}</text>
+                </view>
+                <text class="progress-text" user-select>{{item.progress}}</text>
+              </view>
+
+              <!-- 风险研判摘要 -->
+              <view wx:if="{{item.reason}}" class="reason-card anim-rise d2">
+                <text class="reason-tag">🧭 风险研判</text>
+                <text class="reason-text" user-select>{{item.reason}}</text>
+              </view>
+
+              <!-- 主贴正文卡片（超过 220 字自动折叠） -->
+              <view class="post-card anim-rise d3">
+                <view class="card-head">
+                  <view class="card-head-left">
+                    <view class="card-bar bar-post"></view>
+                    <text class="card-heading">主贴正文</text>
+                    <text wx:if="{{item.postBodyLen > 0}}" class="count-chip">{{item.postBodyLen}} 字</text>
+                  </view>
+                  <view wx:if="{{item.postBody}}" class="mini-copy-btn" bindtap="copyPostBody" data-id="{{item.id}}">
+                    <text>复制正文</text>
+                  </view>
+                </view>
+
+                <view wx:if="{{item.loadingDetail}}" class="loading-box">
+                  <text class="section-muted">正在同步水源原帖内容…</text>
+                </view>
+                <block wx:elif="{{item.postBody}}">
+                  <view class="post-body-wrap {{item.canFoldPost && !item.postExpanded ? 'is-folded' : ''}}">
+                    <text class="post-body" selectable user-select>{{item.postBody}}</text>
+                    <view wx:if="{{item.canFoldPost && !item.postExpanded}}" class="post-fade" aria-hidden="true"></view>
+                  </view>
+                  <view wx:if="{{item.canFoldPost}}" class="post-fold-bar" bindtap="togglePostExpand" data-id="{{item.id}}" aria-role="button">
+                    <text class="post-fold-btn">{{item.postExpanded ? '收起正文 ▴' : ('展开全文（共 ' + item.postBodyLen + ' 字） ▾')}}</text>
+                  </view>
+                </block>
+                <text wx:else class="section-muted">{{item.detailError || '暂无主贴正文'}}</text>
+              </view>
+
+              <!-- 聚簇楼层 + 关键回复卡片 -->
+              <view class="replies-card anim-rise d4">
+                <view class="replies-head">
+                  <view class="replies-head-left">
+                    <view wx:if="{{item.clusterFloors.length}}" class="avatar-cluster">
+                      <view wx:for="{{item.clusterFloors}}" wx:for-item="av" wx:key="floor" class="floor-av" style="background: {{av.color}};">
+                        <text>#{{av.floor}}</text>
+                      </view>
+                    </view>
+                    <view class="replies-title-copy">
+                      <text class="card-heading">关键回复</text>
+                      <text class="replies-sub">{{item.repliesCount ? ('共 ' + item.repliesCount + ' 条精选楼层') : (item.loadingDetail ? '拉取中…' : '暂未同步')}}</text>
+                    </view>
+                  </view>
+                  <view wx:if="{{item.repliesCount > 1}}" class="sort-pill">
+                    <view class="sort-opt {{item.replyOrder === 'asc' ? 'active' : ''}}" bindtap="setReplyOrder" data-id="{{item.id}}" data-order="asc">楼层</view>
+                    <view class="sort-opt {{item.replyOrder === 'desc' ? 'active' : ''}}" bindtap="setReplyOrder" data-id="{{item.id}}" data-order="desc">最新</view>
+                  </view>
+                </view>
+
+                <view wx:if="{{item.loadingDetail && !item.displayReplies.length}}" class="loading-box">
+                  <text class="section-muted">正在加载关键楼层回复…</text>
+                </view>
+                <view wx:elif="{{!item.displayReplies.length}}" class="loading-box">
+                  <text class="section-muted">暂未同步到关键回复，可点击底部复制链接查看原帖。</text>
+                </view>
+                <view wx:else class="reply-bubble-list">
+                  <view wx:for="{{item.displayReplies}}" wx:for-item="reply" wx:key="floor" class="reply-bubble">
+                    <view class="reply-meta">
+                      <view class="reply-who">
+                        <view class="reply-av" style="background: {{reply.color}};">
+                          <text>{{reply.floor}}</text>
+                        </view>
+                        <text class="reply-floor">#{{reply.floor}}楼</text>
+                        <text wx:if="{{reply.floor <= 5}}" class="reply-badge">前排</text>
+                      </view>
+                      <text wx:if="{{reply.time}}" class="reply-time">{{reply.time}}</text>
+                    </view>
+                    <text class="reply-text" selectable user-select>{{reply.text}}</text>
+                  </view>
+                </view>
+              </view>
+
+              <!-- 水源原帖指引卡 -->
+              <view class="guide-card">
+                <view class="guide-head">
+                  <text class="guide-title">🔗 查看水源原帖</text>
+                </view>
+                <text class="guide-text">由于小程序限制，请通过「pushplus 推送加」推送查看水源原帖，或复制下方链接在浏览器打开。</text>
+                <view class="url-pill">
+                  <text class="reader-url" selectable user-select>{{item.url}}</text>
+                </view>
+              </view>
+            </view>
+          </scroll-view>
+        </swiper-item>
+      </swiper>
+
+      <!-- 悬浮毛玻璃底部操作栏（支持左右切帖 + 已阅 + 复制） -->
+      <view class="floating-dock anim-dock">
+        <view wx:if="{{shuiyuanCards.length > 1}}" class="dock-arrow {{currentIndex <= 0 ? 'disabled' : ''}}" bindtap="onPrevPost" aria-role="button" aria-label="上一帖">
+          <text>‹</text>
         </view>
-      </view>
-
-      <canvas type="2d" id="risk-preview" class="risk-canvas" aria-hidden="true"></canvas>
-      <view wx:if="{{!postBody && !loadingDetail && riskPreview}}" class="preview-wrap">
-        <image class="risk-preview" src="{{riskPreview}}" mode="widthFix"
-          bindtap="openRiskPreview" aria-role="button" aria-label="{{'放大线索预览。' + material.reason}}" />
-      </view>
-
-      <view class="guide-card">
-        <text class="guide-title">如何点击直达水源原帖？</text>
-        <text class="guide-text">受微信小程序外链限制，当前页无法直接跳转水源社区。如需一键直达原帖，请返回微信「pushplus 推送加」服务号，打开最新晨报并点「查看水源线索」，在列表中点击本帖即可直接进入水源社区。</text>
-        <text class="reader-url" selectable user-select>{{material.url}}</text>
-        <button class="reader-open" bindtap="copyShuiyuanUrl">复制水源原帖链接</button>
+        <view class="dock-btn dock-read {{activeIsRead ? 'done' : ''}}" bindtap="toggleRead">
+          <text>{{activeIsRead ? '✓ 已阅' : '○ 标记已阅'}}</text>
+        </view>
+        <view class="dock-btn dock-copy" bindtap="copyShuiyuanUrl">
+          <text>🔗 复制链接</text>
+        </view>
+        <view wx:if="{{shuiyuanCards.length > 1}}" class="dock-arrow {{currentIndex >= shuiyuanCards.length - 1 ? 'disabled' : ''}}" bindtap="onNextPost" aria-role="button" aria-label="下一帖">
+          <text>›</text>
+        </view>
       </view>
     </block>
 
-    <text wx:else class="reader-body" selectable user-select>{{material.text || '暂无正文快照'}}</text>
+    <!-- 普通日报文章详情 · 卡片化舒适阅读 -->
+    <view wx:else class="art-page theme-{{articleCard.channelTheme}}">
+      <!-- 顶部文章信息卡 -->
+      <view class="art-hero anim-rise">
+        <view class="art-badges">
+          <view class="art-channel-pill pill-{{articleCard.channelTheme}}">
+            <view class="art-channel-dot"></view>
+            <text>{{articleCard.channelLabel}}</text>
+          </view>
+          <view class="art-badges-right">
+            <text wx:if="{{articleCard.readMinutes > 0}}" class="art-stat-pill">约 {{articleCard.readMinutes}} 分钟</text>
+            <view wx:if="{{articleCard.isRead}}" class="art-read-pill">✓ 已阅</view>
+          </view>
+        </view>
+
+        <text class="art-title" user-select>{{articleCard.displayTitle}}</text>
+
+        <view class="art-meta-row">
+          <text wx:if="{{articleCard.source}}" class="art-meta-chip">{{articleCard.source}}</text>
+          <text wx:if="{{articleCard.displayDate}}" class="art-meta-chip">{{articleCard.displayDate}}</text>
+          <text wx:if="{{articleCard.charCount > 0}}" class="art-meta-chip">{{articleCard.charCount}} 字</text>
+          <text wx:if="{{articleCard.collegeTag}}" class="art-meta-chip chip-college">{{articleCard.collegeTag}}</text>
+        </view>
+      </view>
+
+      <!-- 正文阅读白卡（智能分段） -->
+      <view class="art-body-card anim-rise d1">
+        <view class="art-card-head">
+          <view class="art-card-head-left">
+            <view class="art-card-bar bar-{{articleCard.channelTheme}}"></view>
+            <text class="art-card-heading">正文内容</text>
+          </view>
+          <view wx:if="{{articleCard.rawText}}" class="mini-copy-btn" bindtap="copyArticleText">
+            <text>复制全文</text>
+          </view>
+        </view>
+
+        <view wx:if="{{articleCard.paragraphs.length}}" class="art-paragraphs">
+          <text
+            wx:for="{{articleCard.paragraphs}}"
+            wx:key="index"
+            class="art-para"
+            selectable
+            user-select
+          >{{item}}</text>
+        </view>
+        <text wx:else class="section-muted">暂无正文快照</text>
+      </view>
+
+      <!-- 原文链接卡 -->
+      <view wx:if="{{articleCard.url}}" class="art-source-card anim-rise d2">
+        <view class="art-source-head">
+          <text class="art-source-title">🔗 原文出处</text>
+          <view class="mini-copy-btn" bindtap="copyArticleUrl">
+            <text>复制链接</text>
+          </view>
+        </view>
+        <view class="url-pill">
+          <text class="reader-url" selectable user-select>{{articleCard.url}}</text>
+        </view>
+      </view>
+
+      <!-- 底部悬浮操作栏 -->
+      <view class="floating-dock anim-dock">
+        <view
+          wx:if="{{articleList.length > 1}}"
+          class="dock-arrow {{articleIndex <= 0 ? 'disabled' : ''}}"
+          bindtap="onPrevArticle"
+          aria-role="button"
+          aria-label="上一篇"
+        >
+          <text>‹</text>
+        </view>
+        <view class="dock-btn dock-read {{articleCard.isRead ? 'done' : ''}}" bindtap="toggleArticleRead">
+          <text>{{articleCard.isRead ? '✓ 已阅' : '○ 标记已阅'}}</text>
+        </view>
+        <view wx:if="{{articleCard.url}}" class="dock-btn dock-copy" bindtap="copyArticleUrl">
+          <text>🔗 复制原文</text>
+        </view>
+        <view wx:else class="dock-btn dock-copy" bindtap="copyArticleText">
+          <text>📋 复制正文</text>
+        </view>
+        <view
+          wx:if="{{articleList.length > 1}}"
+          class="dock-arrow {{articleIndex >= articleList.length - 1 ? 'disabled' : ''}}"
+          bindtap="onNextArticle"
+          aria-role="button"
+          aria-label="下一篇"
+        >
+          <text>›</text>
+        </view>
+      </view>
+    </view>
   </block>
-  <text wx:else class="reader-meta">请从舆情日报选择一篇文章。</text>
+  <view wx:else class="article-wrap">
+    <text class="reader-meta">请从舆情日报选择一篇文章。</text>
+  </view>
 </view>

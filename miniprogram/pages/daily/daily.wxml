@@ -1,4 +1,5 @@
 <view class="gj-page {{noBlur ? 'no-blur' : ''}}">
+  <feature-unlock mode="custom" currentPage="pages/daily/daily" />
   <view class="orb orb-a"></view>
   <view class="orb orb-b"></view>
   <view class="orb orb-c"></view>

@@ -1,43 +1,40 @@
 <view class="guide">
-  <view class="intro">
-    <text class="intro-title">先看置顶方法，再选学院、扫码订阅</text>
+  <view class="intro anim-rise">
+    <text class="intro-title">选学院 → 扫码订阅 → 置顶防漏看</text>
+    <text class="intro-sub">{{bound ? '你已订阅，可在这里调整关注的学院' : '三步完成，每日 09:02 微信推送早报'}}</text>
   </view>
 
-  <view class="step">
-    <text class="step-title">1. 打开服务号主页</text>
-    <text class="detail">在「pushplus 推送加」对话里，点右上角的人形图标。</text>
-    <view class="profile-shot">
-      <image class="screenshot" src="./images/open-profile.png" mode="widthFix" aria-label="服务号对话右上角的人形图标" />
-      <view class="profile-highlight" aria-hidden="true"></view>
+  <view class="step anim-rise d1">
+    <view class="step-head">
+      <text class="step-title">1. 选择关注的学院</text>
+      <text wx:if="{{selectedCount > 0}}" class="count-chip">已选 {{selectedCount}}</text>
     </view>
-  </view>
-
-  <view class="step">
-    <text class="step-title">2. 点右上角「···」</text>
-    <image class="screenshot" src="./images/open-menu.png" mode="widthFix" aria-label="服务号主页右上角的更多菜单" />
-  </view>
-
-  <view class="step">
-    <text class="step-title">3. 选择「置顶服务号」</text>
-    <image class="screenshot" src="./images/pin-service.png" mode="widthFix" aria-label="菜单第一项是置顶服务号" />
-  </view>
-
-  <view class="step">
-    <text class="step-title">4. 选择关注的学院</text>
     <text class="detail">优先推送所选学院，不选则收全校版</text>
-    <view class="college-grid">
-      <view wx:for="{{options}}" wx:key="code" class="college {{selected[item.code] ? 'college-on' : ''}}"
-        bindtap="toggleCollege" data-code="{{item.code}}" aria-role="checkbox" aria-checked="{{!!selected[item.code]}}">
-        {{item.name}}
+    <view class="college-groups">
+      <view wx:for="{{groups}}" wx:key="name" wx:for-item="group" class="college-group">
+        <view class="college-group-header">
+          <view class="college-group-dot" aria-hidden="true"></view>
+          <text class="college-group-title">{{group.name}}</text>
+          <view class="college-group-line" aria-hidden="true"></view>
+        </view>
+        <view class="college-grid">
+          <view wx:for="{{group.options}}" wx:key="code" class="college {{selected[item.code] ? 'college-on' : ''}}"
+            bindtap="toggleCollege" data-code="{{item.code}}" aria-role="checkbox" aria-checked="{{!!selected[item.code]}}">
+            {{item.name}}
+          </view>
+        </view>
       </view>
     </view>
-    <button wx:if="{{options.length}}" class="action" loading="{{saving}}" bindtap="confirmColleges">
-      {{bound ? '保存学院' : '确定，生成我的订阅码'}}
-    </button>
+    <view wx:if="{{groups.length || options.length}}" class="btn-row">
+      <view wx:if="{{selectedCount > 0}}" class="btn-ghost anim-pop" hover-class="press" bindtap="clearColleges">清空，收全校版</view>
+      <button class="action action-primary" loading="{{saving}}" bindtap="confirmColleges">
+        {{bound ? '保存学院' : '确定，生成我的订阅码'}}
+      </button>
+    </view>
   </view>
 
-  <view wx:if="{{qrPath || loading || error}}" class="step qr-step">
-    <text class="step-title">5. 识别二维码，完成订阅</text>
+  <view wx:if="{{qrPath || loading || error}}" id="qr-step" class="step qr-step anim-pop">
+    <text class="step-title">2. 识别二维码，完成订阅</text>
     <text wx:if="{{loading}}" class="detail">正在加载订阅二维码…</text>
     <block wx:elif="{{error}}">
       <text class="detail">{{error}}</text>
@@ -50,5 +47,26 @@
     </block>
   </view>
 
-  <button class="action" bindtap="returnToDaily">返回日报</button>
+  <view class="step anim-rise d2">
+    <view class="step-head" hover-class="press" bindtap="togglePin" aria-role="button">
+      <text class="step-title">3. 置顶服务号，防止漏看</text>
+      <text class="pin-toggle">{{pinOpen ? '收起' : '查看方法'}}</text>
+    </view>
+    <block wx:if="{{pinOpen}}">
+      <view class="pin-body anim-fade">
+        <text class="sub-title">① 打开服务号主页</text>
+        <text class="detail">在「pushplus 推送加」对话里，点右上角的人形图标。</text>
+        <view class="profile-shot">
+          <image class="screenshot" src="./images/open-profile.png" mode="widthFix" aria-label="服务号对话右上角的人形图标" />
+          <view class="profile-highlight" aria-hidden="true"></view>
+        </view>
+        <text class="sub-title">② 点右上角「···」</text>
+        <image class="screenshot" src="./images/open-menu.png" mode="widthFix" aria-label="服务号主页右上角的更多菜单" />
+        <text class="sub-title">③ 选择「置顶服务号」</text>
+        <image class="screenshot" src="./images/pin-service.png" mode="widthFix" aria-label="菜单第一项是置顶服务号" />
+      </view>
+    </block>
+  </view>
+
+  <button class="action action-back" bindtap="returnToDaily">返回日报</button>
 </view>

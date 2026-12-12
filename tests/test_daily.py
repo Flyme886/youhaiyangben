@@ -10,11 +10,11 @@ class DailyTests(unittest.TestCase):
     def test_auth(self):
         self.assertEqual(self.client.post('/api/wx/daily-reports/generate',json={'date':'2026-11-15','sjtu':'内容'}).status_code,401)
     def test_input(self):
-        self.app.dependency_overrides[current_principal]=lambda:Principal('test','wechat')
+        self.app.dependency_overrides[current_principal]=lambda:Principal('test','password')
         for payload,status in [({'date':'bad'},422),({'date':'2026-11-15','sjtu':'字'*10001},422)]:
             self.assertEqual(self.client.post('/api/wx/daily-reports/generate',json=payload).status_code,status)
     def test_model_failure_is_not_report(self):
-        self.app.dependency_overrides[current_principal]=lambda:Principal('test','wechat')
+        self.app.dependency_overrides[current_principal]=lambda:Principal('test','password')
         with patch('app.api_daily.get_materials',return_value={'hasData':True,'items':[{'channel':'sjtu','title':'素材'}]}), patch('app.api_daily.generate_report',side_effect=ValueError('invalid JSON')):
             self.assertEqual(self.client.post('/api/wx/daily-reports/generate',json={'date':'2026-11-15','sjtu':'素材'}).status_code,502)
 
@@ -41,7 +41,7 @@ class DownloadTests(unittest.TestCase):
         from pathlib import Path
         from app.daily.document import assemble
         app=FastAPI();app.include_router(router);client=TestClient(app)
-        app.dependency_overrides[current_principal]=lambda:Principal('owner','wechat')
+        app.dependency_overrides[current_principal]=lambda:Principal('owner','password')
         source={'id':1,'channel':'sjtu','title':'测试标题','url':'https://example.org/article'}
         result=assemble('2026-11-15',[source],{'articles':[{'sourceId':'1','body':'正文'}]})
         with tempfile.TemporaryDirectory() as tmp, patch('app.api_daily.BASE_DIR',Path(tmp)), patch('app.api_daily.get_materials',return_value={'hasData':True,'items':[source]}), patch('app.api_daily.generate_report',return_value=result):
@@ -51,7 +51,7 @@ class DownloadTests(unittest.TestCase):
             word=client.get(url)
             self.assertEqual(word.status_code,200)
             self.assertTrue(word.content.startswith(b'PK'))
-            app.dependency_overrides[current_principal]=lambda:Principal('other','wechat')
+            app.dependency_overrides[current_principal]=lambda:Principal('other','password')
             self.assertEqual(client.get(url).status_code,404)
             app.dependency_overrides.clear()
             self.assertEqual(client.get(url).status_code,401)

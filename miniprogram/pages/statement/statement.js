@@ -3,6 +3,7 @@ const { draftText, draftIssues } = require('../../utils/statement-draft');
 const { request } = require('../../utils/request');
 const { detectStatement, getCases } = require('../../services/statement');
 const { shouldDisableBlur } = require('../../utils/ui');
+const { guardPage } = require('../../utils/access');
 
 /* ---------------- 案例参考（与服务器网页版 statement.html 的逻辑一致） ---------------- */
 
@@ -185,9 +186,7 @@ Page({
   noop() {},
 
   onShow() {
-    if (typeof this.getTabBar !== 'function') return;
-    const tabBar = this.getTabBar();
-    if (tabBar) tabBar.setData({ selected: 1 });
+    guardPage(this, 'statement', 'pages/statement/statement');
   },
 
   async onGenerateTemplate(e) {

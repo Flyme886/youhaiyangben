@@ -1,0 +1,6 @@
+page,
+.entry-shell {
+  width: 100%;
+  min-height: 100vh;
+  background: #f4f5f9;
+}

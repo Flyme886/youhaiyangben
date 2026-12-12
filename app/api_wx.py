@@ -25,6 +25,18 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 
+from .access_control import (
+    AccessCodeError,
+    create_access_code,
+    disable_access_code,
+    ensure_access_schema,
+    get_user_access,
+    has_feature,
+    list_access_codes,
+    list_users_access,
+    redeem_code,
+    set_user_access,
+)
 from .config import settings
 from .db import create_task, get_task, parse_summary, update_task
 from .db_wx import (
@@ -49,8 +61,9 @@ LOG_TAIL_LINES = 80
 
 
 def on_startup() -> None:
-    """在 FastAPI startup 里调用：把小程序需要的字段补齐。"""
+    """在 FastAPI startup 里调用：把小程序需要的字段与权限表补齐。"""
     ensure_schema()
+    ensure_access_schema()
 
 
 # --------------------------------------------------------------------------
@@ -79,6 +92,22 @@ def current_principal(authorization: str | None = Header(default=None)) -> Princ
         raise HTTPException(status_code=401, detail="登录已过期，请重新进入")
 
     return Principal(openid=str(payload.get("sub") or ""), source=str(payload.get("src") or "wechat"))
+
+
+def require_feature(feature: str):
+    """路由级功能隔离守卫：无对应功能且非管理员一律返回 403。"""
+    def _dep(principal: Principal = Depends(current_principal)) -> Principal:
+        if not has_feature(principal.openid, feature, source=principal.source):
+            raise HTTPException(status_code=403, detail="当前账号未开通该功能")
+        return principal
+    return _dep
+
+
+def require_admin(principal: Principal = Depends(current_principal)) -> Principal:
+    access = get_user_access(principal.openid, source=principal.source)
+    if not access["is_admin"]:
+        raise HTTPException(status_code=403, detail="仅管理员可执行此操作")
+    return principal
 
 
 # --------------------------------------------------------------------------
@@ -183,8 +212,87 @@ def wx_login(payload: dict):
         raise HTTPException(status_code=401, detail=str(exc)) from exc
 
     token, ttl = issue_token(session["openid"], source="wechat")
+    access = get_user_access(session["openid"], source="wechat")
     # session_key 不下发，需要时由服务端另行持有
-    return {"token": token, "openid": session["openid"], "expires_in": ttl}
+    return {
+        "token": token,
+        "openid": session["openid"],
+        "expires_in": ttl,
+        "access": access,
+    }
+
+
+@router.get("/me")
+def wx_me(principal: Principal = Depends(current_principal)):
+    """返回当前身份与已开通的功能清单。"""
+    access = get_user_access(principal.openid, source=principal.source)
+    return {"openid": principal.openid, "source": principal.source, **access}
+
+
+@router.post("/access/redeem")
+def wx_redeem_access(payload: dict, principal: Principal = Depends(current_principal)):
+    """输入口令或扫描专属码后解锁对应功能。"""
+    code = str((payload or {}).get("code") or "").strip()
+    try:
+        return redeem_code(principal.openid, code, source=principal.source)
+    except AccessCodeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+# --------------------------------------------------------------------------
+# 管理员：口令 / 专属码 & 用户权限管理
+# --------------------------------------------------------------------------
+
+
+@router.get("/admin/codes")
+def admin_list_codes(_: Principal = Depends(require_admin)):
+    return {"items": list_access_codes()}
+
+
+@router.post("/admin/codes")
+def admin_create_code(payload: dict, _: Principal = Depends(require_admin)):
+    body = payload or {}
+    try:
+        item = create_access_code(
+            code=body.get("code"),
+            label=str(body.get("label") or ""),
+            features=body.get("features") or [],
+            grant_admin=bool(body.get("grant_admin")),
+            exclusive=bool(body.get("exclusive")),
+            max_uses=int(body.get("max_uses") or 0),
+            expires_at=str(body.get("expires_at") or ""),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return item
+
+
+@router.delete("/admin/codes/{code}")
+def admin_disable_code(code: str, _: Principal = Depends(require_admin)):
+    ok = disable_access_code(code)
+    if not ok:
+        raise HTTPException(status_code=404, detail="口令不存在")
+    return {"ok": True}
+
+
+@router.get("/admin/users")
+def admin_list_users(_: Principal = Depends(require_admin)):
+    return {"items": list_users_access()}
+
+
+@router.put("/admin/users/{openid}")
+def admin_update_user(openid: str, payload: dict, _: Principal = Depends(require_admin)):
+    body = payload or {}
+    try:
+        access = set_user_access(
+            openid,
+            is_admin=bool(body.get("is_admin")),
+            features=body.get("features") or [],
+            include_default=bool(body.get("include_default", True)),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"openid": openid, **access}
 
 
 # --------------------------------------------------------------------------
@@ -202,8 +310,15 @@ def health():
 
 
 @router.get("/stats")
-def stats(principal: Principal = Depends(current_principal)):
-    return task_stats(principal.owner_scope)
+def stats(
+    scope: str = Query("mine", description="mine 或 all"),
+    principal: Principal = Depends(require_feature("tasks")),
+):
+    owner = None if scope == "all" else principal.owner_scope
+    return {
+        "scope": "all" if owner is None else "mine",
+        **task_stats(owner),
+    }
 
 
 # --------------------------------------------------------------------------
@@ -225,7 +340,7 @@ def list_tasks(
     size: int = Query(20, ge=1, le=100),
     status: str | None = Query(None, description="逗号分隔，如 queued,running"),
     keyword: str | None = Query(None, max_length=60),
-    principal: Principal = Depends(current_principal),
+    principal: Principal = Depends(require_feature("tasks")),
 ):
     """全部任务：已登录使用者共享可见。"""
     rows, total = query_tasks(
@@ -244,7 +359,7 @@ def list_my_tasks(
     size: int = Query(20, ge=1, le=100),
     status: str | None = Query(None),
     keyword: str | None = Query(None, max_length=60),
-    principal: Principal = Depends(current_principal),
+    principal: Principal = Depends(require_feature("tasks")),
 ):
     """我的任务：严格按创建者微信身份过滤。"""
     rows, total = query_tasks(
@@ -268,7 +383,7 @@ def _page_payload(rows: list[dict], total: int, page: int, size: int) -> dict:
 
 
 @router.get("/tasks/{task_id}")
-def task_detail(task_id: str, principal: Principal = Depends(current_principal)):
+def task_detail(task_id: str, principal: Principal = Depends(require_feature("tasks"))):
     task = _load_task(task_id)
     return _scrub_deep(
         {
@@ -282,7 +397,7 @@ def task_detail(task_id: str, principal: Principal = Depends(current_principal))
 
 
 @router.get("/tasks/{task_id}/files")
-def task_files(task_id: str, principal: Principal = Depends(current_principal)):
+def task_files(task_id: str, principal: Principal = Depends(require_feature("tasks"))):
     task = _load_task(task_id)
     return _list_output_files(task["task_dir"])
 
@@ -297,7 +412,7 @@ async def create_task_api(
     name: str = Form(""),
     note: str = Form(""),
     file: UploadFile = File(...),
-    principal: Principal = Depends(current_principal),
+    principal: Principal = Depends(require_feature("tasks")),
 ):
     """上传 .xlsx 建任务。任务名缺省时使用去掉扩展名的文件名。"""
     filename = Path(file.filename or "").name
@@ -322,7 +437,7 @@ _RESUMABLE = {"paused_captcha", "partial_completed", "failed", "cancelled"}
 
 
 @router.post("/tasks/{task_id}/resume")
-def resume_task(task_id: str, principal: Principal = Depends(current_principal)):
+def resume_task(task_id: str, principal: Principal = Depends(require_feature("tasks"))):
     task = _load_task(task_id)
     if not _can_manage(task, principal):
         raise HTTPException(status_code=404, detail="任务不存在")
@@ -335,7 +450,7 @@ def resume_task(task_id: str, principal: Principal = Depends(current_principal))
 
 
 @router.post("/tasks/{task_id}/cancel")
-def cancel_task_api(task_id: str, principal: Principal = Depends(current_principal)):
+def cancel_task_api(task_id: str, principal: Principal = Depends(require_feature("tasks"))):
     task = _load_task(task_id)
     if not _can_manage(task, principal):
         raise HTTPException(status_code=404, detail="任务不存在")
@@ -350,7 +465,7 @@ def cancel_task_api(task_id: str, principal: Principal = Depends(current_princip
 
 
 @router.get("/tasks/{task_id}/download/{filename}")
-def download(task_id: str, filename: str, principal: Principal = Depends(current_principal)):
+def download(task_id: str, filename: str, principal: Principal = Depends(require_feature("tasks"))):
     task = _load_task(task_id)
 
     # Path(...).name 归一，`../../etc/passwd` 会被压成 `passwd`

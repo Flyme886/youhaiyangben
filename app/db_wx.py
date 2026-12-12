@@ -118,16 +118,20 @@ def task_stats(owner_openid: str | None = None) -> dict[str, int]:
     where, params = _where_clause(None, "", owner_openid)
     with connect() as conn:
         rows = conn.execute(
-            f"SELECT status, COUNT(*) AS c FROM tasks{where} GROUP BY status", params
+            f"SELECT status, COUNT(*) AS c, COALESCE(SUM(issue_count), 0) AS issues "
+            f"FROM tasks{where} GROUP BY status",
+            params,
         ).fetchall()
 
     counts = {status: 0 for status in ALL_STATUSES}
     total = 0
+    missing_total = 0
     for row in rows:
         status = str(row["status"])
         count = int(row["c"])
         counts[status] = counts.get(status, 0) + count
         total += count
+        missing_total += int(row["issues"] or 0)
 
     return {
         **counts,
@@ -135,6 +139,8 @@ def task_stats(owner_openid: str | None = None) -> dict[str, int]:
         "active": counts.get("queued", 0) + counts.get("running", 0),
         "done": counts.get("completed", 0) + counts.get("partial_completed", 0),
         "issue": counts.get("failed", 0) + counts.get("paused_captcha", 0),
+        "need_attention": counts.get("failed", 0) + counts.get("paused_captcha", 0),
+        "missing_total": missing_total,
     }
 
 

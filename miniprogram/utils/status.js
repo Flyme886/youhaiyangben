@@ -2,7 +2,7 @@ const STATUS_MAP = {
   queued: { label: '处理中', tone: 'active' },
   running: { label: '处理中', tone: 'active' },
   completed: { label: '已完成', tone: 'ok' },
-  partial_completed: { label: '需补图', tone: 'warn' },
+  partial_completed: { label: '已完成', tone: 'ok' },
   failed: { label: '处理失败', tone: 'bad' },
   cancelled: { label: '已取消', tone: 'muted' },
   paused_captcha: { label: '处理失败', tone: 'bad' }
@@ -17,7 +17,7 @@ function isLive(status) {
 }
 
 function canResume(status) {
-  return status === 'paused_captcha' || status === 'partial_completed' || status === 'failed' || status === 'cancelled';
+  return status === 'paused_captcha' || status === 'failed' || status === 'cancelled';
 }
 
 function canCancel(status) {
@@ -37,6 +37,23 @@ const STEP_TEXT = {
   '生成 Word': '生成 Word'
 };
 
+const PIPELINE_STEPS = [
+  { key: 'preflight', label: '核对表格' },
+  { key: 'capture', label: '截图采集' },
+  { key: 'qc', label: '截图质检' },
+  { key: 'docx', label: '生成 Word' }
+];
+
+function getStepIndex(step, status) {
+  const text = String(step || '');
+  if (status === 'completed') return 4;
+  if (/生成\s*Word|Word/i.test(text)) return 3;
+  if (/质检|检查截图/.test(text)) return 2;
+  if (/截图|采集|打开链接/.test(text)) return 1;
+  if (/预检|核对表格|Excel/i.test(text)) return 0;
+  return 0;
+}
+
 function describeStep(step) {
   if (!step) return '排队等待';
   return STEP_TEXT[step] || step;
@@ -52,11 +69,26 @@ function friendlyError(raw) {
   return '处理未完成，请重新处理。';
 }
 
+/**
+ * 区分「输入类错误」（表格本身有问题，原样重跑必然再失败）与「可重试错误」。
+ * kind: 'input' → 引导重新上传；'retry' → 重新处理。
+ */
+function classifyError(raw) {
+  const text = String(raw || '');
+  const input = /预检|表头|Excel|xlsx|链接列|格式/.test(text) && !/超时|验证码|登录态/.test(text);
+  if (!input) return { kind: 'retry', text: friendlyError(raw), detail: '' };
+  const detail = text.replace(/\s+/g, ' ').replace(/<服务器路径>/g, '').trim().slice(0, 90);
+  return { kind: 'input', text: '表格未能通过检查，请修正后重新上传。', detail };
+}
+
 module.exports = {
+  classifyError,
+  PIPELINE_STEPS,
   describeStatus,
   isLive,
   canResume,
   canCancel,
   describeStep,
+  getStepIndex,
   friendlyError
 };

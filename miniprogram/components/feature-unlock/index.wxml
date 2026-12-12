@@ -1,0 +1,37 @@
+<view
+  class="unlock-trigger {{mode === 'custom' ? 'is-custom' : 'is-native'}}"
+  style="{{btnStyle}}"
+  hover-class="unlock-trigger-hover"
+  bindtap="onOpen"
+  aria-role="button"
+>
+  <view class="grid-icon" aria-hidden="true">
+    <view class="dot"></view>
+    <view class="dot"></view>
+    <view class="dot"></view>
+    <view class="dot"></view>
+  </view>
+</view>
+
+<view wx:if="{{open}}" class="unlock-mask" bindtap="onMaskTap" catchtouchmove="onStop">
+  <view class="unlock-dialog" catchtap="onStop">
+    <input
+      class="unlock-input"
+      type="text"
+      password="{{true}}"
+      value="{{code}}"
+      placeholder="请输入口令"
+      confirm-type="done"
+      focus="{{open}}"
+      bindinput="onInput"
+      bindconfirm="onSubmit"
+    />
+    <text wx:if="{{error}}" class="unlock-error">{{error}}</text>
+    <view class="unlock-actions">
+      <view class="unlock-btn unlock-cancel" bindtap="onClose">取消</view>
+      <view class="unlock-btn unlock-confirm {{submitting ? 'is-loading' : ''}}" bindtap="onSubmit">
+        {{submitting ? '验证中' : '确定'}}
+      </view>
+    </view>
+  </view>
+</view>

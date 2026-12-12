@@ -1,5 +1,6 @@
 const { getMaterials, generateDaily, downloadReport, startCollection, collectionStatus } = require('../../services/daily');
 const { shouldDisableBlur } = require('../../utils/ui');
+const { guardPage } = require('../../utils/access');
 
 const CHANNELS = [
   { key: 'sjtu', label: '交大版' },
@@ -57,16 +58,19 @@ Page({
       nav: getApp().navMetrics(),
       noBlur: shouldDisableBlur()
     });
-    this.loadMaterials();
   },
 
   onShow() {
     this._visible = true;
-    if (!this.data.collecting) this._collectId = '';
-    this.checkCollection();
-    if (typeof this.getTabBar !== 'function') return;
-    const tabBar = this.getTabBar();
-    if (tabBar) tabBar.setData({ selected: 2 });
+    guardPage(this, 'daily', 'pages/daily/daily').then((allowed) => {
+      if (!allowed) return;
+      if (!this._loadedOnce) {
+        this._loadedOnce = true;
+        this.loadMaterials();
+      }
+      if (!this.data.collecting) this._collectId = '';
+      this.checkCollection();
+    });
   },
 
   /* ---------------- 日期切换 ---------------- */

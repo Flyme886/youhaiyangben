@@ -11,12 +11,12 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, ConfigDict, StrictBool
 
-from .api_wx import Principal, current_principal
+from .api_wx import Principal, require_feature
 from .config import BASE_DIR
 from .daily.morning import read_edition, water_preview
 from .daily.sources import get_materials
 from .daily import pushplus_friends as friends
-from .daily.colleges import COLLEGES
+from .daily.colleges import COLLEGES, COLLEGE_GROUPS, college_name, normalize, tag_colleges
 from .daily.subscriptions import get_subscription, set_subscription
 
 router = APIRouter(prefix="/api/wx/daily-reports", tags=["daily-reports"])
@@ -29,7 +29,7 @@ class SubscriptionUpdate(BaseModel):
     enabled: StrictBool
 
 
-def subscription_openid(principal: Principal = Depends(current_principal)) -> str:
+def subscription_openid(principal: Principal = Depends(require_feature("daily_subscription"))) -> str:
     if principal.source != "wechat" or not principal.openid:
         raise HTTPException(status_code=403, detail="请使用微信登录后操作")
     return principal.openid
@@ -58,6 +58,7 @@ class CollegeUpdate(BaseModel):
 def college_preferences(openid: str = Depends(subscription_openid)) -> dict:
     return {
         "options": [{"code": code, "name": name} for code, (name, _) in COLLEGES.items()],
+        "groups": COLLEGE_GROUPS,
         **friends.get_preferences(openid),
     }
 
@@ -113,8 +114,27 @@ def legacy_invite() -> FileResponse:
     return FileResponse(max(valid), media_type="image/png", headers={"Cache-Control": "private, no-store"})
 
 
+def _prioritize_by_colleges(items: list[dict], followed: list[str], tag_text: bool = False) -> list[dict]:
+    wanted = set(followed)
+    annotated = []
+    for item in items:
+        codes = normalize(item.get("colleges"))
+        if not codes and tag_text:
+            codes = tag_colleges(item.get("title", ""), item.get("text", ""))
+        matched = [code for code in codes if code in wanted]
+        annotated.append({
+            **item,
+            "colleges": codes,
+            "collegeNames": [college_name(code) for code in (matched or codes)],
+            "matchedCollege": bool(matched),
+        })
+    if wanted:
+        annotated.sort(key=lambda entry: not entry["matchedCollege"])
+    return annotated
+
+
 @router.get("/latest-sections")
-def latest_sections(_: str = Depends(subscription_openid)) -> dict:
+def latest_sections(openid: str = Depends(subscription_openid)) -> dict:
     channels = {"sjtu": "交大版", "science_edu": "科教圈", "university": "高校群"}
     sections = {key: {"key": key, "label": label, "date": "", "items": []} for key, label in channels.items()}
     today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
@@ -128,6 +148,8 @@ def latest_sections(_: str = Depends(subscription_openid)) -> dict:
                 section["items"].append(item)
         if all(section["items"] for section in sections.values()):
             break
+    followed = friends.get_preferences(openid)["colleges"]
+    sections["sjtu"]["items"] = _prioritize_by_colleges(sections["sjtu"]["items"], followed, tag_text=True)
     return {"sections": list(sections.values())}
 
 
@@ -144,8 +166,11 @@ def read_shuiyuan_snapshot() -> dict:
 
 
 @router.get("/shuiyuan-risks")
-def shuiyuan_risks(_: str = Depends(subscription_openid)) -> JSONResponse:
-    return JSONResponse(read_shuiyuan_snapshot(), headers={"Cache-Control": "private, no-store"})
+def shuiyuan_risks(openid: str = Depends(subscription_openid)) -> JSONResponse:
+    snapshot = read_shuiyuan_snapshot()
+    followed = friends.get_preferences(openid)["colleges"]
+    snapshot["items"] = _prioritize_by_colleges(snapshot["items"], followed)
+    return JSONResponse(snapshot, headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/shuiyuan-risks/{topic_id}")
@@ -164,9 +189,18 @@ def shuiyuan_risk_detail(topic_id: str, _: str = Depends(subscription_openid)) -
 
 
 @router.get("/shuiyuan", response_class=HTMLResponse, include_in_schema=False)
-def shuiyuan_page(request: Request, edition_date: date | None = Query(default=None, alias="date")):
+def shuiyuan_page(
+    request: Request,
+    edition_date: date | None = Query(default=None, alias="date"),
+    colleges: str = Query(default=""),
+):
     nonce = secrets.token_urlsafe(18)
-    context = {"nonce": nonce, "error": "", "items": [], "updated": "", "edition": edition_date}
+    followed = normalize(colleges.split(",")) if colleges else []
+    context = {
+        "nonce": nonce, "error": "", "items": [], "updated": "", "edition": edition_date,
+        "followedNames": [college_name(code) for code in followed],
+        "collegesQuery": ",".join(followed),
+    }
     status = 200
     try:
         if edition_date:
@@ -178,11 +212,12 @@ def shuiyuan_page(request: Request, edition_date: date | None = Query(default=No
             snapshot = read_shuiyuan_snapshot()
         if snapshot:
             context["updated"] = datetime.fromisoformat(snapshot["updatedAt"]).strftime("%m-%d %H:%M")
-            context["items"] = [
+            raw_items = [
                 {**item, "preview": item.get("preview") or water_preview(item),
                  "url": f"https://shuiyuan.sjtu.edu.cn/t/{item['id']}"}
                 for item in snapshot["items"] if re.fullmatch(r"[0-9]{1,20}", str(item.get("id", "")))
             ]
+            context["items"] = _prioritize_by_colleges(raw_items, followed)
     except HTTPException as exc:
         context["error"] = str(exc.detail)
         status = exc.status_code

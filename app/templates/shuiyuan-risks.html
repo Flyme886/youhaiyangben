@@ -50,6 +50,17 @@
     .risk { color: #8b4a0c; font-size: 14px; font-weight: 650; }
     .risk-low { color: #3d5a80; }
     .risk-high, .risk-urgent { color: #a82a36; }
+    .college-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #efefff;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .entry-matched { border-left: 4px solid var(--accent); }
     .entry-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
     .open { color: var(--accent); font-size: 15px; font-weight: 650; }
     .state { padding: 16px; border-radius: 16px; background: #fff; }
@@ -62,7 +73,10 @@
       <h1>水源风险线索</h1>
       {% if edition %}
         <p>{{ edition }} 晨报快照</p>
-        <a class="latest" href="{{ request.url.path }}">查看最新线索</a>
+        <a class="latest" href="{{ request.url.path }}{% if collegesQuery %}?colleges={{ collegesQuery }}{% endif %}">查看最新线索</a>
+      {% endif %}
+      {% if followedNames %}
+        <p class="meta">已置顶关注学院：{{ followedNames | join('、') }}</p>
       {% endif %}
       {% if updated %}
         <p class="meta">更新于 {{ updated }}（北京时间）</p>
@@ -75,9 +89,9 @@
       <ul class="entries">
         {% for item in items %}
           <li>
-            <a class="entry" href="{{ item.url }}" rel="noreferrer">
-              {% if item.riskLevel %}
-                <p class="risk risk-{{ item.riskLevel }}">{{ {'urgent': '紧急风险', 'high': '高风险', 'medium': '中风险', 'low': '一般关注'}.get(item.riskLevel, '') }}{% if item.status %} · {{ item.status }}{% endif %}</p>
+            <a class="entry{% if item.matchedCollege %} entry-matched{% endif %}" href="{{ item.url }}" rel="noreferrer">
+              {% if item.riskLevel or item.matchedCollege %}
+                <p class="risk risk-{{ item.riskLevel }}">{{ {'urgent': '紧急风险', 'high': '高风险', 'medium': '中风险', 'low': '一般关注'}.get(item.riskLevel, '') }}{% if item.status %} · {{ item.status }}{% endif %}{% if item.matchedCollege %}<span class="college-badge">关注学院 · {{ item.collegeNames | join('、') }}</span>{% endif %}</p>
               {% endif %}
               <h2>{{ item.preview }}</h2>
               <p>{{ item.reason }}</p>

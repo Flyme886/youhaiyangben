@@ -1,5 +1,15 @@
 <view class="subscribe-page">
-  <view class="subscribe-card">
+  <view class="unlock-bar">
+    <feature-unlock id="unlockBtn" mode="native" currentPage="pages/daily-subscription/daily-subscription" />
+  </view>
+  <!-- 订阅状态：未订阅显示引导卡，已订阅收敛为一行状态条 -->
+  <view wx:if="{{sub.loaded && sub.bound}}" class="sub-strip anim-rise" hover-class="press" bindtap="onSubscribe" aria-role="button">
+    <view class="sub-strip-dot" aria-hidden="true"></view>
+    <text class="sub-strip-main">已订阅早报</text>
+    <text class="sub-strip-text ellipsis">{{sub.text}}</text>
+    <text class="sub-strip-act">调整 ›</text>
+  </view>
+  <view wx:else class="subscribe-card anim-rise">
     <view class="subscribe-copy">
       <text class="subscribe-title">微信日报提醒</text>
       <text class="subscribe-detail">每日 09:02 微信推送</text>
@@ -7,54 +17,251 @@
     <button class="open-code" size="mini" bindtap="onSubscribe">订阅</button>
   </view>
 
-  <text wx:if="{{loadingFeed && !sections.length}}" class="feed-status">正在加载最新日报…</text>
-  <text wx:if="{{dailyError}}" class="feed-status">{{dailyError}}</text>
-  <view wx:for="{{sections}}" wx:for-item="section" wx:key="key" class="feed-card">
-    <view class="feed-toggle" hover-class="feed-toggle-pressed" aria-role="button"
-      bindtap="toggleSection" data-key="{{section.key}}" aria-expanded="{{!folded[section.key]}}">
-      <view class="feed-heading">
-        <view class="feed-marker marker-{{section.key}}" aria-hidden="true"></view>
-        <view class="feed-heading-copy">
-          <text class="feed-title">{{section.label}}</text>
-          <text class="feed-date">{{section.date || '近两周暂无'}}</text>
+  <!-- 水源风险舆情 · 方案 C 活泼精修横滑卡片 -->
+  <view class="shuiyuan-stage theme-{{activeTheme}} anim-rise d1">
+    <view class="shuiyuan-head" bindtap="toggleSection" data-key="shuiyuan" aria-role="button" aria-expanded="{{!folded.shuiyuan}}">
+      <view class="shuiyuan-title-wrap">
+        <view class="shuiyuan-bar" aria-hidden="true"></view>
+        <view class="shuiyuan-heading-copy">
+          <text class="shuiyuan-title">水源风险舆情</text>
+          <text wx:if="{{riskUpdated}}" class="shuiyuan-updated">更新于 {{riskUpdated}}</text>
         </view>
       </view>
-      <view class="fold-control">
-        <view class="fold-arrow {{folded[section.key] ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
+      <view class="shuiyuan-head-right">
+        <view wx:if="{{risks.length}}" class="live-pill">
+          <view class="live-dot"></view>
+          <text class="live-text">已阅 {{readCount}}/{{risks.length}}</text>
+        </view>
+        <view class="fold-control fold-control-light">
+          <view class="fold-arrow {{folded.shuiyuan ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
+        </view>
       </view>
     </view>
-    <view wx:if="{{!folded[section.key]}}" class="feed-content">
-      <view wx:for="{{section.items}}" wx:for-item="entry" wx:key="id" class="feed-item"
-        bindtap="openMaterial" data-index="{{index}}" data-key="{{section.key}}" aria-role="link">
-        <text class="feed-link">{{entry.title}}</text>
+
+    <block wx:if="{{!folded.shuiyuan}}">
+      <view wx:if="{{riskError}}" class="shuiyuan-empty">
+        <text class="feed-status">{{riskError}}</text>
       </view>
-      <text wx:if="{{!section.items.length}}" class="feed-status">暂无素材</text>
-    </view>
+      <view wx:elif="{{!riskUpdated}}" class="shuiyuan-empty">
+        <text class="feed-status">正在加载水源线索…</text>
+      </view>
+      <view wx:elif="{{!risks.length}}" class="shuiyuan-empty">
+        <text class="feed-status">本轮未发现符合规则的线索</text>
+      </view>
+
+      <block wx:else>
+        <!-- 风险筛选胶囊 -->
+        <scroll-view class="filter-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+          <view class="filter-row">
+            <view class="filter-chip {{riskFilter === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="all">
+              <text>全部</text>
+              <text class="filter-cnt">{{filterCounts.all}}</text>
+            </view>
+            <view wx:if="{{filterCounts.unread > 0 || riskFilter === 'unread'}}" class="filter-chip {{riskFilter === 'unread' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="unread">
+              <text>● 未阅</text>
+              <text class="filter-cnt">{{filterCounts.unread}}</text>
+            </view>
+            <view wx:if="{{filterCounts.high > 0}}" class="filter-chip {{riskFilter === 'high' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="high">
+              <text>🔴 高风险</text>
+              <text class="filter-cnt">{{filterCounts.high}}</text>
+            </view>
+            <view wx:if="{{filterCounts.medium > 0}}" class="filter-chip {{riskFilter === 'medium' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="medium">
+              <text>🟠 中风险</text>
+              <text class="filter-cnt">{{filterCounts.medium}}</text>
+            </view>
+            <view wx:if="{{filterCounts.low > 0}}" class="filter-chip {{riskFilter === 'low' ? 'active' : ''}}" bindtap="onFilterChange" data-filter="low">
+              <text>🔵 一般关注</text>
+              <text class="filter-cnt">{{filterCounts.low}}</text>
+            </view>
+          </view>
+        </scroll-view>
+
+        <!-- 横滑露边卡片轮播 -->
+        <swiper
+          wx:if="{{displayedRisks.length}}"
+          class="shuiyuan-swiper"
+          current="{{swiperCurrent}}"
+          previous-margin="44rpx"
+          next-margin="44rpx"
+          duration="360"
+          bindchange="onSwiperChange"
+        >
+          <swiper-item wx:for="{{displayedRisks}}" wx:key="id" class="shuiyuan-swiper-item">
+            <view
+              class="sy-card {{index === swiperCurrent ? 'is-active' : (index < swiperCurrent ? 'is-left' : 'is-right')}} {{item.isRead ? 'is-read' : ''}}"
+              bindtap="onTapCard"
+              data-index="{{index}}"
+            >
+              <view wx:if="{{item.isRead}}" class="read-stamp">✓ 已阅</view>
+
+              <view class="sy-banner banner-{{item.cardTheme}}">
+                <text class="banner-deco" aria-hidden="true">{{item.decoEmoji}}</text>
+                <view class="sy-badges">
+                  <view class="sy-badges-left">
+                    <view class="risk-pill pill-{{item.cardTheme}}">
+                      <view class="risk-blink"></view>
+                      <text>{{item.riskLabel}}</text>
+                    </view>
+                    <text wx:if="{{item.collegeFlag}}" class="college-flag">本院 · {{item.collegeFlag}}</text>
+                  </view>
+                  <view wx:if="{{item.replyDelta24h > 0}}" class="heat-pill">
+                    <text>🔥 24h +{{item.replyDelta24h}}</text>
+                  </view>
+                </view>
+
+                <text class="sy-title">{{item.title}}</text>
+
+                <view class="sy-post-wrap">
+                  <text wx:if="{{item.detailLoading && !item.postBody}}" class="sy-muted">正在同步水源主贴内容…</text>
+                  <text wx:elif="{{item.postBody}}" class="sy-excerpt">{{item.postBody}}</text>
+                  <text wx:else class="sy-muted">原帖正文暂未同步，点开读帖查看详情。</text>
+                </view>
+                <view class="sy-subrow">
+                  <text wx:if="{{item.usingFallback}}" class="fallback-tag">研判摘要</text>
+                  <text wx:elif="{{item.detailLoaded}}" class="source-tag">水源原帖</text>
+                </view>
+              </view>
+
+              <view wx:if="{{item.progress}}" class="progress-ribbon">
+                <text class="progress-ico">⚡</text>
+                <text class="progress-copy"><text class="progress-strong">进展{{item.progressTime ? ' ' + item.progressTime : ''}}：</text>{{item.progress}}</text>
+              </view>
+
+              <!-- 轻量回复预览：只放 2 条，完整楼层交给全屏读帖，避免卡片内嵌套滚动 -->
+              <view class="sy-replies">
+                <view wx:if="{{item.detailLoading && !item.replyPreview.length}}" class="reply-placeholder">
+                  <text class="sy-muted">正在拉取关键楼层回复…</text>
+                </view>
+                <view wx:elif="{{!item.replyPreview.length}}" class="reply-placeholder">
+                  <text class="sy-muted">暂无关键回复</text>
+                </view>
+                <view wx:else class="reply-list">
+                  <view wx:for="{{item.replyPreview}}" wx:for-item="reply" wx:key="floor" class="reply-card">
+                    <text class="reply-floor">#{{reply.floor}}楼</text>
+                    <text class="reply-body">{{reply.text}}</text>
+                  </view>
+                  <text wx:if="{{item.moreReplies > 0}}" class="reply-more">还有 {{item.moreReplies}} 条关键回复 ›</text>
+                </view>
+              </view>
+
+              <view class="sy-footer">
+                <view class="f-btn f-copy" hover-class="press" catchtap="copyShuiyuanUrl" data-url="{{item.url}}">
+                  <text>🔗 复制</text>
+                </view>
+                <view class="f-btn f-mark {{item.isRead ? 'done' : ''}}" hover-class="press" catchtap="toggleRead" data-id="{{item.id}}">
+                  <text>{{item.isRead ? '✓ 已阅' : '○ 标记已阅'}}</text>
+                </view>
+                <view class="f-btn f-full" hover-class="press" catchtap="openMaterial" data-key="shuiyuan" data-id="{{item.id}}">
+                  <text>读帖详情 →</text>
+                </view>
+              </view>
+            </view>
+          </swiper-item>
+        </swiper>
+
+        <!-- 底部滑块进度 + 左右快捷翻页 -->
+        <view wx:if="{{displayedRisks.length > 1}}" class="carousel-controls">
+          <view class="arrow-btn {{swiperCurrent <= 0 ? 'disabled' : ''}}" bindtap="onPrevCard" aria-role="button" aria-label="上一条">
+            <text>‹</text>
+          </view>
+          <view class="progress-wrap">
+            <view class="progress-track">
+              <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+            </view>
+            <text class="progress-counter">{{swiperCurrent + 1}} / {{displayedRisks.length}}</text>
+          </view>
+          <view class="arrow-btn {{swiperCurrent >= displayedRisks.length - 1 ? 'disabled' : ''}}" bindtap="onNextCard" aria-role="button" aria-label="下一条">
+            <text>›</text>
+          </view>
+        </view>
+      </block>
+    </block>
   </view>
 
-  <view class="feed-card">
-    <view class="feed-toggle" hover-class="feed-toggle-pressed" aria-role="button"
-      bindtap="toggleSection" data-key="shuiyuan" aria-expanded="{{!folded.shuiyuan}}">
-      <view class="feed-heading">
-        <view class="feed-marker marker-shuiyuan" aria-hidden="true"></view>
-        <text class="feed-title">水源风险舆情</text>
-      </view>
-      <view class="fold-control">
-        <view class="fold-arrow {{folded.shuiyuan ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
-      </view>
-    </view>
-    <view wx:if="{{!folded.shuiyuan}}" class="feed-content">
-      <text wx:if="{{riskError}}" class="feed-status">{{riskError}}</text>
-      <text wx:elif="{{!riskUpdated}}" class="feed-status">正在加载水源线索…</text>
-      <text wx:elif="{{!risks.length}}" class="feed-status">本轮未发现符合规则的线索</text>
-      <view wx:for="{{risks}}" wx:key="id" class="feed-item" bindtap="openMaterial"
-        data-index="{{index}}" data-key="shuiyuan" aria-role="link">
-        <view wx:if="{{item.riskLabel || item.replyDelta24h > 0}}" class="risk-meta">
-          <text wx:if="{{item.riskLabel}}" class="risk-label risk-{{item.riskLevel}}">{{item.riskLabel}}</text>
-          <text wx:if="{{item.replyDelta24h > 0}}" class="feed-status">24h +{{item.replyDelta24h}}</text>
+  <!-- 每日资讯（交大版 / 科教圈 / 高校群） · 合并精修 Tab 卡 -->
+  <view class="news-card anim-rise d2">
+    <view class="news-head" hover-class="feed-toggle-pressed" bindtap="toggleSection" data-key="daily_news" aria-role="button" aria-expanded="{{!folded.daily_news}}">
+      <view class="news-head-left">
+        <view class="news-bar marker-{{activeSectionKey}}" aria-hidden="true"></view>
+        <view class="news-heading-copy">
+          <text class="news-title">每日资讯</text>
+          <text class="news-sub">{{activeSectionDate ? ('最新 ' + activeSectionDate) : '交大版 · 科教圈 · 高校群'}}</text>
         </view>
-        <text class="feed-link">{{item.title}}</text>
+      </view>
+      <view class="news-head-right">
+        <view wx:if="{{totalArticleCount > 0}}" class="news-count-pill">
+          <text>已阅 {{articleReadCount}}/{{totalArticleCount}}</text>
+        </view>
+        <view class="fold-control">
+          <view class="fold-arrow {{folded.daily_news ? 'fold-arrow-down' : ''}}" aria-hidden="true"></view>
+        </view>
       </view>
     </view>
+
+    <block wx:if="{{!folded.daily_news}}">
+      <view wx:if="{{loadingFeed && !sections.length}}" class="news-empty">
+        <text class="feed-status">正在加载最新资讯…</text>
+      </view>
+      <view wx:elif="{{dailyError}}" class="news-empty">
+        <text class="feed-status">{{dailyError}}</text>
+      </view>
+      <block wx:elif="{{sections.length}}">
+        <!-- 栏目切换胶囊 Tab -->
+        <view class="news-tabs" role="tablist">
+          <view
+            wx:for="{{sections}}"
+            wx:for-item="sec"
+            wx:key="key"
+            class="news-tab tab-{{sec.key}} {{activeSectionKey === sec.key ? 'active' : ''}}"
+            bindtap="onSelectSectionTab"
+            data-key="{{sec.key}}"
+            aria-role="tab"
+            aria-selected="{{activeSectionKey === sec.key}}"
+          >
+            <view class="news-tab-dot dot-{{sec.key}}"></view>
+            <text class="news-tab-label">{{sec.label}}</text>
+            <text class="news-tab-cnt">{{sec.items.length}}</text>
+          </view>
+        </view>
+
+        <!-- 当前栏目文章列表 -->
+        <view wx:if="{{activeSectionItems.length}}" class="news-list">
+          <view
+            wx:for="{{activeSectionItems}}"
+            wx:for-item="entry"
+            wx:key="id"
+            style="animation-delay: {{(index < 6 ? index : 6) * 50}}ms;"
+            class="news-item news-item-in {{entry.isRead ? 'is-read' : ''}}"
+            hover-class="news-item-pressed"
+            bindtap="openMaterial"
+            data-key="{{activeSectionKey}}"
+            data-index="{{index}}"
+            aria-role="link"
+          >
+            <view class="news-item-top">
+              <text class="news-item-title">{{entry.displayTitle}}</text>
+              <text wx:if="{{entry.isRead}}" class="news-read-tag">已阅</text>
+            </view>
+
+            <text wx:if="{{entry.summary}}" class="news-item-summary">{{entry.summary}}</text>
+
+            <view class="news-item-meta">
+              <view class="news-meta-left">
+                <text wx:if="{{entry.source}}" class="news-source-chip chip-{{activeSectionKey}}">{{entry.source}}</text>
+                <text wx:if="{{entry.displayDate}}" class="news-date-text">{{entry.displayDate}}</text>
+                <text wx:if="{{entry.matchedCollege && entry.collegeTag}}" class="news-college-chip">{{entry.collegeTag}}</text>
+              </view>
+              <view class="news-more">
+                <text>阅读</text>
+                <text class="news-more-arrow">›</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="news-empty">
+          <text class="feed-status">该栏目近两周暂无新素材</text>
+        </view>
+      </block>
+    </block>
   </view>
 </view>

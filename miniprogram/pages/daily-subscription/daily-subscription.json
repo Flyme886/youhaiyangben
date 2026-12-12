@@ -2,5 +2,8 @@
   "navigationBarTitleText": "订阅日报",
   "enablePullDownRefresh": true,
   "navigationBarBackgroundColor": "#f4f5f9",
-  "backgroundColor": "#f4f5f9"
+  "backgroundColor": "#f4f5f9",
+  "usingComponents": {
+    "feature-unlock": "/components/feature-unlock/index"
+  }
 }

@@ -2,18 +2,18 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 14rpx 20rpx;
+  padding: 10rpx 20rpx;
   border-radius: 999rpx;
-  background: #edf1ee;
-  color: #4b5852;
-  font-size: 26rpx;
-  font-weight: 550;
+  background: rgba(21, 26, 38, 0.06);
+  color: #5a6070;
+  font-size: 24rpx;
+  font-weight: 600;
   line-height: 1;
 }
 
 .st-compact {
-  padding: 12rpx 16rpx;
-  font-size: 25rpx;
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
 }
 
 .st-dot {
@@ -24,28 +24,43 @@
   background: currentColor;
 }
 
+.st-dot-live {
+  animation: st-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes st-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
 .st-info,
 .st-muted {
-  background: #edf1ee;
-  color: #7d8983;
+  background: rgba(21, 26, 38, 0.06);
+  color: #6b7080;
 }
 
 .st-active {
-  background: #e1efe7;
-  color: #1f6a54;
+  background: rgba(59, 79, 216, 0.12);
+  color: #2b3aa8;
 }
 
 .st-ok {
-  background: #e5f2e9;
-  color: #2e7d5b;
+  background: rgba(16, 132, 86, 0.11);
+  color: #0f764c;
 }
 
 .st-warn {
-  background: #f8efdf;
-  color: #8e5e12;
+  background: rgba(217, 130, 43, 0.14);
+  color: #9a5208;
 }
 
 .st-bad {
-  background: #f9e8e5;
-  color: #b4433a;
+  background: rgba(180, 35, 24, 0.1);
+  color: #b42318;
 }

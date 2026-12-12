@@ -1,4 +1,5 @@
 const { request, setToken, setOpenid, getToken } = require('./request');
+const { saveAccess } = require('./access');
 
 /** 把 wx.login 包成 Promise，失败返回 null 而不是抛错 */
 function wxLoginCode() {
@@ -35,6 +36,7 @@ function silentLogin(silent) {
       .then((res) => {
         setToken(res.token);
         setOpenid(res.openid);
+        if (res && res.access) saveAccess(res.access, true);
         return res;
       })
       .catch((err) => {

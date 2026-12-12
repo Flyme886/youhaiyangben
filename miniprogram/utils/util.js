@@ -35,6 +35,21 @@ function formatSize(bytes) {
   return (index === 0 ? size : size.toFixed(1)) + ' ' + units[index];
 }
 
+function formatDuration(startStr, endStr) {
+  const start = parseIso(startStr);
+  if (!start) return '';
+  const end = endStr ? parseIso(endStr) : new Date();
+  if (!end) return '';
+  const diffSec = Math.max(0, Math.round((end.getTime() - start.getTime()) / 1000));
+  if (diffSec < 60) return diffSec + ' 秒';
+  const mins = Math.floor(diffSec / 60);
+  const secs = diffSec % 60;
+  if (mins < 60) return secs > 0 ? mins + ' 分 ' + secs + ' 秒' : mins + ' 分钟';
+  const hours = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return remMins > 0 ? hours + ' 小时 ' + remMins + ' 分' : hours + ' 小时';
+}
+
 function safeFileName(name) {
   return String(name || 'file').replace(/[\\/:*?"<>|]/g, '_');
 }
@@ -42,5 +57,6 @@ function safeFileName(name) {
 module.exports = {
   formatShort,
   formatSize,
+  formatDuration,
   safeFileName
 };

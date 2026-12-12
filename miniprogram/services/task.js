@@ -24,9 +24,16 @@ function getTask(taskId) {
   return request({ url: '/tasks/' + taskId });
 }
 
+function getStats(scope) {
+  const data = {};
+  if (scope) data.scope = scope;
+  return request({ url: '/stats', data });
+}
+
 function createTask(options) {
   const formData = {};
   if (options.name) formData.name = options.name;
+  if (options.note) formData.note = options.note;
   return upload({
     filePath: options.filePath,
     formData,
@@ -52,6 +59,7 @@ module.exports = {
   listTasks,
   listMyTasks,
   getTask,
+  getStats,
   createTask,
   resumeTask,
   cancelTask,

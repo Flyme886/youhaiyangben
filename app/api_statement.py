@@ -2,7 +2,7 @@
 from threading import BoundedSemaphore
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from .api_wx import current_principal, Principal
+from .api_wx import current_principal, require_feature, Principal
 from .statement.service import detect, get_cases
 
 router = APIRouter(prefix='/api/wx/statements', tags=['statement'])
@@ -16,12 +16,12 @@ class StatementRequest(BaseModel):
     history: str = Field(default='', max_length=10000)
 
 @router.get('/cases')
-def list_cases(principal: Principal = Depends(current_principal)):
+def list_cases(principal: Principal = Depends(require_feature('statement'))):
     cases = get_cases()
     return {"count": len(cases), "cases": cases}
 
 @router.post('/detect')
-def review(payload: StatementRequest, principal: Principal = Depends(current_principal)):
+def review(payload: StatementRequest, principal: Principal = Depends(require_feature('statement'))):
     payload.text = payload.text.strip()
     if not payload.text:
         raise HTTPException(400, '声明文本不能为空')
@@ -36,7 +36,7 @@ class IntakeRequest(BaseModel):
     text: str = Field(min_length=1, max_length=20000)
 
 @router.post('/intake')
-def intake(payload: IntakeRequest, principal: Principal = Depends(current_principal)):
+def intake(payload: IntakeRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.intake import parse_input
     if not payload.text.strip():
         raise HTTPException(400, '请先输入材料')
@@ -48,24 +48,24 @@ def intake(payload: IntakeRequest, principal: Principal = Depends(current_princi
         _slots.release()
 
 @router.post('/event-candidates')
-def event_candidates(payload: IntakeRequest, principal: Principal = Depends(current_principal)):
+def event_candidates(payload: IntakeRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.event_matching import search_events
     return search_events(payload.text)
 
 @router.get('/events/{event_id}')
-def event_snapshot(event_id: int, principal: Principal = Depends(current_principal)):
+def event_snapshot(event_id: int, principal: Principal = Depends(require_feature('statement'))):
     from .statement.intake import snapshot
     if event_id <= 0:
         raise HTTPException(400, '事件编号无效')
     return snapshot(event_id)
 
 @router.get('/taxonomy')
-def classification_taxonomy(principal: Principal = Depends(current_principal)):
+def classification_taxonomy(principal: Principal = Depends(require_feature('statement'))):
     from .statement.classification import taxonomy
     return taxonomy()
 
 @router.post('/classify')
-def classify_statement(payload: IntakeRequest, principal: Principal = Depends(current_principal)):
+def classify_statement(payload: IntakeRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.classification import classify
     if not payload.text.strip():
         raise HTTPException(400, '请先输入事件材料')
@@ -84,7 +84,7 @@ class DraftRequest(TemplateRequest):
     template_id: str = Field(min_length=1, max_length=100)
 
 @router.post('/template-candidates')
-def template_candidates(payload: TemplateRequest, principal: Principal = Depends(current_principal)):
+def template_candidates(payload: TemplateRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.templates import candidates
     try:
         return candidates(payload.text, payload.classification)
@@ -92,7 +92,7 @@ def template_candidates(payload: TemplateRequest, principal: Principal = Depends
         raise HTTPException(400, '分类无效或已过期，请根据当前材料重新分类')
 
 @router.post('/template-draft')
-def template_draft(payload: DraftRequest, principal: Principal = Depends(current_principal)):
+def template_draft(payload: DraftRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.templates import scaffold
     try:
         return scaffold(payload.text, payload.classification, payload.template_id)
@@ -109,7 +109,7 @@ class WorkspaceRequest(BaseModel):
     manual_edits: list[dict[str, str]] = Field(default_factory=list, max_length=100)
 
 @router.post('/workspace')
-def statement_workspace(payload: WorkspaceRequest, principal: Principal = Depends(current_principal)):
+def statement_workspace(payload: WorkspaceRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.workspace import work
     if not payload.material.strip() or (payload.action == 'check' and not payload.document.strip()):
         raise HTTPException(400, '请先输入需要整理或检查的文字')
@@ -144,17 +144,17 @@ def _statement_owner(principal):
     return principal.source + ':' + principal.openid
 
 @router.get('/history')
-def statement_history(principal: Principal = Depends(current_principal)):
+def statement_history(principal: Principal = Depends(require_feature('statement'))):
     from .statement.history import list_drafts
     return {'items':list_drafts(_statement_owner(principal))}
 
 @router.get('/history/{draft_id}')
-def statement_history_detail(draft_id: str, principal: Principal = Depends(current_principal)):
+def statement_history_detail(draft_id: str, principal: Principal = Depends(require_feature('statement'))):
     from .statement.history import get_draft
     return get_draft(_statement_owner(principal), draft_id)
 
 @router.put('/history')
-def statement_history_save(payload: StatementHistorySave, principal: Principal = Depends(current_principal)):
+def statement_history_save(payload: StatementHistorySave, principal: Principal = Depends(require_feature('statement'))):
     from .statement.history import save_draft
     return save_draft(_statement_owner(principal),payload.id,payload.revision,payload.body.model_dump())
 
@@ -169,6 +169,6 @@ def statement_history_stop():
     stop_cleanup()
 
 @router.post('/workspace-rules')
-def workspace_rules(payload: WorkspaceRequest, principal: Principal = Depends(current_principal)):
+def workspace_rules(payload: WorkspaceRequest, principal: Principal = Depends(require_feature('statement'))):
     from .statement.workspace import rule_issues
     return {'issues':rule_issues(payload.document)}

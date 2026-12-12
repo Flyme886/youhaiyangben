@@ -53,6 +53,23 @@ class CollegeSubscriptionTests(unittest.TestCase):
         self.assertEqual(friends.friend_recipients(),
                          [{"openid": "openid_one", "token": "f" * 32, "colleges": ["seiee", "med"]}])
 
+    def test_college_groups_and_corrected_names(self):
+        data = self.client.get("/api/wx/daily-reports/colleges", headers=self.auth).json()
+        self.assertEqual(
+            [g["name"] for g in data["groups"]],
+            ["工科", "理科", "生命科学", "人文社科", "国际化办学", "交叉学科", "研究院·基础研究"],
+        )
+        flat = [opt for group in data["groups"] for opt in group["options"]]
+        self.assertEqual(flat, data["options"])
+        self.assertEqual(len(flat), 50)
+        by_code = {opt["code"]: opt["name"] for opt in flat}
+        self.assertEqual(by_code["umji"], "浦江国际学院")
+        self.assertEqual(by_code["icci"], "国际文化创意产业学院")
+        self.assertEqual(by_code["cs"], "计算机学院（网络空间安全学院、密码学院）")
+        self.assertEqual(by_code["ic"], "集成电路学院（信息与电子工程学院）")
+        self.assertEqual(tag_colleges("中英国际低碳学院与李政道研究所合作"), ["lcc", "tdli"])
+        self.assertEqual(tag_colleges("密西根学院校友返校"), ["umji"])
+
     def test_personalised_payload(self):
         edition = {"editionDate": "2026-12-12", "newsDate": "2026-12-11", "shuiyuan": {"items": []}, "news": [
             {"channel": "sjtu", "summary": "电院新闻", "url": "https://a/1", "colleges": ["seiee"]},
@@ -96,6 +113,23 @@ class CollegeSubscriptionTests(unittest.TestCase):
         self.assertEqual(len(sent), 2)
         self.assertIn("topic", sent[0])
         self.assertEqual(sent[1]["to"], "f" * 32)
+
+    def test_water_colleges_in_pushplus_and_h5_page(self):
+        edition = {
+            "editionDate": "2026-12-12", "newsDate": "2026-12-11", "news": [],
+            "shuiyuan": {"updatedAt": "2026-12-12T08:00:00+08:00", "items": [
+                {"id": "101", "category": "校园服务", "preview": "全校线索", "reason": "一般", "publishedAt": "12-12 08:00", "colleges": []},
+                {"id": "102", "category": "科研合规", "preview": "电院线索", "reason": "关注", "publishedAt": "12-12 08:00", "colleges": ["seiee"]},
+            ]},
+        }
+        content = pushplus.make_payload(edition, "t", ["seiee"], to="f" * 32)["content"]
+        self.assertIn("其中 1 条涉及你关注的学院", content)
+        self.assertIn("?date=2026-12-12&colleges=seiee", content)
+        with patch("app.api_daily_subscription.read_shuiyuan_snapshot", return_value=edition["shuiyuan"]):
+            page = self.client.get("/api/wx/daily-reports/shuiyuan?colleges=seiee")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("已置顶关注学院：电子信息与电气工程学院", page.text)
+        self.assertLess(page.text.index("电院线索"), page.text.index("全校线索"))
 
 
 if __name__ == "__main__":

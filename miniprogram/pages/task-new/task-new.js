@@ -1,6 +1,8 @@
 const taskApi = require('../../services/task');
 const { ensureLogin } = require('../../utils/auth');
 const { formatSize } = require('../../utils/util');
+const { guardPage } = require('../../utils/access');
+const { shouldDisableBlur } = require('../../utils/ui');
 
 const LOCK_PREFIX = '~$';
 const ALLOWED = /\.xlsx$/i;
@@ -29,7 +31,11 @@ function verifyTempFile(path) {
 
 Page({
   data: {
+    noBlur: false,
     file: null,
+    taskName: '',
+    note: '',
+    guideOpen: false,
     uploading: false,
     checking: false,
     progress: 0,
@@ -37,13 +43,28 @@ Page({
   },
 
   onLoad() {
-    ensureLogin();
+    this.setData({ noBlur: shouldDisableBlur() });
+    guardPage(this, 'tasks').then((allowed) => {
+      if (allowed) ensureLogin();
+    });
   },
 
   onUnload() {
     if (this.data.uploading && this.pendingUpload && this.pendingUpload.abort) {
       this.pendingUpload.abort();
     }
+  },
+
+  onToggleGuide() {
+    this.setData({ guideOpen: !this.data.guideOpen });
+  },
+
+  onTaskNameInput(e) {
+    this.setData({ taskName: e.detail.value });
+  },
+
+  onNoteInput(e) {
+    this.setData({ note: e.detail.value });
   },
 
   onChooseFile() {
@@ -70,7 +91,7 @@ Page({
       return;
     }
     if (filename.indexOf(LOCK_PREFIX) === 0) {
-      this.setData({ error: '请选择正式的 Excel 文件' });
+      this.setData({ error: '请选择正式的 Excel 文件（不要选 ~$ 开头的临时文件）' });
       return;
     }
     if (!ALLOWED.test(filename)) {
@@ -82,13 +103,15 @@ Page({
       return;
     }
 
+    const defaultName = filename.replace(ALLOWED, '');
     this.setData({
       file: {
         name: filename,
-        taskName: filename.replace(ALLOWED, ''),
+        defaultName,
         path: picked.path,
         sizeText: formatSize(picked.size)
       },
+      taskName: defaultName,
       error: ''
     });
   },
@@ -96,7 +119,7 @@ Page({
   onSubmit() {
     if (this.data.uploading || this.data.checking) return;
     if (!this.data.file) {
-      this.setData({ error: '请先选择 Excel' });
+      this.setData({ error: '请先从微信聊天选择 Excel' });
       return;
     }
 
@@ -111,6 +134,7 @@ Page({
           this.setData({
             checking: false,
             file: null,
+            taskName: '',
             error: '文件已失效，请重新选择'
           });
           return;
@@ -125,11 +149,14 @@ Page({
 
   startUpload() {
     const file = this.data.file;
+    const finalName = (this.data.taskName || '').trim() || file.defaultName;
+    const finalNote = (this.data.note || '').trim();
     this.setData({ uploading: true, progress: 0, error: '' });
 
     const pending = taskApi.createTask({
       filePath: file.path,
-      name: file.taskName,
+      name: finalName,
+      note: finalNote,
       onProgress: (value) => {
         if (value !== this.data.progress) this.setData({ progress: value });
       }
@@ -150,7 +177,7 @@ Page({
         this.setData({
           uploading: false,
           progress: 0,
-          error: err && err.aborted ? '' : '上传没有成功，请重试'
+          error: err && err.aborted ? '' : (err && err.code > 0 && err.message ? err.message : '上传没有成功，请检查网络后重试')
         });
       });
   },

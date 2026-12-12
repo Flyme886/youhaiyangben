@@ -1,4 +1,5 @@
 <view class="gj-page">
+  <feature-unlock mode="custom" currentPage="pages/statement/statement" />
   <view class="pilot-head" style="padding-top: {{nav.top}}px;"><view style="height: {{nav.height}}px; padding-right: {{nav.reserve}}px;"><text>声明研判</text></view></view>
   <statement-editor />
 </view>

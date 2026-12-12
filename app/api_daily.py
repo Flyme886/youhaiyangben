@@ -11,7 +11,7 @@ from datetime import date
 from threading import BoundedSemaphore
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from .api_wx import current_principal, Principal
+from .api_wx import current_principal, require_feature, Principal
 from .daily.prompt import DAILY_REPORT_SYSTEM_PROMPT
 from .daily.sources import get_materials
 
@@ -44,26 +44,26 @@ def generate_report(data):
     return assemble(data.date,sources,result)
 
 @router.post('/collect')
-def start_collection(principal: Principal = Depends(current_principal)):
+def start_collection(principal: Principal = Depends(require_feature('daily'))):
     from .daily.collector import collection_job
     return collection_job('POST', '/api/media-reports/jobs')
 
 @router.get('/collect/latest')
-def latest_collection(principal: Principal = Depends(current_principal)):
+def latest_collection(principal: Principal = Depends(require_feature('daily'))):
     from .daily.collector import collection_job
     return collection_job('GET', '/api/media-reports/jobs/latest')
 
 @router.get('/collect/{job_id}')
-def collection_status(job_id: str, principal: Principal = Depends(current_principal)):
+def collection_status(job_id: str, principal: Principal = Depends(require_feature('daily'))):
     from .daily.collector import collection_job, job_path
     return collection_job('GET', job_path(job_id))
 
 @router.get('/materials')
-def materials(date: date, principal: Principal = Depends(current_principal)):
+def materials(date: date, principal: Principal = Depends(require_feature('daily'))):
     return get_materials(date)
 
 @router.post('/generate')
-def generate(data: DailyInput, principal: Principal = Depends(current_principal)):
+def generate(data: DailyInput, principal: Principal = Depends(require_feature('daily'))):
     source = get_materials(data.date)
     for key,channel in [('sjtu','sjtu'),('university','university'),('scienceEdu','science_edu')]:
         setattr(data,key, json.dumps([item for item in source['items'] if item['channel']==channel],ensure_ascii=False))
@@ -91,7 +91,7 @@ def generate(data: DailyInput, principal: Principal = Depends(current_principal)
         _slots.release()
 
 @router.get('/{report_id}/download')
-def download_report(report_id: str, principal: Principal = Depends(current_principal)):
+def download_report(report_id: str, principal: Principal = Depends(require_feature('daily'))):
     import re
     if not re.fullmatch(r'[0-9a-f]{32}',report_id):raise HTTPException(404,'日报不存在')
     root=BASE_DIR/'data'/'daily_reports'

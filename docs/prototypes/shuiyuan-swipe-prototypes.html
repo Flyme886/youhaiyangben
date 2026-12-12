@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>水源风险舆情 · 方案 C 活泼精修版原型</title>
+<style>
+  :root {
+    --bg-page: #0f121b;
+    --bg-panel: #181c28;
+    --border-panel: rgba(255, 255, 255, 0.08);
+    --text-primary: #f5f7ff;
+    --text-secondary: #98a1b8;
+
+    --mp-bg: #f4f6fb;
+    --mp-text: #1c2033;
+    --mp-muted: #656d82;
+    --mp-indigo: #3b4fd8;
+    --mp-shuiyuan: #c2552d;
+
+    --risk-high-bg: rgba(244, 63, 94, 0.13);
+    --risk-high-fg: #e11d48;
+    --risk-med-bg: rgba(245, 158, 11, 0.15);
+    --risk-med-fg: #b45309;
+    --risk-low-bg: rgba(59, 79, 216, 0.11);
+    --risk-low-fg: #3b4fd8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 520px at 14% -8%, rgba(255, 116, 82, 0.16), transparent 60%),
+      radial-gradient(760px 520px at 88% 8%, rgba(86, 115, 255, 0.18), transparent 60%),
+      var(--bg-page);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Workbench Header ===== */
+  .workbench-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(15, 18, 27, 0.84);
+    border-bottom: 1px solid var(--border-panel);
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 6px 16px rgba(255, 126, 95, 0.32);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    border-radius: 13px;
+    border: 1px solid var(--border-panel);
+    flex-wrap: wrap;
+  }
+
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .mode-tab:hover { color: var(--text-primary); }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, #ffffff, #f2f5ff);
+    color: #141824;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  .hint-pill {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-panel);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  /* ===== Stage ===== */
+  .stage {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 26px 24px 48px;
+    display: grid;
+    grid-template-columns: minmax(340px, 404px) minmax(320px, 460px);
+    justify-content: center;
+    align-items: start;
+    gap: 44px;
+  }
+
+  .stage.compare-mode {
+    grid-template-columns: repeat(2, minmax(340px, 404px));
+    gap: 32px;
+  }
+
+  @media (max-width: 880px) {
+    .stage, .stage.compare-mode {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+  }
+
+  /* ===== Side Spec Panel ===== */
+  .spec-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-panel);
+    border-radius: 24px;
+    padding: 26px;
+    position: sticky;
+    top: 84px;
+  }
+
+  .spec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(255, 126, 95, 0.22), rgba(99, 102, 241, 0.22));
+    color: #ffbfa8;
+    margin-bottom: 12px;
+  }
+
+  .spec-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .spec-desc {
+    margin: 0 0 18px;
+    font-size: 13.8px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .spec-mini-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .spec-mini-card .k {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .spec-mini-card .v {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #9fa9c2;
+  }
+
+  .try-box {
+    background: rgba(99, 102, 241, 0.11);
+    border: 1px solid rgba(129, 140, 248, 0.22);
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #d6deff;
+    margin-bottom: 18px;
+  }
+
+  .try-box strong {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .quick-nav {
+    display: flex;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.14s ease;
+    font-family: inherit;
+  }
+
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .nav-btn:active { transform: scale(0.97); }
+
+  /* ===== Phone Frame ===== */
+  .proto-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .proto-col-header {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .proto-col-header small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .phone-frame {
+    width: 390px;
+    max-width: 100%;
+    height: 820px;
+    border-radius: 46px;
+    background: #f2f4fa;
+    box-shadow:
+      0 0 0 10px #1f2433,
+      0 0 0 11.5px rgba(255, 255, 255, 0.12),
+      0 28px 70px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  /* Dynamic soft pastel aura behind cards */
+  .lively-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transition: background 0.6s ease;
+    pointer-events: none;
+  }
+
+  /* WeChat Top Chrome */
+  .wx-top {
+    position: relative;
+    z-index: 20;
+    padding: 12px 20px 6px;
+    flex-shrink: 0;
+    color: #1c2033;
+  }
+
+  .ios-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding: 0 4px;
+  }
+
+  .ios-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .battery {
+    width: 24px;
+    height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 3.5px;
+    padding: 1.5px;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+  }
+
+  .battery::after {
+    content: "";
+    position: absolute;
+    right: -3.5px;
+    width: 2px;
+    height: 5px;
+    border-radius: 0 2px 2px 0;
+    background: currentColor;
+  }
+
+  .battery-fill {
+    width: 76%;
+    height: 100%;
+    border-radius: 1.5px;
+    background: currentColor;
+  }
+
+  .wx-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 32px;
+  }
+
+  .wx-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .wx-capsule {
+    position: absolute;
+    right: 0;
+    height: 29px;
+    width: 80px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(10px);
+  }
+
+  .wx-capsule-dots { display: flex; gap: 3px; align-items: center; }
+  .wx-capsule-dots span { width: 4px; height: 4px; border-radius: 50%; background: #1c2033; }
+  .wx-capsule-dots span:nth-child(2) { width: 5.5px; height: 5.5px; }
+  .wx-capsule-div { width: 1px; height: 14px; background: rgba(28, 32, 51, 0.18); }
+  .wx-capsule-circle {
+    width: 15px; height: 15px; border-radius: 50%; border: 1.8px solid #1c2033;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wx-capsule-circle::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #1c2033; }
+
+  /* Floating Bottom Tabbar */
+  .wx-tabbar {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 30;
+    height: 60px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(24, 34, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 5px;
+    align-items: center;
+  }
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    border-radius: 999px;
+    color: #5b6275;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .tab-item.active {
+    background: linear-gradient(135deg, rgba(59, 79, 216, 0.12), rgba(99, 102, 241, 0.18));
+    color: var(--mp-indigo);
+    font-weight: 700;
+  }
+
+  .tab-item svg { width: 18px; height: 18px; stroke-width: 1.9; }
+
+  /* ===== Main Lively C Body ===== */
+  .cplus-body {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 84px;
+    min-height: 0;
+  }
+
+  /* Header Row: Section + Read Progress */
+  .cplus-head {
+    padding: 4px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cplus-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .cplus-bar {
+    width: 4px;
+    height: 16px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #ff7a45, #d946ef);
+  }
+
+  .cplus-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #1b1f33;
+    letter-spacing: -0.01em;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.85);
+    color: #464e66;
+    box-shadow: 0 2px 8px rgba(24, 34, 78, 0.06);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: pulse-live 1.8s infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: 0.45; }
+  }
+
+  /* Filter Chips Row */
+  .cplus-filters {
+    padding: 0 18px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+  }
+
+  .cplus-filters::-webkit-scrollbar { display: none; }
+
+  .chip-btn {
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    color: #4f5770;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .chip-btn .cnt {
+    font-size: 10.5px;
+    padding: 0 5px;
+    border-radius: 99px;
+    background: rgba(28, 32, 51, 0.08);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chip-btn.active {
+    background: #1e2336;
+    color: #ffffff;
+    border-color: #1e2336;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(30, 35, 54, 0.22);
+  }
+
+  .chip-btn.active .cnt {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  /* ===== Carousel Engine (Springy & Playful) ===== */
+  .carousel-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    padding: 4px 0 8px;
+  }
+
+  .carousel-viewport.dragging { cursor: grabbing; }
+
+  .carousel-track {
+    display: flex;
+    align-items: stretch;
+    will-change: transform;
+    transition: transform 0.46s cubic-bezier(0.22, 1.15, 0.36, 1);
+  }
+
+  .carousel-track.no-transition { transition: none; }
+
+  .carousel-slide {
+    flex: 0 0 auto;
+    transition: transform 0.46s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.38s ease;
+    transform-origin: center center;
+  }
+
+  .carousel-slide.is-left {
+    transform: scale(0.90) rotate(-1.8deg) translateY(8px);
+    opacity: 0.64;
+    cursor: pointer;
+  }
+
+  .carousel-slide.is-right {
+    transform: scale(0.90) rotate(1.8deg) translateY(8px);
+    opacity: 0.64;
+    cursor: pointer;
+  }
+
+  .carousel-slide.is-left *,
+  .carousel-slide.is-right * {
+    pointer-events: none;
+  }
+
+  .carousel-slide.is-active {
+    transform: scale(1) rotate(0deg) translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== The Lively C+ Card ===== */
+  .card-cplus {
+    width: 314px;
+    height: 552px;
+    border-radius: 30px;
+    background: #ffffff;
+    box-shadow:
+      0 18px 40px rgba(28, 39, 92, 0.14),
+      0 2px 6px rgba(28, 39, 92, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Read Stamp */
+  .read-stamp {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 12;
+    background: rgba(16, 185, 129, 0.92);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    transform: scale(0.7) rotate(-8deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.28s cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  .card-cplus.is-read .read-stamp {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+
+  /* Vibrant Top Banner */
+  .cplus-banner {
+    padding: 15px 16px 13px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .cplus-banner.level-high {
+    background:
+      radial-gradient(180px 120px at 92% 8%, rgba(251, 113, 133, 0.34), transparent 70%),
+      radial-gradient(150px 100px at 8% 0%, rgba(253, 186, 116, 0.32), transparent 70%),
+      linear-gradient(180deg, #fff1f3 0%, #fffaf9 100%);
+  }
+
+  .cplus-banner.level-medium {
+    background:
+      radial-gradient(180px 120px at 92% 8%, rgba(251, 191, 36, 0.34), transparent 70%),
+      radial-gradient(150px 100px at 8% 0%, rgba(251, 146, 60, 0.28), transparent 70%),
+      linear-gradient(180deg, #fff7ea 0%, #fffdf8 100%);
+  }
+
+  .cplus-banner.level-low {
+    background:
+      radial-gradient(180px 120px at 92% 8%, rgba(96, 165, 250, 0.32), transparent 70%),
+      radial-gradient(150px 100px at 8% 0%, rgba(167, 139, 250, 0.26), transparent 70%),
+      linear-gradient(180deg, #eef4ff 0%, #fafcff 100%);
+  }
+
+  /* Decorative floating emoji/icon watermark */
+  .banner-deco {
+    position: absolute;
+    right: 12px;
+    top: 38px;
+    font-size: 38px;
+    opacity: 0.16;
+    transform: rotate(10deg);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .cplus-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .badges-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .risk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .risk-pill.high { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+  .risk-pill.medium { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+  .risk-pill.low { background: linear-gradient(135deg, #4f46e5, #3b82f6); }
+
+  .risk-pill .blink {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulse-live 1.5s infinite;
+  }
+
+  .board-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #515a75;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 3.5px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(28, 32, 51, 0.06);
+  }
+
+  .heat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3.5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.9);
+    color: #d9480f;
+    box-shadow: 0 2px 8px rgba(217, 72, 15, 0.1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cplus-card-title {
+    margin: 0 0 9px;
+    font-size: 16.5px;
+    font-weight: 800;
+    line-height: 1.36;
+    color: #161a2b;
+    letter-spacing: -0.015em;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Author + Time + Mood row */
+  .author-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .author-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #5c647b;
+  }
+
+  .mini-avatar {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  }
+
+  .mood-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    background: rgba(28, 32, 51, 0.06);
+    color: #3f465e;
+  }
+
+  /* Post Excerpt + Keywords */
+  .cplus-excerpt {
+    margin: 0 0 8px;
+    font-size: 12.6px;
+    line-height: 1.56;
+    color: #2f3548;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cplus-excerpt.expanded {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+
+  .keyword-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .kw-chip {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #4b5578;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(59, 79, 216, 0.12);
+    padding: 2px 7px;
+    border-radius: 8px;
+  }
+
+  .expand-inline {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: var(--mp-indigo);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 4px;
+    font-family: inherit;
+  }
+
+  /* Collapsible AI Progress Callout */
+  .progress-ribbon {
+    margin: 0 14px 8px;
+    padding: 7px 10px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #fff6ed, #fef2f2);
+    border: 1px solid rgba(249, 115, 22, 0.18);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #7c2d12;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .progress-ribbon .ico { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .progress-ribbon b { color: #9a3412; }
+
+  /* ===== Clustered Avatars + Comment Mode Strip (Image 2 DNA) ===== */
+  .cluster-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 15px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fd 100%);
+    border-top: 1px dashed #e5e9f4;
+    flex-shrink: 0;
+  }
+
+  .cluster-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .avatar-cluster {
+    display: flex;
+    align-items: center;
+  }
+
+  .floor-av {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    margin-left: -7px;
+    box-shadow: 0 2px 6px rgba(24, 34, 78, 0.15);
+  }
+
+  .floor-av:first-child { margin-left: 0; }
+
+  .cluster-txt {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #2c334a;
+  }
+
+  .reply-sort-pill {
+    display: inline-flex;
+    background: #eaeef8;
+    padding: 2px;
+    border-radius: 999px;
+    gap: 2px;
+  }
+
+  .sort-opt {
+    border: none;
+    background: transparent;
+    color: #646d86;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.18s ease;
+  }
+
+  .sort-opt.active {
+    background: #ffffff;
+    color: #1c2033;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  /* ===== Scrollable Comments Feed inside Card ===== */
+  .cplus-replies {
+    flex: 1;
+    min-height: 0;
+    background: #f5f7fd;
+    padding: 4px 13px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cplus-replies::-webkit-scrollbar { width: 3px; }
+  .cplus-replies::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.22); border-radius: 99px; }
+
+  .reply-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 9px 11px;
+    box-shadow: 0 2px 8px rgba(24, 34, 78, 0.045);
+    border: 1px solid rgba(28, 32, 51, 0.035);
+    transition: transform 0.16s ease;
+  }
+
+  .reply-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .reply-who {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .reply-av {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .reply-floor-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--mp-indigo);
+  }
+
+  .reply-role-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+  }
+
+  .reply-role-tag.hot { background: #fff1f2; color: #e11d48; }
+  .reply-role-tag.tip { background: #ecfdf5; color: #059669; }
+  .reply-role-tag.fact { background: #eff6ff; color: #2563eb; }
+
+  .reply-time {
+    font-size: 10.5px;
+    color: #8b93a8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reply-body {
+    margin: 0 0 6px;
+    font-size: 12.2px;
+    line-height: 1.5;
+    color: #2b3145;
+  }
+
+  .reply-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .like-btn {
+    border: none;
+    background: #f4f6fc;
+    color: #66708a;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+
+  .like-btn.liked {
+    background: #ffe4e6;
+    color: #e11d48;
+    transform: scale(1.06);
+  }
+
+  /* ===== Card Footer Bar ===== */
+  .cplus-footer {
+    padding: 9px 13px 11px;
+    background: #ffffff;
+    border-top: 1px solid #edf0f7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .f-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+    transition: all 0.18s ease;
+  }
+
+  .f-btn:active { transform: scale(0.95); }
+
+  .f-btn.copy {
+    background: #f3f5fa;
+    color: #464e66;
+  }
+
+  .f-btn.mark {
+    background: #ecfdf5;
+    color: #059669;
+  }
+
+  .f-btn.mark.done {
+    background: #10b981;
+    color: #ffffff;
+  }
+
+  .f-btn.full {
+    background: linear-gradient(135deg, #4355e8, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(67, 85, 232, 0.28);
+  }
+
+  /* ===== Bottom Carousel Controls (Arrows + Progress Pill) ===== */
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 4px 20px 0;
+  }
+
+  .arrow-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.85);
+    color: #2b3248;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(24, 34, 78, 0.08);
+    transition: transform 0.15s ease;
+  }
+
+  .arrow-circle:active { transform: scale(0.9); }
+  .arrow-circle:disabled { opacity: 0.35; cursor: default; }
+
+  .dots-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot-btn {
+    border: none;
+    padding: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(65, 76, 112, 0.22);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.22, 1.2, 0.36, 1);
+  }
+
+  .dot-btn.active {
+    width: 22px;
+    background: linear-gradient(90deg, #ff7a45, #4f46e5);
+  }
+
+  /* ===== Original Plain C (for side-by-side before/after compare) ===== */
+  .card-c-old {
+    width: 310px;
+    height: 552px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 14px 34px rgba(24, 34, 78, 0.11);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .old-upper {
+    padding: 16px 18px 14px;
+    background: linear-gradient(180deg, #f3f5fc 0%, #ffffff 100%);
+    flex-shrink: 0;
+  }
+
+  .old-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #eef1ff;
+    color: #3b4fd8;
+  }
+
+  /* ===== Toast & Full Reader Sheet ===== */
+  .mp-toast {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(20, 23, 34, 0.9);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+  }
+
+  .mp-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  .mp-drawer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 18, 32, 0.48);
+    backdrop-filter: blur(5px);
+    z-index: 45;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .mp-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .mp-drawer {
+    width: 100%;
+    max-height: 84%;
+    background: #ffffff;
+    color: #1c2033;
+    border-radius: 28px 28px 0 0;
+    padding: 12px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mp-drawer-backdrop.open .mp-drawer { transform: translateY(0); }
+
+  .drawer-handle {
+    width: 40px; height: 4px; border-radius: 99px; background: #d5dae6; margin: 0 auto 12px;
+  }
+
+  .drawer-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+  }
+
+  .drawer-head h3 { margin: 0; font-size: 16px; line-height: 1.4; }
+
+  .drawer-close {
+    border: none; background: #f1f3f8; color: #4b5263; width: 28px; height: 28px;
+    border-radius: 50%; font-size: 16px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .drawer-body {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header class="workbench-header">
+  <div class="brand">
+    <div class="brand-pill">🔥</div>
+    <div>
+      <h1>水源风险舆情 · 方案 C 活泼精修版</h1>
+      <p>更丰富的发帖/评论细节 · 轻彩氛围渐变 · 弹性微倾卡片 · 点赞与已阅正反馈</p>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" data-mode="cplus">✨ 方案 C · 活泼精修版</button>
+    <button class="mode-tab" data-mode="compare">⚡ 改版前后对比</button>
+  </div>
+
+  <div class="hint-pill">↔ 拖拽 / 点两侧卡片 / 键盘 ← → / 可点评论赞与已阅</div>
+</header>
+
+<main id="stage" class="stage"></main>
+
+<script>
+const POSTS = [
+  {
+    id: '429181',
+    riskLevel: 'high',
+    riskLabel: '高风险',
+    board: '校园生活',
+    emoji: '🏥',
+    author: '闵行某同学',
+    authorAv: '🐱',
+    authorColor: 'linear-gradient(135deg,#fb7185,#f97316)',
+    postTime: '2小时前',
+    mood: '⚡ 讨论激烈',
+    replyDelta24h: 82,
+    totalReplies: 118,
+    keywords: ['#大学生医保', '#校医院', '#报销流程'],
+    title: '校医院都没有的学校 强制学生买大学生医保',
+    progress: '多校区板块引发共振，讨论集中于医保报销流程与知情同意，已有同学整理往年通知对比。',
+    progressTime: '18:10',
+    body: '刚收到辅导员群发通知，要求本周五前必须完成大学生医保缴费，不交还要写情况说明。可是咱们这个校区连校医院门诊都没有，平时看病全靠校外三甲，报销还要来回跑闵行盖章，能不能把选择权交还给学生？',
+    replies: [
+      { floor: 2, av: '🦊', color: '#e11d48', role: '热评', roleType: 'hot', time: '16:42', likes: 46, text: '重点不是医保本身不好，200多块确实兜底大病，但「不交要写情况说明+反复催」的沟通方式很让人反感。' },
+      { floor: 9, av: '🐻', color: '#ea580c', role: '亲历', roleType: 'fact', time: '17:05', likes: 31, text: '去年我已经在户籍地交过城乡居民医保了，系统重复参保根本退不了，最后白交两份钱。' },
+      { floor: 18, av: '🦉', color: '#059669', role: '科普', roleType: 'tip', time: '17:38', likes: 24, text: '其实可以走线上异地就医备案，只是通知里完全没写清楚怎么报销，大家默认以为用不上。' },
+      { floor: 27, av: '🐼', color: '#4f46e5', role: '建议', roleType: 'tip', time: '18:04', likes: 19, text: '支持把报销指引做成一页图贴出来，别只发缴费二维码和截止时间。' }
+    ],
+    url: 'https://shuiyuan.sjtu.edu.cn/t/429181'
+  },
+  {
+    id: '429156',
+    riskLevel: 'medium',
+    riskLabel: '中风险',
+    board: '硕博住宿',
+    emoji: '🏠',
+    author: '徐汇专硕生',
+    authorAv: '🐰',
+    authorColor: 'linear-gradient(135deg,#f59e0b,#ea580c)',
+    postTime: '3小时前',
+    mood: '💬 建议居多',
+    replyDelta24h: 55,
+    totalReplies: 74,
+    keywords: ['#专硕租房', '#住宿补贴', '#保租房'],
+    title: '财新：租房上学的专硕生',
+    progress: '财新报道引发校内专硕住宿与补贴讨论，回帖重点对比了各学院校外住宿补贴标准与通勤时间。',
+    progressTime: '17:45',
+    body: '刚看完财新这篇《租房上学的专硕生》，评论区里提到好几所华东高校。咱们这边这两年专硕不安排校内宿舍的比例也越来越高，房租基本在 2500-3500/月，大家现在都是怎么合租的？学校补贴能覆盖多少？',
+    replies: [
+      { floor: 3, av: '🦁', color: '#d97706', role: '热评', roleType: 'hot', time: '15:18', likes: 38, text: '徐汇周边老破小单间都要三千起步了，靠补贴杯水车薪，最后只能住到五号线沿线每天单程一小时。' },
+      { floor: 11, av: '🐨', color: '#7c3aed', role: '共鸣', roleType: 'fact', time: '16:02', likes: 27, text: '最难受的不是花钱，是研一刚来人生地不熟，找房踩坑还要同时赶开题和组会。' },
+      { floor: 24, av: '🐬', color: '#0284c7', role: '建议', roleType: 'tip', time: '16:50', likes: 22, text: '建议学校哪怕不包住，也能牵头和周边保租房对接一下，至少不用被二房东坑押金。' },
+      { floor: 39, av: '🐸', color: '#059669', role: '补充', roleType: 'fact', time: '17:29', likes: 11, text: '其实招生简章里早就写明不提供住宿，但录取后才发现周边租金涨得比预期快太多。' }
+    ],
+    url: 'https://shuiyuan.sjtu.edu.cn/t/429156'
+  },
+  {
+    id: '429104',
+    riskLevel: 'low',
+    riskLabel: '一般关注',
+    board: '心事树洞',
+    emoji: '🌱',
+    author: '研二打工人',
+    authorAv: '🐥',
+    authorColor: 'linear-gradient(135deg,#6366f1,#3b82f6)',
+    postTime: '5小时前',
+    mood: '💛 暖心互助',
+    replyDelta24h: 16,
+    totalReplies: 23,
+    keywords: ['#研二焦虑', '#心理疏导', '#课题调整'],
+    title: '读研陷入虚无主义，我该继续撑着还是及时下车',
+    progress: '情绪倾诉帖，回帖整体理性友善，多为高年级硕博分享课题调整与心理疏导建议。',
+    progressTime: '16:20',
+    body: '研二上学期了，做的方向投了两轮都被拒，每天待在实验室不知道自己做的东西有什么意义。看本科同学工作都慢慢稳定了，最近连续一周失眠，一直在纠结要不要直接退学找工作，还是硬着头皮混到毕业。',
+    replies: [
+      { floor: 2, av: '🐶', color: '#4f46e5', role: '暖评', roleType: 'tip', time: '13:40', likes: 29, text: '研二上正是情绪最低谷的时候，先别做不可逆的决定，给自己放三天假离开实验室透透气。' },
+      { floor: 6, av: '🐱', color: '#0891b2', role: '经验', roleType: 'fact', time: '14:15', likes: 18, text: '抱抱楼主，我研二下也崩溃过，后来和导师坦诚聊了一次换了个小切口，现在已经顺利签了工作。' },
+      { floor: 12, av: '🐰', color: '#059669', role: '贴士', roleType: 'tip', time: '15:08', likes: 14, text: '校心理咨询中心预约其实挺快的，也可以找同门师兄姐吃顿饭聊聊，别一个人憋着。' }
+    ],
+    url: 'https://shuiyuan.sjtu.edu.cn/t/429104'
+  },
+  {
+    id: '429098',
+    riskLevel: 'low',
+    riskLabel: '一般关注',
+    board: '校园安全',
+    emoji: '🛡️',
+    author: '反诈课代表',
+    authorAv: '🦅',
+    authorColor: 'linear-gradient(135deg,#0ea5e9,#6366f1)',
+    postTime: '6小时前',
+    mood: '🔔 提醒扩散',
+    replyDelta24h: 13,
+    totalReplies: 19,
+    keywords: ['#反诈提醒', '#兼职群', '#二手交易'],
+    title: '上海市通信管理局就电信网络诈骗问题约谈哔哩哔哩平台',
+    progress: '新闻转发讨论，少量同学提及近期校园二手交易与兼职群内的引流诈骗套路。',
+    progressTime: '15:50',
+    body: '看到新闻上海通管局约谈 B 站了，要求落实反诈主体责任。提醒一下水源的同学们，最近在各种兼职群、代拍群里经常有人私信引导去外部小众聊天软件，十个里面九个是刷单或虚假交易诈骗。',
+    replies: [
+      { floor: 4, av: '🐯', color: '#2563eb', role: '避坑', roleType: 'hot', time: '14:22', likes: 17, text: '上周就有自称学姐的私信问要不要做高薪配音兼职，一听要交培训费直接拉黑了。' },
+      { floor: 8, av: '🦝', color: '#7c3aed', role: '提醒', roleType: 'tip', time: '14:55', likes: 12, text: '转卖演出票和二手教材也很多骗子，凡是让你脱离正规平台转闲鱼外链接的一律别信。' },
+      { floor: 13, av: '🦉', color: '#059669', role: '补充', roleType: 'fact', time: '15:30', likes: 9, text: '保卫处前两天刚发过反诈通报，确实高发在开学和期末这两个节点。' }
+    ],
+    url: 'https://shuiyuan.sjtu.edu.cn/t/429098'
+  },
+  {
+    id: '429072',
+    riskLevel: 'low',
+    riskLabel: '一般关注',
+    board: '东区快讯',
+    emoji: '🌙',
+    author: '东区高层住户',
+    authorAv: '🐹',
+    authorColor: 'linear-gradient(135deg,#8b5cf6,#ec4899)',
+    postTime: '14小时前',
+    mood: '✅ 已趋平缓',
+    replyDelta24h: 7,
+    totalReplies: 15,
+    keywords: ['#凌晨震感', '#台网速报', '#东区宿舍'],
+    title: '凌晨四点，震感强烈',
+    progress: '凌晨短时体感反馈，后续确认周边未受影响，讨论已趋于平缓。',
+    progressTime: '09:15',
+    body: '刚刚凌晨四点多是不是地震了？东区宿舍高层床明显晃了三四秒，柜门都在响，有没有醒着的同学感受到？',
+    replies: [
+      { floor: 2, av: '🐼', color: '#3b82f6', role: '速报', roleType: 'fact', time: '04:12', likes: 21, text: '刚查了中国地震台网速报，周边海域浅源轻微地震，上海这边高楼层有一点余波。' },
+      { floor: 5, av: '🐨', color: '#059669', role: '报平安', roleType: 'tip', time: '04:19', likes: 11, text: '我在三楼完全没感觉到，刷水源才发现大家都醒了，安全就好继续睡了。' },
+      { floor: 7, av: '🐥', color: '#6366f1', role: '跟进', roleType: 'fact', time: '07:45', likes: 6, text: '早上起来看新闻确实没事，虚惊一场。' }
+    ],
+    url: 'https://shuiyuan.sjtu.edu.cn/t/429072'
+  }
+];
+
+const LIVELY_BG = {
+  high: 'radial-gradient(320px 300px at 85% 15%, rgba(251, 113, 133, 0.24), transparent 70%), radial-gradient(280px 260px at 12% 30%, rgba(253, 186, 116, 0.24), transparent 70%), linear-gradient(180deg, #fff5f6 0%, #f3f5fc 100%)',
+  medium: 'radial-gradient(320px 300px at 85% 15%, rgba(251, 191, 36, 0.25), transparent 70%), radial-gradient(280px 260px at 12% 30%, rgba(251, 146, 60, 0.2), transparent 70%), linear-gradient(180deg, #fff9ef 0%, #f3f5fc 100%)',
+  low: 'radial-gradient(320px 300px at 85% 15%, rgba(96, 165, 250, 0.24), transparent 70%), radial-gradient(280px 260px at 12% 30%, rgba(167, 139, 250, 0.2), transparent 70%), linear-gradient(180deg, #f1f5ff 0%, #f3f5fc 100%)'
+};
+
+const WX_TOP_HTML = `
+  <div class="wx-top">
+    <div class="ios-status">
+      <span>18:37</span>
+      <div class="ios-icons">
+        <span>5G</span>
+        <span class="battery"><span class="battery-fill"></span></span>
+      </div>
+    </div>
+    <div class="wx-navbar">
+      <div class="wx-title">订阅日报</div>
+      <div class="wx-capsule">
+        <div class="wx-capsule-dots"><span></span><span></span><span></span></div>
+        <div class="wx-capsule-div"></div>
+        <div class="wx-capsule-circle"></div>
+      </div>
+    </div>
+  </div>
+`;
+
+const TABBAR_HTML = `
+  <div class="wx-tabbar">
+    <div class="tab-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5"/></svg>
+      <span>样本抓取</span>
+    </div>
+    <div class="tab-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.8C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9.5 12l2 2 3.5-3.5"/></svg>
+      <span>声明研判</span>
+    </div>
+    <div class="tab-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>舆情日报</span>
+    </div>
+    <div class="tab-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 003.4 0"/></svg>
+      <span>订阅日报</span>
+    </div>
+  </div>
+`;
+
+let currentMode = 'cplus';
+const readSet = new Set();
+const likedReplies = new Set();
+const replySortMode = {}; // postId -> 'hot' | 'latest'
+const controllers = {};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function renderCardCPlus(post) {
+  const isRead = readSet.has(post.id);
+  const sort = replySortMode[post.id] || 'hot';
+  const sortedReplies = sort === 'hot'
+    ? [...post.replies].sort((a, b) => b.likes - a.likes)
+    : [...post.replies].sort((a, b) => b.floor - a.floor);
+
+  const clusterHtml = post.replies.slice(0, 4).map(r =>
+    `<span class="floor-av" style="background:${r.color}">${r.av}</span>`
+  ).join('');
+
+  const repliesHtml = sortedReplies.map(r => {
+    const key = `${post.id}-${r.floor}`;
+    const liked = likedReplies.has(key);
+    const count = r.likes + (liked ? 1 : 0);
+    return `
+      <div class="reply-card">
+        <div class="reply-top">
+          <div class="reply-who">
+            <span class="reply-av" style="background:${r.color}">${r.av}</span>
+            <span class="reply-floor-badge">#${r.floor}楼</span>
+            <span class="reply-role-tag ${r.roleType}">${r.role}</span>
+          </div>
+          <span class="reply-time">${r.time}</span>
+        </div>
+        <p class="reply-body">${esc(r.text)}</p>
+        <div class="reply-actions">
+          <button class="like-btn ${liked ? 'liked' : ''}" data-like="${key}">
+            <span>${liked ? '♥' : '♡'}</span><span>${count}</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <article class="card-cplus ${isRead ? 'is-read' : ''}" data-card-id="${post.id}">
+      <div class="read-stamp">✓ 已阅</div>
+      <div class="cplus-banner level-${post.riskLevel}">
+        <div class="banner-deco">${post.emoji}</div>
+        <div class="cplus-badges">
+          <div class="badges-left">
+            <span class="risk-pill ${post.riskLevel}"><span class="blink"></span>${post.riskLabel}</span>
+            <span class="board-tag"># ${post.board}</span>
+          </div>
+          <span class="heat-pill">🔥 +${post.replyDelta24h}</span>
+        </div>
+        <h2 class="cplus-card-title">${esc(post.title)}</h2>
+        <div class="author-row">
+          <div class="author-info">
+            <span class="mini-avatar" style="background:${post.authorColor}">${post.authorAv}</span>
+            <strong>${post.author}</strong>
+            <span>· ${post.postTime}</span>
+          </div>
+          <span class="mood-badge">${post.mood}</span>
+        </div>
+        <p class="cplus-excerpt" data-excerpt="${post.id}">${esc(post.body)}</p>
+        <div class="keyword-row">
+          ${post.keywords.map(k => `<span class="kw-chip">${k}</span>`).join('')}
+          <button class="expand-inline" data-expand="${post.id}">展开</button>
+        </div>
+      </div>
+
+      <div class="progress-ribbon">
+        <span class="ico">⚡</span>
+        <span><b>进展 ${post.progressTime}：</b>${esc(post.progress)}</span>
+      </div>
+
+      <div class="cluster-bar">
+        <div class="cluster-left">
+          <div class="avatar-cluster">${clusterHtml}</div>
+          <span class="cluster-txt">${post.totalReplies} 条讨论</span>
+        </div>
+        <div class="reply-sort-pill">
+          <button class="sort-opt ${sort === 'hot' ? 'active' : ''}" data-sort="${post.id}:hot">热评</button>
+          <button class="sort-opt ${sort === 'latest' ? 'active' : ''}" data-sort="${post.id}:latest">最新</button>
+        </div>
+      </div>
+
+      <div class="cplus-replies">
+        ${repliesHtml}
+      </div>
+
+      <div class="cplus-footer">
+        <button class="f-btn copy" data-action="copy" data-id="${post.id}">🔗 复制</button>
+        <button class="f-btn mark ${isRead ? 'done' : ''}" data-action="read" data-id="${post.id}">${isRead ? '✓ 已阅' : '○ 标记已阅'}</button>
+        <button class="f-btn full" data-action="detail" data-id="${post.id}">全屏读帖 →</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderCardOldC(post) {
+  return `
+    <article class="card-c-old">
+      <div class="old-upper">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span class="old-tag">${post.riskLabel}</span>
+          <span style="font-size:12px;color:#667085;">近24h +${post.replyDelta24h}</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:16px;line-height:1.38;color:#1c2033;">${esc(post.title)}</h2>
+        <p style="margin:0;font-size:12.5px;line-height:1.55;color:#475467;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${esc(post.body)}</p>
+      </div>
+      <div style="padding:10px 16px;background:#f5f7fc;border-top:1px dashed #e5e8f2;font-size:12px;color:#475467;font-weight:600;">
+        ${post.replies.length} 条精选热评
+      </div>
+      <div class="cplus-replies">
+        ${post.replies.map(r => `
+          <div class="reply-card">
+            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+              <span style="font-weight:700;color:#3b4fd8;">#${r.floor}楼</span>
+              <span style="color:#8b93a8;">${r.time}</span>
+            </div>
+            <p class="reply-body" style="margin:0;">${esc(r.text)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </article>
+  `;
+}
+
+function buildPhone(kind, showHeader) {
+  const col = document.createElement('div');
+  col.className = 'proto-col';
+  if (showHeader) {
+    col.innerHTML = kind === 'cplus'
+      ? `<div class="proto-col-header"><span>✨ 方案 C · 活泼精修版</span><small>丰富细节 + 微动效</small></div>`
+      : `<div class="proto-col-header"><span>原方案 C（初版）</span><small>改版前对照</small></div>`;
+  }
+
+  const phone = document.createElement('div');
+  phone.className = 'phone-frame';
+
+  const highCnt = POSTS.filter(p => p.riskLevel === 'high').length;
+  const medCnt = POSTS.filter(p => p.riskLevel === 'medium').length;
+  const lowCnt = POSTS.filter(p => p.riskLevel === 'low').length;
+
+  phone.innerHTML = `
+    <div class="lively-bg" data-bg></div>
+    ${WX_TOP_HTML}
+    <div class="cplus-body">
+      <div class="cplus-head">
+        <div class="cplus-title-wrap">
+          <span class="cplus-bar"></span>
+          <span class="cplus-title">水源风险舆情</span>
+        </div>
+        <span class="live-pill" data-read-stat>
+          <span class="live-dot"></span>
+          <span>已阅 0 / ${POSTS.length}</span>
+        </span>
+      </div>
+
+      ${kind === 'cplus' ? `
+      <div class="cplus-filters" data-filters>
+        <button class="chip-btn active" data-filter="all">全部 <span class="cnt">${POSTS.length}</span></button>
+        <button class="chip-btn" data-filter="high">🔴 高风险 <span class="cnt">${highCnt}</span></button>
+        <button class="chip-btn" data-filter="medium">🟠 中风险 <span class="cnt">${medCnt}</span></button>
+        <button class="chip-btn" data-filter="low">🔵 一般关注 <span class="cnt">${lowCnt}</span></button>
+      </div>` : ''}
+
+      <div class="carousel-viewport" data-viewport>
+        <div class="carousel-track" data-track></div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="arrow-circle" data-prev aria-label="上一条">‹</button>
+        <div class="dots-row" data-dots></div>
+        <button class="arrow-circle" data-next aria-label="下一条">›</button>
+      </div>
+    </div>
+    ${TABBAR_HTML}
+    <div class="mp-toast" data-toast>已复制水源原帖链接</div>
+    <div class="mp-drawer-backdrop" data-drawer>
+      <div class="mp-drawer">
+        <div class="drawer-handle"></div>
+        <div class="drawer-head">
+          <h3 data-drawer-title></h3>
+          <button class="drawer-close" data-drawer-close>×</button>
+        </div>
+        <div class="drawer-body" data-drawer-body></div>
+      </div>
+    </div>
+  `;
+
+  col.appendChild(phone);
+  initPhone(phone, kind);
+  return col;
+}
+
+function initPhone(phone, kind) {
+  const viewport = phone.querySelector('[data-viewport]');
+  const track = phone.querySelector('[data-track]');
+  const dotsWrap = phone.querySelector('[data-dots]');
+  const bgEl = phone.querySelector('[data-bg]');
+  const toastEl = phone.querySelector('[data-toast]');
+  const readStatEl = phone.querySelector('[data-read-stat]');
+  const prevBtn = phone.querySelector('[data-prev]');
+  const nextBtn = phone.querySelector('[data-next]');
+  const drawerEl = phone.querySelector('[data-drawer]');
+  const drawerTitle = phone.querySelector('[data-drawer-title]');
+  const drawerBody = phone.querySelector('[data-drawer-body]');
+  const drawerClose = phone.querySelector('[data-drawer-close]');
+
+  const cardWidth = kind === 'cplus' ? 314 : 310;
+  const gap = 14;
+  let items = [...POSTS];
+  let index = 0;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1500);
+  }
+
+  function updateReadStat() {
+    if (readStatEl) {
+      readStatEl.innerHTML = `<span class="live-dot"></span><span>已阅 ${readSet.size} / ${POSTS.length}</span>`;
+    }
+  }
+
+  function openDrawer(postId) {
+    const post = POSTS.find(p => p.id === postId);
+    if (!post) return;
+    drawerTitle.textContent = post.title;
+    drawerBody.innerHTML = `
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="risk-pill ${post.riskLevel}">${post.riskLabel}</span>
+        <span class="board-tag"># ${post.board}</span>
+        <span class="heat-pill">🔥 24h +${post.replyDelta24h}</span>
+      </div>
+      <div class="progress-ribbon" style="margin:0;">
+        <span class="ico">⚡</span>
+        <span><b>最新进展（${post.progressTime}）：</b>${esc(post.progress)}</span>
+      </div>
+      <div style="font-size:13px;line-height:1.65;color:#272d40;">${esc(post.body)}</div>
+      <div style="font-size:12px;font-weight:700;color:#646d86;margin-top:4px;">精选回复（${post.replies.length} / ${post.totalReplies}）</div>
+      ${post.replies.map(r => `
+        <div class="reply-card" style="background:#f6f8fd;">
+          <div class="reply-top">
+            <div class="reply-who">
+              <span class="reply-av" style="background:${r.color}">${r.av}</span>
+              <span class="reply-floor-badge">#${r.floor}楼</span>
+              <span class="reply-role-tag ${r.roleType}">${r.role}</span>
+            </div>
+            <span class="reply-time">${r.time}</span>
+          </div>
+          <p class="reply-body" style="margin:0;">${esc(r.text)}</p>
+        </div>
+      `).join('')}
+      <div style="background:#f3f5fa;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#555f78;word-break:break-all;">
+        原帖链接：${post.url}
+      </div>
+    `;
+    drawerEl.classList.add('open');
+  }
+
+  drawerClose.addEventListener('click', () => drawerEl.classList.remove('open'));
+  drawerEl.addEventListener('click', e => { if (e.target === drawerEl) drawerEl.classList.remove('open'); });
+
+  function renderSlides() {
+    track.innerHTML = items.map((post, i) => `
+      <div class="carousel-slide" data-slide="${i}" style="width:${cardWidth}px;margin-right:${gap}px;">
+        ${kind === 'cplus' ? renderCardCPlus(post) : renderCardOldC(post)}
+      </div>
+    `).join('');
+
+    dotsWrap.innerHTML = items.map((_, i) =>
+      `<button class="dot-btn ${i === index ? 'active' : ''}" data-dot="${i}"></button>`
+    ).join('');
+
+    dotsWrap.querySelectorAll('[data-dot]').forEach(btn => {
+      btn.addEventListener('click', () => goTo(Number(btn.dataset.dot)));
+    });
+
+    track.querySelectorAll('[data-slide]').forEach(slide => {
+      slide.addEventListener('click', e => {
+        const i = Number(slide.dataset.slide);
+        if (i !== index) {
+          e.stopPropagation();
+          goTo(i);
+        }
+      });
+    });
+
+    // Inline expand post
+    track.querySelectorAll('[data-expand]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.expand;
+        const p = track.querySelector(`[data-excerpt="${id}"]`);
+        if (p) {
+          const exp = p.classList.toggle('expanded');
+          btn.textContent = exp ? '收起' : '展开';
+        }
+      });
+    });
+
+    // Comment like
+    track.querySelectorAll('[data-like]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const key = btn.dataset.like;
+        if (likedReplies.has(key)) likedReplies.delete(key);
+        else likedReplies.add(key);
+        renderSlides();
+      });
+    });
+
+    // Comment sort
+    track.querySelectorAll('[data-sort]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const [pid, mode] = btn.dataset.sort.split(':');
+        replySortMode[pid] = mode;
+        renderSlides();
+      });
+    });
+
+    // Footer actions
+    track.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.id;
+        const act = btn.dataset.action;
+        if (act === 'copy') {
+          const post = POSTS.find(p => p.id === id);
+          if (post && navigator.clipboard) navigator.clipboard.writeText(post.url).catch(() => {});
+          showToast('🔗 已复制水源原帖链接');
+        } else if (act === 'read') {
+          if (readSet.has(id)) {
+            readSet.delete(id);
+            showToast('已取消已阅标记');
+          } else {
+            readSet.add(id);
+            showToast('✓ 已标记为已阅');
+          }
+          updateReadStat();
+          renderSlides();
+        } else if (act === 'detail') {
+          openDrawer(id);
+        }
+      });
+    });
+
+    updatePosition(false);
+    updateReadStat();
+  }
+
+  function updatePosition(animate = true, extraOffset = 0) {
+    const vpWidth = viewport.clientWidth || 390;
+    const centerPad = (vpWidth - cardWidth) / 2;
+    const step = cardWidth + gap;
+    const x = centerPad - index * step + extraOffset;
+
+    track.classList.toggle('no-transition', !animate);
+    track.style.transform = `translate3d(${x}px, 0, 0)`;
+
+    track.querySelectorAll('[data-slide]').forEach(slide => {
+      const i = Number(slide.dataset.slide);
+      slide.classList.toggle('is-active', i === index);
+      slide.classList.toggle('is-left', i < index);
+      slide.classList.toggle('is-right', i > index);
+    });
+
+    dotsWrap.querySelectorAll('[data-dot]').forEach(dot => {
+      dot.classList.toggle('active', Number(dot.dataset.dot) === index);
+    });
+
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= items.length - 1;
+
+    if (bgEl && items[index]) {
+      bgEl.style.background = kind === 'cplus'
+        ? (LIVELY_BG[items[index].riskLevel] || LIVELY_BG.low)
+        : 'linear-gradient(180deg, #eef1f8 0%, #e7ebf5 100%)';
+    }
+  }
+
+  function goTo(next) {
+    index = Math.max(0, Math.min(items.length - 1, next));
+    updatePosition(true);
+  }
+
+  prevBtn.addEventListener('click', () => goTo(index - 1));
+  nextBtn.addEventListener('click', () => goTo(index + 1));
+
+  // Filter chips
+  const filtersWrap = phone.querySelector('[data-filters]');
+  if (filtersWrap) {
+    filtersWrap.querySelectorAll('[data-filter]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        filtersWrap.querySelectorAll('[data-filter]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const f = chip.dataset.filter;
+        items = f === 'all' ? [...POSTS] : POSTS.filter(p => p.riskLevel === f);
+        index = 0;
+        renderSlides();
+      });
+    });
+  }
+
+  // Pointer drag
+  let sx = 0, sy = 0, dx = 0, dragging = false, axis = null;
+  viewport.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    sx = e.clientX; sy = e.clientY; dx = 0; dragging = true; axis = null;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dX = e.clientX - sx, dY = e.clientY - sy;
+    if (!axis && (Math.abs(dX) > 7 || Math.abs(dY) > 7)) {
+      axis = Math.abs(dX) > Math.abs(dY) ? 'x' : 'y';
+      if (axis === 'x') viewport.classList.add('dragging');
+    }
+    if (axis === 'x') {
+      dx = dX;
+      if ((index === 0 && dx > 0) || (index === items.length - 1 && dx < 0)) dx *= 0.35;
+      updatePosition(false, dx);
+    }
+  });
+  function stopDrag() {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('dragging');
+    if (axis === 'x') {
+      if (dx < -48 && index < items.length - 1) goTo(index + 1);
+      else if (dx > 48 && index > 0) goTo(index - 1);
+      else updatePosition(true);
+    }
+    axis = null;
+  }
+  window.addEventListener('pointerup', stopDrag);
+  window.addEventListener('pointercancel', stopDrag);
+
+  renderSlides();
+  controllers[kind] = { prev: () => goTo(index - 1), next: () => goTo(index + 1), refresh: () => updatePosition(false) };
+}
+
+function buildSpecPanel() {
+  const panel = document.createElement('aside');
+  panel.className = 'spec-panel';
+  panel.innerHTML = `
+    <span class="spec-badge">✨ 方案 C · 活泼精修版（已补足细节）</span>
+    <h2 class="spec-title">像刷校园热帖卡片一样刷水源舆情</h2>
+    <p class="spec-desc">在保留原方案 C「横滑露边 + 主贴摘要 + 聚簇热评」骨架的基础上，全面补足帖子元数据、评论互动细节与轻彩活力视觉，让严肃的舆情监测也能刷得轻快顺手。</p>
+    <div class="spec-grid">
+      <div class="spec-mini-card">
+        <div class="k">🎨 轻彩氛围 + 弹性微倾</div>
+        <div class="v">页面底色随风险等级柔和变色；左右露边卡片微微倾斜 1.8° + 弹性缩放，手感更俏皮。</div>
+      </div>
+      <div class="spec-mini-card">
+        <div class="k">🏷️ 丰富帖子元信息</div>
+        <div class="v">补充板块标签、萌趣匿名头像、发帖时间、情绪风向徽章、关键词标签与行内展开。</div>
+      </div>
+      <div class="spec-mini-card">
+        <div class="k">💬 鲜活热评区</div>
+        <div class="v">聚簇萌趣头像 + 「热评 / 最新」切换 + 角色小标签（热评/科普/建议）+ 可点爱心赞。</div>
+      </div>
+      <div class="spec-mini-card">
+        <div class="k">✓ 已阅印章正反馈</div>
+        <div class="v">卡片底部一键「标记已阅」，右上角弹出绿色印章并实时更新顶部「已阅 0/5」进度。</div>
+      </div>
+    </div>
+    <div class="try-box">
+      <strong>你可以直接在左侧手机里试玩：</strong>
+      1. 左右拖拽卡片，感受微倾与背景渐变切换<br/>
+      2. 点击卡片里的「展开」、评论的「热评 / 最新」和「♡ 点赞」<br/>
+      3. 点击底部「标记已阅」或「全屏读帖」，以及顶部风险筛选胶囊
+    </div>
+    <div class="quick-nav">
+      <button class="nav-btn" id="btn-prev">← 上一张卡片</button>
+      <button class="nav-btn" id="btn-next">下一张卡片 →</button>
+    </div>
+  `;
+  panel.querySelector('#btn-prev').addEventListener('click', () => controllers.cplus?.prev());
+  panel.querySelector('#btn-next').addEventListener('click', () => controllers.cplus?.next());
+  return panel;
+}
+
+function renderStage() {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '';
+  Object.keys(controllers).forEach(k => delete controllers[k]);
+
+  if (currentMode === 'compare') {
+    stage.className = 'stage compare-mode';
+    stage.appendChild(buildPhone('old', true));
+    stage.appendChild(buildPhone('cplus', true));
+  } else {
+    stage.className = 'stage';
+    stage.appendChild(buildPhone('cplus', false));
+    stage.appendChild(buildSpecPanel());
+  }
+}
+
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentMode = tab.dataset.mode;
+    renderStage();
+  });
+});
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') Object.values(controllers).forEach(c => c.prev());
+  if (e.key === 'ArrowRight') Object.values(controllers).forEach(c => c.next());
+});
+
+window.addEventListener('resize', () => Object.values(controllers).forEach(c => c.refresh()));
+
+renderStage();
+</script>
+</body>
+</html>

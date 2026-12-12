@@ -199,3 +199,113 @@ button.btn {
     animation: none;
   }
 }
+
+/* ============================================================
+   全局动效：入场、按压回弹、状态过渡（统一曲线，尊重「减少动态效果」）
+   ============================================================ */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up-in {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -300rpx 0; }
+  100% { background-position: 300rpx 0; }
+}
+
+.anim-rise {
+  animation: rise-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade {
+  animation: fade-in 0.4s ease both;
+}
+
+.anim-pop {
+  animation: pop-in 0.36s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.anim-dock {
+  animation: slide-up-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 逐级延迟（用于首屏卡片依次浮现） */
+.d1 { animation-delay: 60ms; }
+.d2 { animation-delay: 120ms; }
+.d3 { animation-delay: 180ms; }
+.d4 { animation-delay: 240ms; }
+.d5 { animation-delay: 300ms; }
+
+/* 按压：轻微缩放回弹 */
+.press {
+  transform: scale(0.97);
+}
+
+.row-press {
+  transform: scale(0.992);
+}
+
+.tap-anim,
+.btn-primary,
+.btn-mini,
+.act-btn,
+.dock-btn,
+.fab,
+.metric-cell,
+.mine,
+.filter-chip,
+.news-tab,
+.news-item,
+.f-btn,
+.arrow-btn,
+.dock-arrow,
+.sort-opt,
+.college,
+.row {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease, background-color 0.22s ease, color 0.22s ease,
+    box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* 骨架屏：流光 */
+.skeleton {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
+  background-size: 300rpx 100%;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise,
+  .anim-fade,
+  .anim-pop,
+  .anim-dock {
+    animation: none;
+  }
+  .press,
+  .row-press {
+    transform: none;
+  }
+}
+
+.skeleton {
+  animation: skeleton 1.4s ease-in-out infinite, shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}

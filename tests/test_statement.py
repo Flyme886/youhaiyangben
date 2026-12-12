@@ -14,7 +14,7 @@ class StatementTests(unittest.TestCase):
         self.client = TestClient(app)
 
     def login(self):
-        self.app.dependency_overrides[current_principal] = lambda: Principal('test', 'wechat')
+        self.app.dependency_overrides[current_principal] = lambda: Principal('test', 'password')
 
     def test_requires_login(self):
         self.assertEqual(self.client.post('/api/wx/statements/detect', json={'text':'声明'}).status_code, 401)

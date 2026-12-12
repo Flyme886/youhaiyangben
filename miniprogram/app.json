@@ -1,12 +1,13 @@
 {
   "pages": [
+    "pages/entry/entry",
+    "pages/daily-subscription/daily-subscription",
     "pages/tasks/tasks",
     "pages/task-detail/task-detail",
     "pages/task-new/task-new",
     "pages/statement/statement",
     "pages/daily/daily",
     "pages/daily-material/daily-material",
-    "pages/daily-subscription/daily-subscription",
     "pages/daily-subscription-guide/daily-subscription-guide"
   ],
   "tabBar": {
@@ -18,7 +19,7 @@
     "list": [
       {
         "pagePath": "pages/tasks/tasks",
-        "text": "样本抓取"
+        "text": "有害样本"
       },
       {
         "pagePath": "pages/statement/statement",

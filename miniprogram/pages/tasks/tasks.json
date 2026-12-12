@@ -5,5 +5,8 @@
   "backgroundColor": "#f4f5f9",
   "backgroundColorTop": "#f4f5f9",
   "backgroundColorBottom": "#f4f5f9",
-  "onReachBottomDistance": 200
+  "onReachBottomDistance": 200,
+  "usingComponents": {
+    "feature-unlock": "/components/feature-unlock/index"
+  }
 }

@@ -1,56 +1,131 @@
-<view class="page {{actions.show ? 'page-with-bar' : ''}}">
-  <block wx:if="{{loading}}">
-    <view class="head">
-      <view class="skeleton sk-name"></view>
-      <view class="skeleton sk-sub"></view>
+<template name="delivery">
+  <view class="section-title anim-fade">交付文件</view>
+  <view wx:for="{{files}}" wx:key="name" class="glass word-card anim-rise d1">
+    <view class="row">
+      <view class="word-icon" aria-hidden="true">W</view>
+      <view class="grow word-info">
+        <text class="word-title ellipsis">{{item.title}}</text>
+        <text class="word-meta ellipsis num">{{item.meta}}</text>
+      </view>
     </view>
-    <view class="panel panel-pad"><view class="skeleton sk-file"></view></view>
-  </block>
-
-  <view wx:elif="{{loadError}}" class="head">
-    <view class="notice notice-bad">{{loadError}}</view>
-    <view class="btn btn-soft btn-sm back-btn" hover-class="btn-press" bindtap="onBack">返回任务列表</view>
+    <view class="word-actions">
+      <view class="act-btn btn-primary" hover-class="press" bindtap="onOpenFile" data-name="{{item.name}}">打开</view>
+      <view class="act-btn act-soft" hover-class="press" bindtap="onShareFile" data-name="{{item.name}}">转发</view>
+    </view>
   </view>
+</template>
 
-  <block wx:else>
-    <view class="head">
-      <text class="name">{{task.name || '未命名任务'}}</text>
-      <view class="row head-meta">
-        <status-tag status="{{task.status}}" />
-        <text class="head-when">{{createdText}}</text>
+<view class="gj-page {{noBlur ? 'no-blur' : ''}}">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-b"></view>
+
+  <view class="shell {{actions.show ? 'shell-with-bar' : ''}}">
+    <!-- 骨架屏 -->
+    <block wx:if="{{loading}}">
+      <view class="head">
+        <view class="skeleton sk-name"></view>
+        <view class="skeleton sk-sub"></view>
       </view>
-    </view>
-
-    <view wx:if="{{live}}" class="panel panel-pad state-card">
-      <text class="state-title">{{stepText}}</text>
-    </view>
-
-    <view wx:if="{{errorText}}" class="notice notice-bad state-card">{{errorText}}</view>
-    <view wx:if="{{task.status === 'partial_completed' && task.issue_count > 0}}" class="notice notice-warn state-card">
-      缺图 {{task.issue_count}} 条
-    </view>
-
-    <block wx:if="{{files.length > 0}}">
-      <view class="section-title">交付文件</view>
-      <view wx:for="{{files}}" wx:key="name" class="panel word-card">
-        <view class="row">
-          <view class="word-icon" aria-hidden="true">W</view>
-          <text class="word-title grow ellipsis">{{item.title}}</text>
-        </view>
-        <view class="word-actions">
-          <view class="btn btn-primary" hover-class="btn-press" bindtap="onOpenFile" data-name="{{item.name}}">打开</view>
-          <view class="btn btn-soft" hover-class="btn-press" bindtap="onShareFile" data-name="{{item.name}}">转发</view>
-        </view>
-      </view>
+      <view class="glass card"><view class="skeleton sk-block"></view></view>
+      <view class="glass card"><view class="skeleton sk-file"></view></view>
     </block>
 
-    <view wx:elif="{{!live && !errorText}}" class="panel panel-pad empty-result">
-      {{task.status === 'cancelled' ? '没有生成交付文件' : '暂无可交付文件'}}
+    <!-- 加载失败 -->
+    <view wx:elif="{{loadError}}" class="glass empty-card anim-pop">
+      <text class="empty-err">{{loadError}}</text>
+      <view class="err-actions">
+        <view class="btn-mini" hover-class="press" bindtap="onRetryLoad">重新加载</view>
+        <view class="btn-mini btn-mini-ghost" hover-class="press" bindtap="onBack">返回列表</view>
+      </view>
     </view>
-  </block>
 
-  <view wx:if="{{actions.show}}" class="dock">
-    <view wx:if="{{actions.cancel}}" class="btn btn-danger" hover-class="btn-press" bindtap="onCancel">{{busy ? '请稍候' : '取消任务'}}</view>
-    <view wx:if="{{actions.resume}}" class="btn btn-primary" hover-class="btn-press" bindtap="onResume">{{busy ? '请稍候' : actions.resumeText}}</view>
+    <!-- 正文 -->
+    <block wx:else>
+      <view class="head anim-fade">
+        <text class="name">{{task.name || '未命名任务'}}</text>
+        <view class="row head-meta">
+          <status-tag status="{{task.status}}" />
+          <text class="head-when num">{{createdText}}</text>
+        </view>
+      </view>
+
+      <!-- 处理中：横向 4 步进度条 -->
+      <view wx:if="{{live}}" class="glass stepper-card anim-rise">
+        <view class="stepper">
+          <block wx:for="{{steps}}" wx:key="key">
+            <view class="step-node step-{{item.state}}">
+              <view class="step-dot-wrap">
+                <view wx:if="{{item.state === 'current'}}" class="step-pulse"></view>
+                <view class="step-dot">
+                  <text wx:if="{{item.state === 'done'}}" class="step-check">✓</text>
+                </view>
+              </view>
+              <text class="step-label">{{item.label}}</text>
+            </view>
+            <view
+              wx:if="{{index < steps.length - 1}}"
+              class="step-line {{item.lineActive ? 'step-line-on' : ''}}"
+            ></view>
+          </block>
+        </view>
+        <view class="stepper-foot">
+          <text class="stepper-now">当前：{{stepText}}</text>
+          <text class="stepper-tip">自动更新中，可先离开页面</text>
+        </view>
+      </view>
+
+      <!-- 异常提醒 -->
+      <view wx:if="{{errorText}}" class="banner banner-bad anim-rise d1">
+        <text class="banner-main">{{errorText}}</text>
+        <text wx:if="{{errorDetail}}" class="banner-detail">原因：{{errorDetail}}</text>
+      </view>
+
+      <!-- 已完成：交付文件前置，进来第一眼就能打开 / 转发 -->
+      <template wx:if="{{filesFirst}}" is="delivery" data="{{files}}" />
+
+      <!-- 任务概览卡 -->
+      <view class="glass overview-card anim-rise d2">
+        <view class="ov-grid">
+          <view class="ov-cell">
+            <text class="ov-label">采集统计</text>
+            <text class="ov-val num {{captureTone ? 'ov-' + captureTone : ''}}">{{captureText}}</text>
+          </view>
+          <view class="ov-cell">
+            <text class="ov-label">处理耗时</text>
+            <text class="ov-val num">{{durationText}}</text>
+          </view>
+          <view class="ov-cell">
+            <text class="ov-label">Word 册数</text>
+            <text class="ov-val num">{{docxCountText}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{task.input_filename || task.note}}" class="ov-rows">
+          <view wx:if="{{task.input_filename}}" class="ov-row">
+            <text class="ov-row-key">源文件</text>
+            <text class="ov-row-val ellipsis">{{task.input_filename}}</text>
+          </view>
+          <view wx:if="{{task.note}}" class="ov-row">
+            <text class="ov-row-key">备注</text>
+            <text class="ov-row-val">{{task.note}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 其他状态：交付文件在概览之后 -->
+      <template wx:if="{{!filesFirst && files.length > 0}}" is="delivery" data="{{files}}" />
+
+      <view wx:if="{{files.length === 0 && !live && !errorText}}" class="glass empty-result anim-rise d3">
+        {{task.status === 'cancelled' ? '任务已取消，未生成交付文件' : '暂无可交付文件'}}
+      </view>
+
+      <view wx:if="{{readonlyHint}}" class="readonly-hint">{{readonlyHint}}</view>
+    </block>
+  </view>
+
+  <view wx:if="{{actions.show}}" class="dock-bar glass-strong anim-dock">
+    <view wx:if="{{actions.cancel}}" class="dock-btn dock-danger" hover-class="press" bindtap="onCancel">{{busy ? '请稍候…' : '取消任务'}}</view>
+    <view wx:if="{{actions.reupload}}" class="dock-btn btn-primary" hover-class="press" bindtap="onReupload">重新上传表格</view>
+    <view wx:if="{{actions.resume}}" class="dock-btn btn-primary" hover-class="press" bindtap="onResume">{{busy ? '请稍候…' : actions.resumeText}}</view>
   </view>
 </view>

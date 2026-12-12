@@ -1,52 +1,295 @@
+/* 任务详情 —— 毛玻璃版 */
+
+.shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  padding: 20rpx 36rpx calc(72rpx + env(safe-area-inset-bottom));
+}
+
+.shell-with-bar {
+  padding-bottom: calc(200rpx + env(safe-area-inset-bottom));
+}
+
+.orb-a {
+  width: 520rpx;
+  height: 520rpx;
+  top: -160rpx;
+  left: -170rpx;
+  background: var(--orb-violet);
+  opacity: 0.45;
+}
+
+.orb-b {
+  width: 460rpx;
+  height: 460rpx;
+  top: 460rpx;
+  right: -190rpx;
+  background: var(--orb-sky);
+  opacity: 0.5;
+}
+
+/* 头部标题 */
 .head {
-  padding: 32rpx 8rpx 32rpx;
+  padding: 12rpx 6rpx 6rpx;
 }
 
 .name {
   display: block;
   font-size: 40rpx;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
   word-break: break-all;
 }
 
 .head-meta {
-  gap: 22rpx;
-  margin-top: 20rpx;
+  gap: 20rpx;
+  margin-top: 18rpx;
 }
 
 .head-when {
-  color: var(--muted);
-  font-size: 26rpx;
+  color: var(--ink-3);
+  font-size: 25rpx;
 }
 
-.state-card {
-  margin-top: 8rpx;
+/* 4 步进度条卡片 */
+.stepper-card {
+  padding: 32rpx 26rpx 26rpx;
+  border-radius: var(--r-card);
 }
 
-.state-title {
-  display: block;
-  color: var(--primary);
-  font-size: 32rpx;
-  font-weight: 600;
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 118rpx;
+  flex-shrink: 0;
+}
+
+.step-dot-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42rpx;
+  height: 42rpx;
+}
+
+.step-pulse {
+  position: absolute;
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 50%;
+  background: rgba(59, 79, 216, 0.22);
+  animation: step-ripple 1.6s ease-in-out infinite;
+}
+
+@keyframes step-ripple {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.2;
+  }
+}
+
+.step-dot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: rgba(21, 26, 38, 0.14);
+}
+
+.step-done .step-dot {
+  width: 30rpx;
+  height: 30rpx;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.step-current .step-dot {
+  width: 26rpx;
+  height: 26rpx;
+  background: var(--accent);
+  box-shadow: 0 0 0 5rpx rgba(59, 79, 216, 0.18);
+}
+
+.step-check {
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step-label {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--ink-muted);
   text-align: center;
 }
 
-.section-title {
-  margin: 32rpx 8rpx 18rpx;
+.step-done .step-label {
   color: var(--ink-2);
-  font-size: 28rpx;
+}
+
+.step-current .step-label {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.step-line {
+  flex: 1;
+  height: 4rpx;
+  margin-top: 19rpx;
+  border-radius: 999rpx;
+  background: rgba(21, 26, 38, 0.1);
+}
+
+.step-line-on {
+  background: var(--accent);
+}
+
+.stepper-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--divider);
+}
+
+.stepper-now {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+
+.stepper-tip {
+  font-size: 23rpx;
+  color: var(--ink-3);
+}
+
+/* 提示横幅 */
+.banner {
+  padding: 24rpx 28rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.banner-bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.banner-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+/* 任务概览卡 */
+.overview-card {
+  padding: 28rpx 30rpx;
+  border-radius: var(--r-card);
+}
+
+.ov-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 16rpx;
+}
+
+.ov-cell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ov-label {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.ov-val {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.ov-ok {
+  color: #0f764c;
+}
+
+.ov-warn {
+  color: var(--warn);
+}
+
+.ov-accent {
+  color: var(--accent-deep);
+}
+
+.ov-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--divider);
+}
+
+.ov-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20rpx;
+}
+
+.ov-row-key {
+  flex-shrink: 0;
+  width: 96rpx;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.ov-row-val {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: var(--ink);
+}
+
+/* 交付文件 */
+.section-title {
+  margin: 8rpx 6rpx -8rpx;
+  color: var(--ink-2);
+  font-size: 27rpx;
   font-weight: 600;
 }
 
 .word-card {
-  padding: 30rpx;
-  border-radius: 36rpx;
-}
-
-.word-card + .word-card {
-  margin-top: 20rpx;
+  padding: 28rpx 30rpx;
+  border-radius: var(--r-card);
 }
 
 .word-icon {
@@ -58,34 +301,103 @@
   height: 76rpx;
   margin-right: 22rpx;
   border-radius: 24rpx;
-  background: var(--primary-wash);
-  color: var(--primary);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 32rpx;
   font-weight: 700;
+}
+
+.word-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
 }
 
 .word-title {
   font-size: 30rpx;
   font-weight: 600;
+  color: var(--ink);
+}
+
+.word-meta {
+  font-size: 23rpx;
+  color: var(--ink-3);
 }
 
 .word-actions {
   display: flex;
   gap: 18rpx;
-  margin-top: 26rpx;
+  margin-top: 24rpx;
 }
 
-.word-actions .btn {
+.act-btn {
   flex: 1;
-  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 78rpx;
+  border-radius: 999rpx;
   font-size: 28rpx;
+  font-weight: 600;
+}
+
+.act-soft {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
 }
 
 .empty-result {
-  margin-top: 8rpx;
-  color: var(--muted);
-  font-size: 28rpx;
+  padding: 40rpx 32rpx;
+  border-radius: var(--r-card);
+  color: var(--ink-3);
+  font-size: 27rpx;
   text-align: center;
+}
+
+.readonly-hint {
+  padding: 6rpx 0 12rpx;
+  font-size: 23rpx;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* 加载失败 / 骨架 */
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  margin-top: 40rpx;
+  padding: 56rpx 36rpx;
+  border-radius: var(--r-card);
+}
+
+.empty-err {
+  font-size: 28rpx;
+  color: var(--danger);
+}
+
+.btn-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76rpx;
+  padding: 0 36rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.card {
+  padding: 32rpx;
+  border-radius: var(--r-card);
+}
+
+.skeleton {
+  border-radius: 999rpx;
+  background: rgba(21, 26, 38, 0.06);
 }
 
 .sk-name {
@@ -96,15 +408,95 @@
 .sk-sub {
   width: 36%;
   height: 26rpx;
-  margin-top: 24rpx;
+  margin-top: 20rpx;
+}
+
+.sk-block {
+  height: 140rpx;
+  border-radius: 24rpx;
 }
 
 .sk-file {
-  height: 180rpx;
-  border-radius: 28rpx;
+  height: 160rpx;
+  border-radius: 24rpx;
 }
 
-.back-btn {
-  width: 260rpx;
-  margin-top: 24rpx;
+/* 底部毛玻璃操作栏 */
+.dock-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 36rpx calc(24rpx + env(safe-area-inset-bottom));
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.dock-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 999rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+}
+
+.dock-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.press {
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-pulse {
+    animation: none;
+  }
+}
+
+/* —— 提示与动效 —— */
+.banner-main {
+  display: block;
+}
+
+.banner-detail {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  opacity: 0.8;
+  word-break: break-all;
+}
+
+.err-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-mini-ghost {
+  background: var(--chip-neutral);
+  color: var(--ink-2);
+}
+
+.step-line {
+  transition: background-color 0.5s ease;
+}
+
+.step-dot {
+  transition: background-color 0.4s ease, transform 0.4s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.step-done .step-dot {
+  animation: pop-in 0.4s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+.act-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
